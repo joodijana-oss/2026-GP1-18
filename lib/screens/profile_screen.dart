@@ -2931,6 +2931,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                                       shadowColor: Colors.transparent,
                                       foregroundColor: AppColors.onBrand,
                                       disabledForegroundColor: AppColors.onBrand,
+                                      // The theme's 16 dp top and bottom
+                                      // padding left only 20 dp for the label
+                                      // in the 52 dp box, so large text was
+                                      // cut. The label now gets all 52 dp.
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(20),
                                       ),
