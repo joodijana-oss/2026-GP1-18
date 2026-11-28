@@ -609,7 +609,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                       ],
                     ),
                     child: Icon(
-                      Icons.auto_awesome_rounded,
+                      Icons.document_scanner_outlined,
                       color: AppColors.tealText,
                       size: 30,
                     ),
@@ -827,7 +827,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
           borderRadius: BorderRadius.circular(24),
         ),
         child: Icon(
-          Icons.auto_awesome_rounded,
+          Icons.document_scanner_outlined,
           color: AppColors.tealText,
           size: 34,
         ),

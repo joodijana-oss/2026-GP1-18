@@ -9,7 +9,7 @@ class CareerComparatorScreen extends StatelessWidget {
     return const FeaturePlaceholder(
       title: 'Career Path Comparator',
       description: 'Compare different career paths and discover which one fits you best.',
-      icon: Icons.alt_route,
+      icon: Icons.alt_route_rounded,
     );
   }
 }

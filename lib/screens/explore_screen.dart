@@ -46,12 +46,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
   // Feature data
   // ------------------------------------------------------------
 
+  // Each feature shows the same icon here, on Home and on its Coming soon
+  // page.
   final List<ExploreFeature> _features = [
     const ExploreFeature(
       title: 'AI Career Analysis',
       description: 'Understand your career readiness',
       category: 'UNDERSTAND YOURSELF',
-      icon: Icons.psychology_outlined,
+      icon: Icons.document_scanner_outlined,
       page: CareerAnalysisScreen(),
     ),
     const ExploreFeature(
@@ -100,7 +102,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       title: 'Job Match',
       description: 'Compare your profile to a job',
       category: 'PREPARE FOR JOBS',
-      icon: Icons.business_center_outlined,
+      icon: Icons.work_outline_rounded,
       page: JobMatchScreen(),
     ),
     const ExploreFeature(

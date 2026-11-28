@@ -404,14 +404,14 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             text:
                 'Opportunity recommendations are built from your skill gaps and your career goal, so Masra needs your AI Career Analysis results first.',
             badge: 'Based on your career goal',
-            icon: Icons.insights_rounded,
+            icon: Icons.document_scanner_outlined,
           ),
         ),
         const SizedBox(height: 22),
         _entrance(
           delay: 80,
           child: _buildInfoCard(
-            icon: Icons.analytics_rounded,
+            icon: Icons.document_scanner_outlined,
             title: 'AI Career Analysis required',
             subtitle:
                 'Analyze your CV to unlock training programs, bootcamps and hackathons that match you.',

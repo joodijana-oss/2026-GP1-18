@@ -641,7 +641,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
       decoration: _cardDecoration(radius: 20),
       child: Row(
         children: [
-          _iconTile(Icons.analytics_rounded, size: 54, radius: 16, iconSize: 28),
+          _iconTile(Icons.document_scanner_outlined, size: 54, radius: 16, iconSize: 28),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -747,14 +747,14 @@ class _CertificationsScreenState extends State<CertificationsScreen>
             text:
                 'Certification recommendations are built from your skill gaps and your career goal, so Masra needs your AI Career Analysis results first.',
             badge: 'Based on your career goal',
-            icon: Icons.insights_rounded,
+            icon: Icons.document_scanner_outlined,
           ),
         ),
         const SizedBox(height: 22),
         _entrance(
           delay: 80,
           child: _buildInfoCard(
-            icon: Icons.analytics_rounded,
+            icon: Icons.document_scanner_outlined,
             title: 'No analysis results yet',
             subtitle: 'Analyze your CV to unlock certification matches.',
           ),

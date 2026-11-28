@@ -21,7 +21,7 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
         // screen. It scrolls instead of being cut off.
         scrollable: true,
         icon: Icon(
-          Icons.auto_awesome_rounded,
+          Icons.document_scanner_outlined,
           color: AppColors.tealText,
           size: 32,
         ),

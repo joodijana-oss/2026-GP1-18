@@ -806,7 +806,8 @@ class _HomeScreenState extends State<HomeScreen>
                   child: JourneyNode(
                     title: 'Analyze',
                     subtitle: 'Understand\nyour readiness',
-                    icon: Icons.psychology_alt_rounded,
+                    // The same icons as the features in Explore
+                    icon: Icons.document_scanner_outlined,
                     state: _journeyState(0),
                   ),
                 ),
@@ -821,7 +822,7 @@ class _HomeScreenState extends State<HomeScreen>
                   child: JourneyNode(
                     title: 'Develop',
                     subtitle: 'Build your\nskills',
-                    icon: Icons.auto_graph_rounded,
+                    icon: Icons.account_tree_outlined,
                     state: _journeyState(1),
                   ),
                 ),
@@ -836,7 +837,7 @@ class _HomeScreenState extends State<HomeScreen>
                   child: JourneyNode(
                     title: 'Build',
                     subtitle: 'Gain real\nexperience',
-                    icon: Icons.handyman_outlined,
+                    icon: Icons.code_rounded,
                     state: _journeyState(2),
                   ),
                 ),
@@ -851,7 +852,7 @@ class _HomeScreenState extends State<HomeScreen>
                   child: JourneyNode(
                     title: 'Prepare',
                     subtitle: 'Get job-ready',
-                    icon: Icons.work_outline_rounded,
+                    icon: Icons.chat_bubble_outline_rounded,
                     state: _journeyState(3),
                   ),
                 ),
@@ -1251,7 +1252,7 @@ class _HomeScreenState extends State<HomeScreen>
       ),
       QuickActionItem(
         title: 'Improve CV',
-        icon: Icons.edit_note_rounded,
+        icon: Icons.edit_document,
         destination: (_) => const CVImprovementScreen(),
       ),
       QuickActionItem(
@@ -1261,7 +1262,7 @@ class _HomeScreenState extends State<HomeScreen>
       ),
       QuickActionItem(
         title: 'Practice\nInterview',
-        icon: Icons.record_voice_over_outlined,
+        icon: Icons.chat_bubble_outline_rounded,
         destination: (_) => const MockInterviewScreen(),
       ),
     ];
@@ -1473,8 +1474,10 @@ class _HomeScreenState extends State<HomeScreen>
                       ),
                       borderRadius: BorderRadius.circular(15),
                     ),
+                    // The Job Demand Heatmap's icon: "Explore Market"
+                    // opens it
                     child: const Icon(
-                      Icons.trending_up_rounded,
+                      Icons.map_outlined,
                       color: AppColors.onBrand,
                       size: 25,
                     ),
