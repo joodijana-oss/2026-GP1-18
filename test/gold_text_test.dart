@@ -136,8 +136,9 @@ void main() {
     expect(start, isNot(-1));
     final end = profile.indexOf('\n  }', start);
     final replaceButton = profile.substring(start, end);
-    // The label and the spinner shown while the new CV uploads
-    expect('AppColors.goldText'.allMatches(replaceButton).length, 2);
+    // The label, the spinner shown while the new CV uploads, and the
+    // button's foreground (its ripple)
+    expect('AppColors.goldText'.allMatches(replaceButton).length, 3);
     expect(replaceButton, isNot(contains('AppColors.gold,')));
 
     final home = File('lib/screens/home_screen.dart').readAsStringSync();

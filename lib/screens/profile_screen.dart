@@ -1954,59 +1954,65 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Widget _replaceCvButton(String label) {
 
-    return InkWell(
+    // Looks like the old pill. The touch area is 48 dp tall around it (the
+    // padded tap target), and screen readers hear a button.
+    return TextButton(
 
-      onTap: _isReplacingCv ? null : _replaceCv,
+      onPressed: _isReplacingCv ? null : _replaceCv,
 
-      borderRadius: BorderRadius.circular(12),
+      style: TextButton.styleFrom(
 
-      child: Container(
+        backgroundColor: AppColors.gold.withValues(alpha: 0.10),
+
+        disabledBackgroundColor: AppColors.gold.withValues(alpha: 0.10),
+
+        foregroundColor: AppColors.goldText,
 
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
 
-        decoration: BoxDecoration(
+        minimumSize: Size.zero,
 
-          color: AppColors.gold.withValues(alpha: 0.10),
+        tapTargetSize: MaterialTapTargetSize.padded,
 
-          borderRadius: BorderRadius.circular(12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
 
-        ),
+      ),
 
-        child: _isReplacingCv
+      child: _isReplacingCv
 
-            ? SizedBox(
+          ? SizedBox(
 
-                width: 16,
+              width: 16,
 
-                height: 16,
+              height: 16,
 
-                child: CircularProgressIndicator(
+              child: CircularProgressIndicator(
 
-                  strokeWidth: 2,
+                strokeWidth: 2,
 
-                  color: AppColors.goldText,
+                color: AppColors.goldText,
 
-                ),
-
-              )
-
-            : Text(
-
-                label,
-
-                style: TextStyle(
-
-                  color: AppColors.goldText,
-
-                  fontSize: 12,
-
-                  fontWeight: FontWeight.w800,
-
-                ),
+                semanticsLabel: 'Replacing CV',
 
               ),
 
-      ),
+            )
+
+          : Text(
+
+              label,
+
+              style: TextStyle(
+
+                color: AppColors.goldText,
+
+                fontSize: 12,
+
+                fontWeight: FontWeight.w800,
+
+              ),
+
+            ),
 
     );
 
