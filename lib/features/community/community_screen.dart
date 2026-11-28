@@ -46,7 +46,8 @@ class CommunityScreen extends StatelessWidget {
             // page as the other features that are not built yet.
             const Expanded(
               child: ComingSoonMessage(
-                icon: Icons.groups_2_outlined,
+                // The same icon as the Community tab in the bottom bar
+                icon: Icons.people_outline_rounded,
                 title: 'Community',
                 description:
                     'Connect with other Computing students and graduates, ask questions and share your progress.',

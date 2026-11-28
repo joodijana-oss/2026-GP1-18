@@ -1820,7 +1820,7 @@ class _HomeScreenState extends State<HomeScreen>
               // ==================================================
 
               _navItem(
-                icon: Icons.groups_2_outlined,
+                icon: Icons.people_outline_rounded,
                 label: 'Community',
                 selected: false,
                 // Community opens on top of Home, so going back

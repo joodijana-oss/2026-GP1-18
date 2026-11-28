@@ -617,9 +617,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
           height: 72,
           child: Row(
             children: [
+              // The selected tab's icon is filled, the others are outlined,
+              // as in the bars on Home and Profile.
               _buildNavItem(
                 index: 0,
-                icon: Icons.home_rounded,
+                icon: Icons.home_outlined,
                 label: 'Home',
               ),
 
@@ -631,7 +633,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
               _buildNavItem(
                 index: 2,
-                icon: Icons.groups_2_outlined,
+                icon: Icons.people_outline_rounded,
                 label: 'Community',
               ),
 

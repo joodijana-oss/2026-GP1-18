@@ -2491,9 +2491,11 @@ class _ProfileScreenState extends State<ProfileScreen>
 
             children: [
 
+              // The selected tab's icon is filled, the others are outlined,
+              // as in the bars on Home and Explore.
               _navItem(
 
-                icon: Icons.home_rounded,
+                icon: Icons.home_outlined,
 
                 label: 'Home',
 
@@ -2517,7 +2519,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
               _navItem(
 
-                icon: Icons.groups_2_outlined,
+                icon: Icons.people_outline_rounded,
 
                 label: 'Community',
 
