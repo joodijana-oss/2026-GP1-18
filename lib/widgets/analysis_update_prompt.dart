@@ -5,8 +5,9 @@ import '../theme/app_colors.dart';
 
 /// Shown after the user replaces the CV in the profile.
 ///
-/// The saved AI Career Analysis, CV review, and certification matches belong
-/// to the old CV, so the user is offered to run AI Career Analysis again.
+/// The saved analysis, matches and CV review belong to the old CV. The main
+/// button opens AI Career Analysis (the user starts the analysis there). The
+/// CV review is made again only from CV Improvement Assistant.
 Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
   final runNow = await showDialog<bool>(
     context: context,
@@ -16,6 +17,9 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
         ),
+        // At large text sizes on a small phone the message is taller than the
+        // screen. It scrolls instead of being cut off.
+        scrollable: true,
         icon: Icon(
           Icons.auto_awesome_rounded,
           color: AppColors.tealText,
@@ -31,7 +35,7 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
           ),
         ),
         content: Text(
-          'Your new CV is saved. Run AI Career Analysis again so your analysis, CV review, and certification matches are updated.',
+          'Your new CV is saved. Your results were based on your old CV, so run AI Career Analysis again. Then start a new review in CV Improvement Assistant.',
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.secondaryText,
@@ -39,6 +43,11 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
             height: 1.45,
           ),
         ),
+        // On a small phone the two buttons do not fit on one row. They stack
+        // centred, like the rest of the dialog, with the main button on top.
+        actionsAlignment: MainAxisAlignment.center,
+        actionsOverflowAlignment: OverflowBarAlignment.center,
+        actionsOverflowDirection: VerticalDirection.up,
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -53,7 +62,7 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(
-              'Run Analysis',
+              'Go to AI Career Analysis',
               style: TextStyle(
                 color: AppColors.tealText,
                 fontWeight: FontWeight.w800,
