@@ -24,6 +24,14 @@ import '../services/user_service.dart';
 
 import '../theme/app_colors.dart';
 
+import '../theme/app_button_metrics.dart';
+
+import '../theme/app_radii.dart';
+
+import '../theme/app_shadows.dart';
+
+import '../theme/app_text_styles.dart';
+
 import '../widgets/appearance_card.dart';
 
 import '../widgets/analysis_update_prompt.dart';
@@ -542,7 +550,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: AppColors.navyText,
 
-                  fontSize: 14,
+                  fontSize: AppFontSize.bodyLarge,
 
                   fontWeight: FontWeight.w600,
 
@@ -564,7 +572,9 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                     color: AppColors.tealText,
 
-                    fontWeight: FontWeight.w700,
+                    fontSize: AppButtonMetrics.textLabelSize,
+
+                    fontWeight: AppButtonMetrics.labelWeight,
 
                   ),
 
@@ -726,9 +736,9 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         borderRadius: const BorderRadius.only(
 
-          bottomLeft: Radius.circular(42),
+          bottomLeft: Radius.circular(AppRadii.profileHeader),
 
-          bottomRight: Radius.circular(42),
+          bottomRight: Radius.circular(AppRadii.profileHeader),
 
         ),
 
@@ -819,7 +829,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                         color: AppColors.onBrand,
 
-                        fontSize: 29,
+                        fontSize: AppFontSize.pageTitle,
 
                         fontWeight: FontWeight.w800,
 
@@ -877,7 +887,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                               color: AppColors.onBrand,
 
-                              fontSize: 23,
+                              fontSize: AppFontSize.heroTitle,
 
                               fontWeight: FontWeight.w800,
 
@@ -901,7 +911,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                               color: AppColors.onBrand.withValues(alpha: 0.70),
 
-                              fontSize: 13.5,
+                              fontSize: AppFontSize.body,
 
                               fontWeight: FontWeight.w500,
 
@@ -925,7 +935,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                               color: AppColors.gold.withValues(alpha: 0.15),
 
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(AppRadii.card),
 
                               border: Border.all(
 
@@ -965,7 +975,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                                       color: AppColors.gold,
 
-                                      fontSize: 12,
+                                      fontSize: AppFontSize.caption,
 
                                       fontWeight: FontWeight.w700,
 
@@ -1230,7 +1240,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
           color: AppColors.background,
 
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadii.row),
 
           border: Border.all(color: AppColors.lightGray),
 
@@ -1250,7 +1260,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: AppColors.teal.withValues(alpha: 0.10),
 
-                borderRadius: BorderRadius.circular(11),
+                borderRadius: BorderRadius.circular(AppRadii.small),
 
               ),
 
@@ -1285,7 +1295,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                         color: AppColors.secondaryText,
 
-                        fontSize: 12,
+                        fontSize: AppFontSize.caption,
 
                         fontWeight: FontWeight.w500,
 
@@ -1303,7 +1313,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                         color: AppColors.navyText,
 
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
 
                         fontWeight: FontWeight.w700,
 
@@ -1416,7 +1426,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         color: AppColors.teal.withValues(alpha: 0.08),
 
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
 
         border: Border.all(color: AppColors.tealText.withValues(alpha: 0.15)),
 
@@ -1430,7 +1440,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
           color: AppColors.navyText,
 
-          fontSize: 12.5,
+          fontSize: AppFontSize.caption,
 
           fontWeight: FontWeight.w700,
 
@@ -1688,7 +1698,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
             color: AppColors.background,
 
-            borderRadius: BorderRadius.circular(19),
+            borderRadius: BorderRadius.circular(AppRadii.card),
 
             border: Border.all(color: AppColors.lightGray),
 
@@ -1710,7 +1720,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: accent.withValues(alpha: 0.10),
 
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(AppRadii.field),
 
                 ),
 
@@ -1736,7 +1746,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                         color: AppColors.navyText,
 
-                        fontSize: 14,
+                        fontSize: AppFontSize.bodyLarge,
 
                         fontWeight: FontWeight.w800,
 
@@ -1756,7 +1766,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                           color: AppColors.secondaryText,
 
-                          fontSize: 12,
+                          fontSize: AppFontSize.caption,
 
                           height: 1.35,
 
@@ -1846,7 +1856,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: AppColors.background,
 
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadii.card),
 
                 border: Border.all(color: AppColors.lightGray),
 
@@ -1874,7 +1884,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                       ),
 
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(AppRadii.field),
 
                     ),
 
@@ -1912,7 +1922,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                             color: AppColors.navyText,
 
-                            fontSize: 13.5,
+                            fontSize: AppFontSize.body,
 
                             fontWeight: FontWeight.w800,
 
@@ -1932,7 +1942,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                               color: AppColors.secondaryText,
 
-                              fontSize: 12,
+                              fontSize: AppFontSize.caption,
 
                             ),
 
@@ -1988,7 +1998,11 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         tapTargetSize: MaterialTapTargetSize.padded,
 
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(
+
+          borderRadius: BorderRadius.circular(AppButtonMetrics.smallRadius),
+
+        ),
 
       ),
 
@@ -2167,7 +2181,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         color: AppColors.background,
 
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadii.row),
 
         border: Border.all(color: AppColors.lightGray),
 
@@ -2181,7 +2195,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
           color: AppColors.secondaryText,
 
-          fontSize: 12.5,
+          fontSize: AppFontSize.caption,
 
           fontWeight: FontWeight.w500,
 
@@ -2211,7 +2225,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
       onTap: onTap,
 
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(AppRadii.card),
 
       child: Container(
 
@@ -2223,23 +2237,11 @@ class _ProfileScreenState extends State<ProfileScreen>
 
           color: AppColors.softBackground,
 
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppRadii.card),
 
           border: Border.all(color: accent.withValues(alpha: 0.15)),
 
-          boxShadow: [
-
-            BoxShadow(
-
-              color: AppColors.navy.withValues(alpha: 0.045),
-
-              blurRadius: 14,
-
-              offset: const Offset(0, 6),
-
-            ),
-
-          ],
+          boxShadow: AppShadows.card,
 
         ),
 
@@ -2259,7 +2261,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: accent.withValues(alpha: 0.10),
 
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
 
               ),
 
@@ -2277,7 +2279,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: AppColors.navyText,
 
-                fontSize: 13.5,
+                fontSize: AppFontSize.body,
 
                 fontWeight: FontWeight.w700,
 
@@ -2309,7 +2311,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         color: AppColors.softBackground,
 
-        borderRadius: BorderRadius.circular(27),
+        borderRadius: BorderRadius.circular(AppRadii.extraLarge),
 
         border: Border.all(
 
@@ -2317,19 +2319,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         ),
 
-        boxShadow: [
-
-          BoxShadow(
-
-            color: AppColors.navy.withValues(alpha: 0.045),
-
-            blurRadius: 18,
-
-            offset: const Offset(0, 7),
-
-          ),
-
-        ],
+        boxShadow: AppShadows.card,
 
       ),
 
@@ -2367,7 +2357,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
             color: accent.withValues(alpha: 0.09),
 
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadii.field),
 
           ),
 
@@ -2393,7 +2383,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: AppColors.navyText,
 
-                  fontSize: 19,
+                  fontSize: AppFontSize.sectionTitle,
 
                   fontWeight: FontWeight.w800,
 
@@ -2417,7 +2407,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: AppColors.secondaryText,
 
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
 
                 ),
 
@@ -2463,19 +2453,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         ),
 
-        boxShadow: [
-
-          BoxShadow(
-
-            color: AppColors.navy.withValues(alpha: 0.055),
-
-            blurRadius: 18,
-
-            offset: const Offset(0, -5),
-
-          ),
-
-        ],
+        boxShadow: AppShadows.bottomBar,
 
       ),
 
@@ -2595,7 +2573,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                     : Colors.transparent,
 
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadii.card),
 
               ),
 
@@ -2657,7 +2635,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: selected ? AppColors.tealText : AppColors.secondaryText,
 
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
 
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
 
@@ -2781,7 +2759,9 @@ class _ProfileScreenState extends State<ProfileScreen>
       useSafeArea: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.large),
+        ),
       ),
       builder: (sheetContext) {
         return StatefulBuilder(
@@ -2884,7 +2864,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             children: [
                               Expanded(
                                 child: SizedBox(
-                                  height: 52,
+                                  height: AppButtonMetrics.sheetSecondaryHeight,
                                   child: OutlinedButton(
                                     onPressed: isSaving
                                         ? null
@@ -2897,14 +2877,17 @@ class _ProfileScreenState extends State<ProfileScreen>
                                         ),
                                       ),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(18),
+                                        borderRadius: BorderRadius.circular(
+                                          AppButtonMetrics.secondaryRadius,
+                                        ),
                                       ),
                                     ),
                                     child: const Text(
                                       'Cancel',
                                       style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w700,
+                                        fontSize:
+                                            AppButtonMetrics.secondaryLabelSize,
+                                        fontWeight: AppButtonMetrics.labelWeight,
                                       ),
                                     ),
                                   ),
@@ -2917,9 +2900,11 @@ class _ProfileScreenState extends State<ProfileScreen>
                                   duration: const Duration(milliseconds: 200),
                                   opacity: saveEnabled || isSaving ? 1 : 0.5,
                                   child: Container(
-                                  height: 52,
+                                  height: AppButtonMetrics.sheetPrimaryHeight,
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
+                                    borderRadius: BorderRadius.circular(
+                                      AppButtonMetrics.primaryRadius,
+                                    ),
                                     gradient: LinearGradient(
                                       colors: [
                                         AppColors.navy,
@@ -2927,15 +2912,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                                         AppColors.teal,
                                       ],
                                     ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: AppColors.teal.withValues(
-                                          alpha: 0.24,
-                                        ),
-                                        blurRadius: 18,
-                                        offset: const Offset(0, 8),
-                                      ),
-                                    ],
+                                    boxShadow: AppShadows.buttonGlow,
                                   ),
                                   child: ElevatedButton(
                                     onPressed:
@@ -2955,7 +2932,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                                         horizontal: 16,
                                       ),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(20),
+                                        borderRadius: BorderRadius.circular(
+                                          AppButtonMetrics.primaryRadius,
+                                        ),
                                       ),
                                     ),
                                     child: isSaving
@@ -2970,8 +2949,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                                         : const Text(
                                             'Save',
                                             style: TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w700,
+                                              fontSize:
+                                                  AppButtonMetrics.sheetPrimaryLabelSize,
+                                              fontWeight: AppButtonMetrics.labelWeight,
                                             ),
                                           ),
                                   ),
@@ -3067,7 +3047,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                 });
               },
               validator: validateNewEmail,
-              style: TextStyle(color: AppColors.navyText, fontSize: 14),
+              style: TextStyle(
+                color: AppColors.navyText,
+                fontSize: AppFontSize.bodyLarge,
+              ),
               decoration: _inputDecoration(
                 hint: Validators.emailHint,
                 icon: Icons.email_outlined,
@@ -3089,7 +3072,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                 });
               },
               validator: Validators.enteredPassword,
-              style: TextStyle(color: AppColors.navyText, fontSize: 14),
+              style: TextStyle(
+                color: AppColors.navyText,
+                fontSize: AppFontSize.bodyLarge,
+              ),
               decoration: _inputDecoration(
                 hint: 'Enter your current password',
                 icon: Icons.lock_outline_rounded,
@@ -3189,7 +3175,10 @@ class _ProfileScreenState extends State<ProfileScreen>
           autovalidateMode: AutovalidateMode.onUserInteraction,
           onChanged: (value) => setSheetState(() => name = value),
           validator: Validators.fullName,
-          style: TextStyle(color: AppColors.navyText, fontSize: 14),
+          style: TextStyle(
+            color: AppColors.navyText,
+            fontSize: AppFontSize.bodyLarge,
+          ),
           decoration: _inputDecoration(
             hint: 'Enter your name',
             icon: Icons.person_outline_rounded,
@@ -3277,7 +3266,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               'Please select a new one.',
               style: TextStyle(
                 color: AppColors.secondaryText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 height: 1.4,
               ),
             ),
@@ -3363,7 +3352,9 @@ class _ProfileScreenState extends State<ProfileScreen>
       context: pickerContext,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.large),
+        ),
       ),
       builder: (sheetContext) {
         return SafeArea(
@@ -3382,7 +3373,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           'Cancel',
                           style: TextStyle(
                             color: AppColors.secondaryText,
-                            fontSize: 15,
+                            fontSize: AppButtonMetrics.pickerLabelSize,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -3394,8 +3385,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                           'Done',
                           style: TextStyle(
                             color: AppColors.tealText,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            fontSize: AppButtonMetrics.pickerLabelSize,
+                            fontWeight: AppButtonMetrics.labelWeight,
                           ),
                         ),
                       ),
@@ -3462,7 +3453,10 @@ class _ProfileScreenState extends State<ProfileScreen>
               date == null
                   ? ''
                   : '${_monthNames[date.month - 1]} ${date.year}',
-              style: TextStyle(color: AppColors.navyText, fontSize: 14),
+              style: TextStyle(
+                color: AppColors.navyText,
+                fontSize: AppFontSize.bodyLarge,
+              ),
             ),
           ),
         );
@@ -3485,7 +3479,10 @@ class _ProfileScreenState extends State<ProfileScreen>
       hint: Text(
         hint,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(color: AppColors.hintText, fontSize: 13),
+        style: TextStyle(
+          color: AppColors.hintText,
+          fontSize: AppFontSize.body,
+        ),
       ),
       items: options.entries
           .map(
@@ -3502,7 +3499,10 @@ class _ProfileScreenState extends State<ProfileScreen>
         }
         return null;
       },
-      style: TextStyle(color: AppColors.navyText, fontSize: 14),
+      style: TextStyle(
+        color: AppColors.navyText,
+        fontSize: AppFontSize.bodyLarge,
+      ),
       dropdownColor: AppColors.softBackground,
       icon: Icon(
         Icons.keyboard_arrow_down_rounded,
@@ -3521,14 +3521,17 @@ class _ProfileScreenState extends State<ProfileScreen>
   }) {
     OutlineInputBorder border(Color color, [double width = 1]) {
       return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(AppRadii.field),
         borderSide: BorderSide(color: color, width: width),
       );
     }
 
     return InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(color: AppColors.hintText, fontSize: 13),
+      hintStyle: TextStyle(
+        color: AppColors.hintText,
+        fontSize: AppFontSize.body,
+      ),
       errorText: errorText,
       // At large text sizes a message needs more than one line
       errorMaxLines: 3,
@@ -3566,7 +3569,9 @@ class _ProfileScreenState extends State<ProfileScreen>
         elevation: 8,
         margin: const EdgeInsets.fromLTRB(20, 0, 20, 22),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.row),
+        ),
         duration: duration ?? Duration(seconds: isError ? 3 : 1),
         content: Row(
           children: [
@@ -3579,7 +3584,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     : isInfo
                         ? AppColors.teal.withValues(alpha: 0.12)
                         : const Color(0xFFE4F6EF),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 isError
@@ -3601,7 +3606,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 title,
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 14,
+                  fontSize: AppFontSize.bodyLarge,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -3748,7 +3753,11 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         margin: const EdgeInsets.fromLTRB(20, 0, 20, 22),
 
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(
+
+          borderRadius: BorderRadius.circular(AppRadii.row),
+
+        ),
 
         content: Row(
 
@@ -3776,7 +3785,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: AppColors.navyText,
 
-                  fontSize: 13,
+                  fontSize: AppFontSize.body,
 
                   fontWeight: FontWeight.w600,
 

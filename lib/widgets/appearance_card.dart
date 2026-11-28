@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 import '../theme/theme_controller.dart';
 
 /// Profile card that lets the user pick Auto / Light / Dark.
@@ -19,17 +22,11 @@ class AppearanceCard extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: AppColors.softBackground,
-            borderRadius: BorderRadius.circular(27),
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
             border: Border.all(
               color: AppColors.lightGray.withValues(alpha: 0.85),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.045),
-                blurRadius: 18,
-                offset: const Offset(0, 7),
-              ),
-            ],
+            boxShadow: AppShadows.card,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +38,7 @@ class AppearanceCard extends StatelessWidget {
                     height: 42,
                     decoration: BoxDecoration(
                       color: AppColors.tealText.withValues(alpha: 0.10),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadii.field),
                     ),
                     child: Icon(
                       Icons.palette_outlined,
@@ -58,7 +55,7 @@ class AppearanceCard extends StatelessWidget {
                           'Appearance',
                           style: TextStyle(
                             color: AppColors.navyText,
-                            fontSize: 17,
+                            fontSize: AppFontSize.cardTitle,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -67,7 +64,7 @@ class AppearanceCard extends StatelessWidget {
                           'Choose light or dark mode.',
                           style: TextStyle(
                             color: AppColors.secondaryText,
-                            fontSize: 12.5,
+                            fontSize: AppFontSize.caption,
                           ),
                         ),
                       ],
@@ -82,7 +79,7 @@ class AppearanceCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 decoration: BoxDecoration(
                   color: AppColors.lightGray.withValues(alpha: 0.6),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppRadii.medium),
                 ),
                 child: Row(
                   children: [
@@ -130,7 +127,7 @@ class AppearanceCard extends StatelessWidget {
         label: '$label mode',
         child: InkWell(
           onTap: () => ThemeController.instance.setChoice(choice),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadii.small),
           // The pill is 44 dp tall; with 2 dp above and below it the touch
           // area is 48 dp.
           child: Padding(
@@ -140,7 +137,7 @@ class AppearanceCard extends StatelessWidget {
               height: 44,
               decoration: BoxDecoration(
                 color: selected ? AppColors.teal : Colors.transparent,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -151,7 +148,7 @@ class AppearanceCard extends StatelessWidget {
                     label,
                     style: TextStyle(
                       color: foreground,
-                      fontSize: 13.5,
+                      fontSize: AppFontSize.body,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

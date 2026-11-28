@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../services/user_service.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_radii.dart';
 
 /// The profile picture in the Profile header.
 ///
@@ -64,7 +65,9 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
       context: context,
       backgroundColor: AppColors.softBackground,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.extraLarge),
+        ),
       ),
       builder: (sheetContext) => SafeArea(
         child: Padding(
@@ -78,7 +81,7 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
                 margin: const EdgeInsets.only(bottom: 10),
                 decoration: BoxDecoration(
                   color: AppColors.mediumGray,
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(AppRadii.bar),
                 ),
               ),
               ListTile(
@@ -211,7 +214,7 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
                     end: Alignment.bottomRight,
                     colors: [AppColors.teal, AppColors.lightTeal],
                   ),
-                  borderRadius: BorderRadius.circular(25),
+                  borderRadius: BorderRadius.circular(AppRadii.large),
                   border: Border.all(
                     color: AppColors.onBrand.withValues(alpha: 0.18),
                     width: 1.5,

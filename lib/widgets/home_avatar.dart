@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 
 import '../services/user_service.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 
 /// The user's picture at the top right of Home. Tapping it opens Profile.
 ///
@@ -38,7 +41,7 @@ class HomeAvatar extends StatefulWidget {
 
 class _HomeAvatarState extends State<HomeAvatar> {
   static const double _size = 46;
-  static const double _radius = 16;
+  static const double _radius = AppRadii.medium;
 
   // The gradient shows as a thin frame around the photo.
   static const double _frame = 2;
@@ -98,7 +101,7 @@ class _HomeAvatarState extends State<HomeAvatar> {
       widget.initial,
       style: const TextStyle(
         color: AppColors.onBrand,
-        fontSize: 17,
+        fontSize: AppFontSize.cardTitle,
         fontWeight: FontWeight.w800,
       ),
     );
@@ -137,13 +140,7 @@ class _HomeAvatarState extends State<HomeAvatar> {
                     colors: [AppColors.secondaryNavy, AppColors.teal],
                   ),
                   borderRadius: BorderRadius.circular(_radius),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.teal.withValues(alpha: 0.15),
-                      blurRadius: 12,
-                      offset: const Offset(0, 5),
-                    ),
-                  ],
+                  boxShadow: AppShadows.avatar,
                 ),
                 alignment: Alignment.center,
                 // Fades between the letter and the photo. A changed photo keeps

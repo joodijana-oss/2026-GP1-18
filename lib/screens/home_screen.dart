@@ -2,6 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_button_metrics.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 import '../services/user_service.dart';
 import '../services/certification_service.dart';
 import '../services/content_based_recommender.dart';
@@ -478,7 +482,7 @@ class _HomeScreenState extends State<HomeScreen>
             userName.isNotEmpty ? '$greeting, $_displayName' : greeting,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 29,
+              fontSize: AppFontSize.pageTitle,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.8,
             ),
@@ -490,7 +494,7 @@ class _HomeScreenState extends State<HomeScreen>
             "Let's continue building your career.",
             style: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 14.5,
+              fontSize: AppFontSize.bodyLarge,
               height: 1.4,
             ),
           ),
@@ -526,7 +530,7 @@ class _HomeScreenState extends State<HomeScreen>
           width: double.infinity,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -536,13 +540,7 @@ class _HomeScreenState extends State<HomeScreen>
                 AppColors.teal,
               ],
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.17),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
-            ],
+            boxShadow: AppShadows.hero,
           ),
           child: Stack(
             children: [
@@ -594,7 +592,7 @@ class _HomeScreenState extends State<HomeScreen>
                             color: AppColors.onBrand.withValues(
                               alpha: 0.12,
                             ),
-                            borderRadius: BorderRadius.circular(15),
+                            borderRadius: BorderRadius.circular(AppRadii.field),
                           ),
                           child: const Icon(
                             Icons.route_rounded,
@@ -622,7 +620,7 @@ class _HomeScreenState extends State<HomeScreen>
                                 'Keep moving forward in your career journey.',
                                 style: TextStyle(
                                   color: Color(0xFFC7D6DF),
-                                  fontSize: 12,
+                                  fontSize: AppFontSize.caption,
                                 ),
                               ),
                             ],
@@ -638,13 +636,13 @@ class _HomeScreenState extends State<HomeScreen>
                             color: AppColors.gold.withValues(
                               alpha: 0.18,
                             ),
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(AppRadii.card),
                           ),
                           child: Text(
                             step.badge,
                             style: TextStyle(
                               color: AppColors.gold,
-                              fontSize: 12,
+                              fontSize: AppFontSize.caption,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -659,7 +657,7 @@ class _HomeScreenState extends State<HomeScreen>
                       step.title,
                       style: const TextStyle(
                         color: AppColors.onBrand,
-                        fontSize: 24,
+                        fontSize: AppFontSize.heroTitle,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.5,
                       ),
@@ -673,7 +671,7 @@ class _HomeScreenState extends State<HomeScreen>
                         color: AppColors.onBrand.withValues(
                           alpha: 0.76,
                         ),
-                        fontSize: 12.5,
+                        fontSize: AppFontSize.caption,
                         height: 1.45,
                       ),
                     ),
@@ -774,17 +772,11 @@ class _HomeScreenState extends State<HomeScreen>
           width: double.infinity,
           decoration: BoxDecoration(
             color: AppColors.softBackground,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
             border: Border.all(
               color: AppColors.lightGray,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.045),
-                blurRadius: 18,
-                offset: const Offset(0, 7),
-              ),
-            ],
+            boxShadow: AppShadows.card,
           ),
           child: Stack(
             children: [
@@ -893,7 +885,7 @@ class _HomeScreenState extends State<HomeScreen>
                   'Recommended for You',
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 21,
+                    fontSize: AppFontSize.sectionTitle,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.4,
                   ),
@@ -907,8 +899,8 @@ class _HomeScreenState extends State<HomeScreen>
                   'See All',
                   style: TextStyle(
                     color: AppColors.tealText,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                    fontSize: AppButtonMetrics.textLabelSize,
+                    fontWeight: AppButtonMetrics.labelWeight,
                   ),
                 ),
               ),
@@ -982,7 +974,7 @@ class _HomeScreenState extends State<HomeScreen>
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: AppColors.softBackground,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadii.large),
           border: Border.all(
             color: AppColors.tealText.withValues(alpha: 0.16),
           ),
@@ -995,8 +987,8 @@ class _HomeScreenState extends State<HomeScreen>
             final shared = constraints.maxWidth - 46 - 14 - 8;
             final linkStyle = TextStyle(
               color: AppColors.tealText,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
+              fontSize: AppButtonMetrics.textLabelSize,
+              fontWeight: AppButtonMetrics.labelWeight,
             );
 
             return Row(
@@ -1006,7 +998,7 @@ class _HomeScreenState extends State<HomeScreen>
                   height: 46,
                   decoration: BoxDecoration(
                     color: AppColors.lightTeal.withValues(alpha: 0.60),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(AppRadii.field),
                   ),
                   child: Icon(icon, color: AppColors.tealText, size: 23),
                 ),
@@ -1016,7 +1008,7 @@ class _HomeScreenState extends State<HomeScreen>
                     text,
                     style: TextStyle(
                       color: AppColors.secondaryText,
-                      fontSize: 13,
+                      fontSize: AppFontSize.body,
                       height: 1.4,
                     ),
                   ),
@@ -1096,7 +1088,7 @@ class _HomeScreenState extends State<HomeScreen>
       onTap: destination == null
           ? _showComingSoon
           : () => _openScreen(destination),
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(AppRadii.large),
       splashColor: AppColors.teal.withValues(alpha: 0.12),
       highlightColor: AppColors.teal.withValues(alpha: 0.06),
       child: Ink(
@@ -1104,19 +1096,13 @@ class _HomeScreenState extends State<HomeScreen>
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: AppColors.softBackground,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadii.large),
           border: Border.all(
             color: goldAccent
                 ? AppColors.gold.withValues(alpha: 0.25)
                 : AppColors.tealText.withValues(alpha: 0.16),
           ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.navy.withValues(alpha: 0.045),
-              blurRadius: 15,
-              offset: const Offset(0, 7),
-            ),
-          ],
+          boxShadow: AppShadows.card,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1132,7 +1118,7 @@ class _HomeScreenState extends State<HomeScreen>
                         : AppColors.lightTeal.withValues(
                             alpha: 0.60,
                           ),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(AppRadii.field),
                   ),
                   child: Icon(
                     item.icon,
@@ -1161,7 +1147,7 @@ class _HomeScreenState extends State<HomeScreen>
                     color: goldAccent
                         ? AppColors.goldText
                         : AppColors.tealText,
-                    fontSize: 11,
+                    fontSize: AppFontSize.caption,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
                   ),
@@ -1177,7 +1163,7 @@ class _HomeScreenState extends State<HomeScreen>
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppColors.navyText,
-                fontSize: 16,
+                fontSize: AppFontSize.listTitle,
                 height: 1.25,
                 fontWeight: FontWeight.w800,
               ),
@@ -1189,7 +1175,7 @@ class _HomeScreenState extends State<HomeScreen>
               item.provider,
               style: TextStyle(
                 color: AppColors.secondaryText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -1211,7 +1197,7 @@ class _HomeScreenState extends State<HomeScreen>
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: AppColors.secondaryText,
-                      fontSize: 12,
+                      fontSize: AppFontSize.caption,
                     ),
                   ),
                 ),
@@ -1318,7 +1304,7 @@ class _HomeScreenState extends State<HomeScreen>
     QuickActionItem action,
     int index,
   ) {
-    final radius = BorderRadius.circular(20);
+    final radius = BorderRadius.circular(AppRadii.card);
 
     // A "Soon" badge under the label when the tile opens a feature that is
     // not built yet
@@ -1331,13 +1317,7 @@ class _HomeScreenState extends State<HomeScreen>
         DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: radius,
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.045),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
+            boxShadow: AppShadows.card,
           ),
           child: Material(
             color: AppColors.softBackground,
@@ -1365,7 +1345,7 @@ class _HomeScreenState extends State<HomeScreen>
                           : AppColors.lightTeal.withValues(
                               alpha: 0.55,
                             ),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadii.small),
                     ),
                     child: Icon(
                       action.icon,
@@ -1395,15 +1375,17 @@ class _HomeScreenState extends State<HomeScreen>
             children: [
               ConstrainedBox(
                 constraints: BoxConstraints(
-                  minHeight:
-                      MediaQuery.textScalerOf(context).scale(12) * 1.25 * 2,
+                  minHeight: MediaQuery.textScalerOf(context)
+                          .scale(AppFontSize.caption) *
+                      1.25 *
+                      2,
                 ),
                 child: Text(
                   action.title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 12,
+                    fontSize: AppFontSize.caption,
                     fontWeight: FontWeight.w600,
                     height: 1.25,
                   ),
@@ -1445,17 +1427,11 @@ class _HomeScreenState extends State<HomeScreen>
           padding: const EdgeInsets.all(21),
           decoration: BoxDecoration(
             color: AppColors.softBackground,
-            borderRadius: BorderRadius.circular(27),
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
             border: Border.all(
               color: AppColors.tealText.withValues(alpha: 0.18),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.04),
-                blurRadius: 16,
-                offset: const Offset(0, 7),
-              ),
-            ],
+            boxShadow: AppShadows.card,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1472,7 +1448,7 @@ class _HomeScreenState extends State<HomeScreen>
                           AppColors.teal,
                         ],
                       ),
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(AppRadii.field),
                     ),
                     // The Job Demand Heatmap's icon: "Explore Market"
                     // opens it
@@ -1493,7 +1469,7 @@ class _HomeScreenState extends State<HomeScreen>
                           'Technology roles are in demand',
                           style: TextStyle(
                             color: AppColors.navyText,
-                            fontSize: 15.5,
+                            fontSize: AppFontSize.label,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -1502,7 +1478,7 @@ class _HomeScreenState extends State<HomeScreen>
                           'Saudi Arabia',
                           style: TextStyle(
                             color: AppColors.secondaryText,
-                            fontSize: 12,
+                            fontSize: AppFontSize.caption,
                           ),
                         ),
                       ],
@@ -1518,13 +1494,13 @@ class _HomeScreenState extends State<HomeScreen>
                       color: AppColors.gold.withValues(
                         alpha: 0.12,
                       ),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadii.card),
                     ),
                     child: Text(
                       'HIGH',
                       style: TextStyle(
                         color: AppColors.goldText,
-                        fontSize: 11,
+                        fontSize: AppFontSize.caption,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -1538,7 +1514,7 @@ class _HomeScreenState extends State<HomeScreen>
                 'Skills employers are looking for',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -1563,7 +1539,7 @@ class _HomeScreenState extends State<HomeScreen>
                 type: MaterialType.transparency,
                 child: InkWell(
                 onTap: () => _openScreen((_) => marketScreen),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
                 // 48 dp tall so the short link is easy to tap. The gap above
                 // is smaller by the same amount, so the text stays in place.
                 child: ConstrainedBox(
@@ -1578,7 +1554,7 @@ class _HomeScreenState extends State<HomeScreen>
                             : null,
                         style: TextStyle(
                           color: AppColors.tealText,
-                          fontSize: 12.5,
+                          fontSize: AppFontSize.caption,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -1617,13 +1593,13 @@ class _HomeScreenState extends State<HomeScreen>
         color: AppColors.lightTeal.withValues(
           alpha: 0.43,
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Text(
         name,
         style: TextStyle(
           color: AppColors.secondaryNavyText,
-          fontSize: 12,
+          fontSize: AppFontSize.caption,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -1653,14 +1629,8 @@ class _HomeScreenState extends State<HomeScreen>
                 AppColors.teal,
               ],
             ),
-            borderRadius: BorderRadius.circular(28),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.15),
-                blurRadius: 22,
-                offset: const Offset(0, 9),
-              ),
-            ],
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
+            boxShadow: AppShadows.hero,
           ),
           child: Stack(
             children: [
@@ -1709,7 +1679,7 @@ class _HomeScreenState extends State<HomeScreen>
                           decoration: BoxDecoration(
                             color: AppColors.gold,
                             borderRadius:
-                                BorderRadius.circular(20),
+                                BorderRadius.circular(AppRadii.card),
                           ),
                         ),
                         const SizedBox(width: 11),
@@ -1717,7 +1687,7 @@ class _HomeScreenState extends State<HomeScreen>
                           'Explore Masra',
                           style: TextStyle(
                             color: AppColors.onBrand,
-                            fontSize: 21,
+                            fontSize: AppFontSize.sectionTitle,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -1732,7 +1702,7 @@ class _HomeScreenState extends State<HomeScreen>
                         color: AppColors.onBrand.withValues(
                           alpha: 0.72,
                         ),
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         height: 1.5,
                       ),
                     ),
@@ -1745,13 +1715,11 @@ class _HomeScreenState extends State<HomeScreen>
                         backgroundColor: AppColors.gold,
                         foregroundColor: AppColors.onGold,
                         elevation: 0,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 19,
-                          vertical: 13,
-                        ),
+                        padding: AppButtonMetrics.goldPadding,
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(
+                            AppButtonMetrics.goldRadius,
+                          ),
                         ),
                       ),
                       child: const Row(
@@ -1760,8 +1728,8 @@ class _HomeScreenState extends State<HomeScreen>
                           Text(
                             'View All Features',
                             style: TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
+                              fontSize: AppButtonMetrics.goldLabelSize,
+                              fontWeight: AppButtonMetrics.labelWeight,
                             ),
                           ),
                           SizedBox(width: 9),
@@ -1797,7 +1765,7 @@ class _HomeScreenState extends State<HomeScreen>
           title,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 21,
+            fontSize: AppFontSize.sectionTitle,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.4,
           ),
@@ -1809,7 +1777,7 @@ class _HomeScreenState extends State<HomeScreen>
           subtitle,
           style: TextStyle(
             color: AppColors.secondaryText,
-            fontSize: 12.5,
+            fontSize: AppFontSize.caption,
             height: 1.4,
           ),
         ),
@@ -1830,13 +1798,7 @@ class _HomeScreenState extends State<HomeScreen>
             color: AppColors.lightGray.withValues(alpha: 0.8),
           ),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.055),
-            blurRadius: 18,
-            offset: const Offset(0, -5),
-          ),
-        ],
+        boxShadow: AppShadows.bottomBar,
       ),
       child: SafeArea(
         top: false,
@@ -1946,7 +1908,7 @@ class _HomeScreenState extends State<HomeScreen>
                 alpha: 0.58,
               )
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Icon(
         icon,
@@ -1981,7 +1943,7 @@ class _HomeScreenState extends State<HomeScreen>
                 color: selected
                     ? AppColors.tealText
                     : AppColors.secondaryText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 fontWeight: selected
                     ? FontWeight.w700
                     : FontWeight.w500,
@@ -2108,16 +2070,7 @@ class JourneyNode extends StatelessWidget {
                 ),
                 width: current ? 2 : 1,
               ),
-              boxShadow: current
-                  ? [
-                      BoxShadow(
-                        color:
-                            AppColors.gold.withValues(alpha: 0.16),
-                        blurRadius: 16,
-                        spreadRadius: 2,
-                      ),
-                    ]
-                  : null,
+              boxShadow: current ? AppShadows.journeyGlow : null,
             ),
             child: Icon(
               completed
@@ -2138,7 +2091,7 @@ class JourneyNode extends StatelessWidget {
               color: current || completed
                   ? AppColors.navyText
                   : AppColors.secondaryText,
-              fontSize: 14,
+              fontSize: AppFontSize.bodyLarge,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -2149,7 +2102,7 @@ class JourneyNode extends StatelessWidget {
             subtitle,
             style: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
               height: 1.25,
             ),
           ),

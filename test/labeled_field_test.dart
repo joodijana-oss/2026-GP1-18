@@ -124,7 +124,12 @@ void main() {
       final profile = File('lib/screens/profile_screen.dart').readAsStringSync();
       expect(
         profile,
-        contains('hintStyle: TextStyle(color: AppColors.hintText, fontSize: 13)'),
+        matches(
+          RegExp(
+            r'hintStyle: TextStyle\(\s*color: AppColors\.hintText,\s*'
+            r'fontSize: AppFontSize\.body,',
+          ),
+        ),
       );
       // It was only used for the faint hint
       expect(profile, isNot(contains('AppColors.onBrandMuted')));
