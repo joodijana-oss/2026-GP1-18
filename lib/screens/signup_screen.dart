@@ -17,8 +17,6 @@ class SignupScreen extends StatefulWidget {
 
 class _SignupScreenState extends State<SignupScreen>
     with SingleTickerProviderStateMixin {
-  final _formKey = GlobalKey<FormState>();
-
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -26,16 +24,25 @@ class _SignupScreenState extends State<SignupScreen>
 
   final _nameFocus = FocusNode();
   final _emailFocus = FocusNode();
+  final _confirmFocus = FocusNode();
 
   bool hidePassword = true;
   bool hideConfirmPassword = true;
   bool _loading = false;
 
-  // A field shows errors only after the user typed in it (or left it)
+  // A field shows its message only after the user left it, or after Create
+  // Account was tapped. The password checklist shows as soon as typing starts.
   bool _nameTouched = false;
   bool _emailTouched = false;
   bool _passwordTouched = false;
   bool _confirmTouched = false;
+
+  // True after Create Account was tapped once. From then on every field
+  // shows what is wrong with it now, and the message goes away as soon as
+  // the field is fixed.
+  bool _submitted = false;
+
+  final _scrollController = ScrollController();
 
   static const Color _successColor = PasswordRulesChecklist.successColor;
 
@@ -59,6 +66,9 @@ class _SignupScreenState extends State<SignupScreen>
     _emailFocus.addListener(() {
       if (!_emailFocus.hasFocus) setState(() => _emailTouched = true);
     });
+    _confirmFocus.addListener(() {
+      if (!_confirmFocus.hasFocus) setState(() => _confirmTouched = true);
+    });
 
     _backgroundController = AnimationController(
       vsync: this,
@@ -79,6 +89,7 @@ class _SignupScreenState extends State<SignupScreen>
   @override
   void dispose() {
     _backgroundController.dispose();
+    _scrollController.dispose();
 
     nameController.dispose();
     emailController.dispose();
@@ -87,16 +98,14 @@ class _SignupScreenState extends State<SignupScreen>
 
     _nameFocus.dispose();
     _emailFocus.dispose();
+    _confirmFocus.dispose();
 
     super.dispose();
   }
 
   void _onFieldChanged() {
     setState(() {
-      if (nameController.text.isNotEmpty) _nameTouched = true;
-      if (emailController.text.isNotEmpty) _emailTouched = true;
       if (passwordController.text.isNotEmpty) _passwordTouched = true;
-      if (confirmPasswordController.text.isNotEmpty) _confirmTouched = true;
     });
   }
 
@@ -122,13 +131,17 @@ class _SignupScreenState extends State<SignupScreen>
 
 Future<void> createAccount() async {
   if (_loading) return; // a second tap in the same frame
-  // Show the message under every empty or invalid field, even untouched ones
-  setState(() {
-    _nameTouched = true;
-    _emailTouched = true;
-    _confirmTouched = true;
-  });
-  if (!_formKey.currentState!.validate()) return;
+  // Show the message under every empty or invalid field, even untouched
+  // ones. The fields are checked here, not by the Form, so a message
+  // never stays after its field is fixed. A new field must be added here.
+  setState(() => _submitted = true);
+  final errors = [
+    _nameError(nameController.text),
+    _emailError(emailController.text),
+    _passwordError(passwordController.text),
+    _confirmError(confirmPasswordController.text),
+  ];
+  if (errors.any((error) => error != null)) return;
 
   setState(() => _loading = true);
 
@@ -370,7 +383,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
           // =====================================================
           SafeArea(
             child: SingleChildScrollView(
-    
+              controller: _scrollController,
               child: Column(
                 children: [
                   // =================================================
@@ -420,7 +433,6 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                       ),
                     ),
                     child: Form(
-                      key: _formKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -473,10 +485,9 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             hint: 'Enter your name',
                             icon: Icons.person_outline_rounded,
                             focusNode: _nameFocus,
-                            errorText: _nameTouched
+                            errorText: _nameTouched || _submitted
                                 ? _nameError(nameController.text)
                                 : null,
-                            validator: _nameError,
                           ),
 
                           const SizedBox(height: 17),
@@ -491,7 +502,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             icon: Icons.mail_outline_rounded,
                             keyboardType: TextInputType.emailAddress,
                             focusNode: _emailFocus,
-                            errorText: _emailTouched
+                            errorText: _emailTouched || _submitted
                                 ? _emailError(emailController.text)
                                 : null,
                             // Green check once the email is valid
@@ -503,7 +514,6 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                     size: 21,
                                   )
                                 : null,
-                            validator: _emailError,
                           ),
 
                           const SizedBox(height: 17),
@@ -532,7 +542,11 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                 size: 21,
                               ),
                             ),
-                            validator: _passwordError,
+                            // Before the first Create Account tap the
+                            // rules checklist is the only feedback.
+                            errorText: _submitted
+                                ? _passwordError(passwordController.text)
+                                : null,
                           ),
 
                           // Live rules checklist, shown once typing starts
@@ -554,6 +568,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             hint: 'Re-enter your password',
                             icon: Icons.verified_user_outlined,
                             obscureText: hideConfirmPassword,
+                            focusNode: _confirmFocus,
                             suffixIcon: IconButton(
                               tooltip: 'Show or hide password',
                               onPressed: () {
@@ -570,17 +585,16 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                 size: 21,
                               ),
                             ),
-                            errorText: _confirmTouched
+                            errorText: _confirmTouched || _submitted
                                 ? _confirmError(confirmPasswordController.text)
                                 : null,
-                            helperText: _confirmTouched &&
+                            helperText: (_confirmTouched || _submitted) &&
                                     _confirmError(
                                           confirmPasswordController.text,
                                         ) ==
                                         null
                                 ? 'Passwords match.'
                                 : null,
-                            validator: _confirmError,
                           ),
 
                           const SizedBox(height: 28),
@@ -700,14 +714,31 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             width: double.infinity,
                             height: 55,
                             child: OutlinedButton(
-                              onPressed: () {
-   Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const LoginScreen(),
-    ),
-  );
-},
+                              onPressed: () async {
+                                // Leave the field being typed in. If it kept
+                                // the focus, coming back would scroll the
+                                // form down to it again.
+                                FocusManager.instance.primaryFocus?.unfocus();
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const LoginScreen(),
+                                  ),
+                                );
+                                if (!mounted) return;
+                                // Back from Log In: no messages from the last
+                                // attempt, and the form starts at the top
+                                // again. What was typed stays.
+                                setState(() {
+                                  _submitted = false;
+                                  _nameTouched = false;
+                                  _emailTouched = false;
+                                  _confirmTouched = false;
+                                });
+                                if (_scrollController.hasClients) {
+                                  _scrollController.jumpTo(0);
+                                }
+                              },
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: AppColors.navyText,
                                 side: BorderSide(
@@ -757,7 +788,6 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
     FocusNode? focusNode,
     String? errorText,
     String? helperText,
-    String? Function(String?)? validator,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -778,7 +808,6 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
           focusNode: focusNode,
           obscureText: obscureText,
           keyboardType: keyboardType,
-          validator: validator,
           style: TextStyle(
             color: AppColors.navyText,
             fontSize: 14.5,
