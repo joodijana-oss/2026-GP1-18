@@ -394,7 +394,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                     child: Column(
                       children: [
                         
-                        SizedBox(height: 95),
+                        SizedBox(height: 42),
 
                         // ---------------------------------------------
                         // SUBTITLE
@@ -421,9 +421,9 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                     width: double.infinity,
                     padding: const EdgeInsets.fromLTRB(
                       24,
-                      30,
+                      26,
                       24,
-                      28,
+                      20,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.background,
@@ -474,7 +474,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             ),
                           ),
 
-                          const SizedBox(height: 27),
+                          const SizedBox(height: 22),
 
                           // =================================================
                           // FULL NAME
@@ -490,7 +490,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                 : null,
                           ),
 
-                          const SizedBox(height: 17),
+                          const SizedBox(height: 14),
 
                           // =================================================
                           // EMAIL
@@ -516,7 +516,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                 : null,
                           ),
 
-                          const SizedBox(height: 17),
+                          const SizedBox(height: 14),
 
                           // =================================================
                           // PASSWORD
@@ -557,7 +557,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             ),
                           ],
 
-                          const SizedBox(height: 17),
+                          const SizedBox(height: 14),
 
                           // =================================================
                           // CONFIRM PASSWORD
@@ -597,7 +597,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                 : null,
                           ),
 
-                          const SizedBox(height: 28),
+                          const SizedBox(height: 22),
 
                           // =================================================
                           // CREATE ACCOUNT BUTTON
@@ -671,7 +671,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             ),
                           ),
 
-                          const SizedBox(height: 25),
+                          const SizedBox(height: 20),
 
                           // =================================================
                           // ALREADY WITH US
@@ -705,7 +705,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             ],
                           ),
 
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 16),
 
                           // =================================================
                           // LOGIN BUTTON
@@ -759,8 +759,6 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                               ),
                             ),
                           ),
-
-                          const SizedBox(height: 10),
                         ],
                       ),
                     ),
