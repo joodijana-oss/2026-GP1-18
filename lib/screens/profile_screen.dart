@@ -3451,6 +3451,13 @@ class _ProfileScreenState extends State<ProfileScreen>
     return DropdownButtonFormField<String>(
       initialValue: value,
       isExpanded: true,
+      // The dropdown draws its hint itself and ignores the decoration's
+      // hintStyle, so the hint's colour and size are set here.
+      hint: Text(
+        hint,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(color: AppColors.hintText, fontSize: 13),
+      ),
       items: options.entries
           .map(
             (entry) => DropdownMenuItem<String>(

@@ -2919,7 +2919,7 @@ SizedBox(
 
               color: AppColors
 
-                  .mediumGray,
+                  .hintText,
 
               fontSize: 13,
 
@@ -3123,6 +3123,14 @@ SizedBox(
 
           isExpanded: true,
 
+          // The dropdown draws its hint itself and ignores the decoration's
+          // hintStyle, so the hint's colour and size are set here.
+          hint: Text(
+            hint,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: AppColors.hintText, fontSize: 13),
+          ),
+
           items: items,
 
           onChanged: onChanged,
@@ -3168,18 +3176,6 @@ SizedBox(
           decoration: InputDecoration(
 
             hintText: hint,
-
-            hintStyle:
-
-                TextStyle(
-
-              color: AppColors
-
-                  .mediumGray,
-
-              fontSize: 13,
-
-            ),
 
             prefixIcon: Icon(
 
