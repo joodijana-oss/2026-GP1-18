@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../services/user_service.dart';
@@ -173,7 +175,8 @@ class _HomeScreenState extends State<HomeScreen>
       title: 'Analyze your readiness',
       description:
           'Discover your strengths and skill gaps for your target career path.',
-      buttonLabel: 'Start Analysis',
+      // Opens the page; "Analyze CV" on that page starts the analysis
+      buttonLabel: 'Go to AI Career Analysis',
       destination: (_) => const CareerAnalysisScreen(),
     ),
     _NextStepContent(
@@ -713,15 +716,19 @@ class _HomeScreenState extends State<HomeScreen>
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
-                                step.buttonLabel,
-                                semanticsLabel: soon
-                                    ? '${step.buttonLabel}, Coming soon'
-                                    : null,
-                                style: const TextStyle(
-                                  color: AppColors.onBrand,
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w700,
+                              // A long label wraps inside the card at large
+                              // text instead of running off it.
+                              Flexible(
+                                child: Text(
+                                  step.buttonLabel,
+                                  semanticsLabel: soon
+                                      ? '${step.buttonLabel}, Coming soon'
+                                      : null,
+                                  style: const TextStyle(
+                                    color: AppColors.onBrand,
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 7),
@@ -929,7 +936,7 @@ class _HomeScreenState extends State<HomeScreen>
           _recommendationsMessage(
             icon: Icons.document_scanner_outlined,
             text: 'Analyze your CV to get certifications that fit your skill gaps.',
-            buttonLabel: 'Start Analysis',
+            buttonLabel: 'AI Career Analysis',
             onPressed: () =>
                 _openScreen((_) => const CareerAnalysisScreen()),
           )
@@ -979,46 +986,93 @@ class _HomeScreenState extends State<HomeScreen>
             color: AppColors.tealText.withValues(alpha: 0.16),
           ),
         ),
-        child: Row(
-          children: [
-            Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(
-                color: AppColors.lightTeal.withValues(alpha: 0.60),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(icon, color: AppColors.tealText, size: 23),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Text(
-                text,
-                style: TextStyle(
-                  color: AppColors.secondaryText,
-                  fontSize: 13,
-                  height: 1.4,
+        // The link's widest size depends on the row's width.
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // The width the message and the link share: the row less the
+            // icon and the two gaps.
+            final shared = constraints.maxWidth - 46 - 14 - 8;
+            final linkStyle = TextStyle(
+              color: AppColors.tealText,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            );
+
+            return Row(
+              children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: AppColors.lightTeal.withValues(alpha: 0.60),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(icon, color: AppColors.tealText, size: 23),
                 ),
-              ),
-            ),
-            if (buttonLabel != null && onPressed != null) ...[
-              const SizedBox(width: 8),
-              TextButton(
-                onPressed: onPressed,
-                child: Text(
-                  buttonLabel,
-                  style: TextStyle(
-                    color: AppColors.tealText,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    text,
+                    style: TextStyle(
+                      color: AppColors.secondaryText,
+                      fontSize: 13,
+                      height: 1.4,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ],
+                if (buttonLabel != null && onPressed != null) ...[
+                  const SizedBox(width: 8),
+                  // A short label such as "Try Again" takes only its own
+                  // width and the message gets the rest. A long one gets at
+                  // most half and wraps, so it does not squeeze the message
+                  // or run off the card, but never less than its longest
+                  // word plus the button's side padding (24 at normal text
+                  // size, its largest), so no word is split.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: math.min(
+                        shared,
+                        math.max(
+                          shared / 2,
+                          _longestWordWidth(buttonLabel, linkStyle) + 24,
+                        ),
+                      ),
+                    ),
+                    child: TextButton(
+                      onPressed: onPressed,
+                      child: Text(
+                        buttonLabel,
+                        textAlign: TextAlign.center,
+                        style: linkStyle,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            );
+          },
         ),
       ),
     );
+  }
+
+  // The width of the longest word of [label] at the phone's text size, as a
+  // TextButton draws it (its text style is the theme's labelLarge with
+  // [style] on top).
+  double _longestWordWidth(String label, TextStyle style) {
+    final buttonStyle =
+        Theme.of(context).textTheme.labelLarge?.merge(style) ?? style;
+    var longest = 0.0;
+    for (final word in label.split(' ')) {
+      final painter = TextPainter(
+        text: TextSpan(text: word, style: buttonStyle),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout();
+      longest = math.max(longest, painter.width);
+      painter.dispose();
+    }
+    return longest.ceilToDouble();
   }
 
   Widget _recommendationCard(
@@ -1190,7 +1244,8 @@ class _HomeScreenState extends State<HomeScreen>
   Widget _buildQuickActions() {
     final actions = [
       QuickActionItem(
-        title: 'Analyze CV',
+        // Names the page it opens, on two lines like "Practice\nInterview"
+        title: 'AI Career\nAnalysis',
         icon: Icons.document_scanner_outlined,
         destination: (_) => const CareerAnalysisScreen(),
       ),

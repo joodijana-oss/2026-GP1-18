@@ -369,7 +369,7 @@ void main() {
 
       expect(_tileBadge('Match a Job'), findsOneWidget);
       expect(_tileBadge('Practice\nInterview'), findsOneWidget);
-      expect(_tileBadge('Analyze CV'), findsNothing);
+      expect(_tileBadge('AI Career\nAnalysis'), findsNothing);
       expect(_tileBadge('Improve CV'), findsNothing);
       expect(tester.widget<SoonBadge>(_tileBadge('Match a Job')).small, isTrue);
     });
@@ -390,7 +390,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        tester.getSemantics(find.text('Analyze CV')).label,
+        tester.getSemantics(find.text('AI Career\nAnalysis')).label,
         isNot(contains('Coming soon')),
       );
       semantics.dispose();
@@ -412,7 +412,9 @@ void main() {
       );
       // Stage 0: the button opens Career Analysis, which is built
       expect(
-        find.bySemanticsLabel(RegExp(r'Start Analysis[\s\S]*Coming soon')),
+        find.bySemanticsLabel(
+          RegExp(r'Go to AI Career Analysis[\s\S]*Coming soon'),
+        ),
         findsNothing,
       );
 
@@ -507,7 +509,7 @@ void main() {
       _setSurface(tester, const Size(390, 2600));
       await _pumpHome(tester);
 
-      expect(find.text('Start Analysis'), findsWidgets);
+      expect(find.text('Go to AI Career Analysis'), findsOneWidget);
       expect(
         find.byWidgetPredicate((w) => w is SoonBadge && w.onBrand),
         findsNothing,
@@ -571,7 +573,7 @@ void main() {
 
       final heights = [
         for (final label in [
-          'Analyze CV',
+          'AI Career\nAnalysis',
           'Improve CV',
           'Match a Job',
           'Practice\nInterview',
