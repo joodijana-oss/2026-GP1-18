@@ -707,6 +707,32 @@ await UserService().saveCv(
 
   Widget build(BuildContext context) {
 
+    return PopScope(
+
+      // On steps 2 and 3 the phone's back button goes to the previous step,
+
+      // like "Previous Step", instead of closing the app and losing what was
+
+      // entered. On step 1 it works as before.
+
+      canPop: currentStep == 0,
+
+      onPopInvokedWithResult: (didPop, _) {
+
+        if (!didPop) previousStep();
+
+      },
+
+      child: _buildPage(context),
+
+    );
+
+  }
+
+
+
+  Widget _buildPage(BuildContext context) {
+
     return Scaffold(
 
       backgroundColor: AppColors.background,
