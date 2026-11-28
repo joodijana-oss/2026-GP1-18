@@ -16,6 +16,8 @@ import '../constants/profile_options.dart';
 
 import '../theme/app_colors.dart';
 
+import '../widgets/log_out_dialog.dart';
+
 import 'home_screen.dart';
 
 import 'signup_screen.dart';
@@ -380,6 +382,19 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
     }
 
+  }
+
+  // Step 1 has no step before it, so its back arrow logs out and opens
+  // Sign Up. It asks first, with the same dialog as Log Out in Profile.
+  Future<void> _confirmLeaveSetup() async {
+    if (!await confirmLogOut(context)) return;
+    await FirebaseAuth.instance.signOut();
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => const SignupScreen()),
+      (route) => false,
+    );
   }
 
   // =========================================================
@@ -983,9 +998,15 @@ SizedBox(
 
   child: Padding(
 
-    padding: const EdgeInsets.symmetric(
+    // The back button's 48 dp touch area is 3 wider than its 42 dp box on
+    // each side, so the left padding and the space above are 3 less. The
+    // box and the step number stay where they were.
 
-      horizontal: 22,
+    padding: const EdgeInsets.only(
+
+      left: 19,
+
+      right: 22,
 
     ),
 
@@ -993,7 +1014,7 @@ SizedBox(
 
       children: [
 
-        const SizedBox(height: 8),
+        const SizedBox(height: 5),
 
         Row(
 
@@ -1001,61 +1022,54 @@ SizedBox(
 
             // BACK ARROW
 
-            GestureDetector(
+            // The button draws the 42 dp box itself, so its touch area is
+            // the full 48 dp around the box, not 40 dp inside it.
 
-              onTap: currentStep > 0
-    ? previousStep
-    : () async {
-        await FirebaseAuth.instance.signOut();
+            IconButton(
 
-        if (!context.mounted) return;
+              tooltip: 'Back',
 
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const SignupScreen(),
-          ),
-          (route) => false,
-        );
-      },
+              onPressed: currentStep > 0 ? previousStep : _confirmLeaveSetup,
 
-              child: Container(
+              style: IconButton.styleFrom(
 
-                width: 42,
+                fixedSize: const Size(42, 42),
 
-                height: 42,
+                minimumSize: const Size(42, 42),
 
-                decoration: BoxDecoration(
+                backgroundColor: AppColors.onBrand.withValues(
+
+                  alpha: 0.13,
+
+                ),
+
+                side: BorderSide(
 
                   color: AppColors.onBrand.withValues(
 
-                    alpha: 0.13,
+                    alpha: 0.18,
 
                   ),
+
+                ),
+
+                shape: RoundedRectangleBorder(
 
                   borderRadius: BorderRadius.circular(14),
 
-                  border: Border.all(
-
-                    color: AppColors.onBrand.withValues(
-
-                      alpha: 0.18,
-
-                    ),
-
-                  ),
-
                 ),
 
-                child: const Icon(
+                tapTargetSize: MaterialTapTargetSize.padded,
 
-                  Icons.arrow_back_rounded,
+              ),
 
-                  color: AppColors.onBrand,
+              icon: const Icon(
 
-                  size: 22,
+                Icons.arrow_back_rounded,
 
-                ),
+                color: AppColors.onBrand,
+
+                size: 22,
 
               ),
 

@@ -30,6 +30,8 @@ import '../widgets/analysis_update_prompt.dart';
 
 import '../widgets/labeled_field.dart';
 
+import '../widgets/log_out_dialog.dart';
+
 import '../widgets/profile_avatar.dart';
 
 import 'explore_screen.dart';
@@ -3656,107 +3658,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Future<void> _confirmLogout() async {
 
-    final confirmed = await showDialog<bool>(
-
-      context: context,
-
-      builder: (dialogContext) {
-
-        return AlertDialog(
-
-          backgroundColor: AppColors.softBackground,
-
-          shape: RoundedRectangleBorder(
-
-            borderRadius: BorderRadius.circular(24),
-
-          ),
-
-          title: Text(
-
-            'Log Out',
-
-            style: TextStyle(
-
-              color: AppColors.navyText,
-
-              fontSize: 19,
-
-              fontWeight: FontWeight.w800,
-
-            ),
-
-          ),
-
-          content: Text(
-
-            'Are you sure you want to log out?',
-
-            style: TextStyle(
-
-              color: AppColors.secondaryText,
-
-              fontSize: 13,
-
-              height: 1.45,
-
-            ),
-
-          ),
-
-          actions: [
-
-            TextButton(
-
-              onPressed: () => Navigator.pop(dialogContext, false),
-
-              child: Text(
-
-                'Cancel',
-
-                style: TextStyle(
-
-                  color: AppColors.secondaryText,
-
-                  fontWeight: FontWeight.w700,
-
-                ),
-
-              ),
-
-            ),
-
-            TextButton(
-
-              onPressed: () => Navigator.pop(dialogContext, true),
-
-              child: const Text(
-
-                'Confirm',
-
-                style: TextStyle(
-
-                  color: _logoutRed,
-
-                  fontWeight: FontWeight.w700,
-
-                ),
-
-              ),
-
-            ),
-
-          ],
-
-        );
-
-      },
-
-    );
-
-
-
-    if (confirmed != true) return;
+    if (!await confirmLogOut(context)) return;
 
 
 
