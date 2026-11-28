@@ -1686,7 +1686,7 @@ class _HomeScreenState extends State<HomeScreen>
                       onPressed: _switchToExploreTab,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.gold,
-                        foregroundColor: AppColors.onBrand,
+                        foregroundColor: AppColors.onGold,
                         elevation: 0,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 19,

@@ -100,4 +100,8 @@ class AppColors {
   static const Color onBrandGray = Color(0xFFE6EAED);
 
   static const Color onBrandMuted = Color(0xFFB8C2C8);
+
+  // Text and icons on a gold fill (View All Features). Gold is the same in
+  // both modes, so this is too. Navy reads on it; white does not.
+  static const Color onGold = Color(0xFF06365A);
 }
