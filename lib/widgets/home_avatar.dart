@@ -118,49 +118,57 @@ class _HomeAvatarState extends State<HomeAvatar> {
       label: 'Open profile',
       child: GestureDetector(
         onTap: widget.onOpenProfile,
-        // The label above is read instead of the letter or the photo.
-        child: ExcludeSemantics(
-          child: Container(
-            width: _size,
-            height: _size,
-            padding: const EdgeInsets.all(_frame),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [AppColors.secondaryNavy, AppColors.teal],
-              ),
-              borderRadius: BorderRadius.circular(_radius),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.teal.withValues(alpha: 0.15),
-                  blurRadius: 12,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-            ),
-            alignment: Alignment.center,
-            // Fades between the letter and the photo. A changed photo keeps
-            // the old picture until the new one is ready (gaplessPlayback).
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              child: photo == null
-                  ? KeyedSubtree(key: const ValueKey('letter'), child: letter)
-                  : ClipRRect(
-                      key: const ValueKey('photo'),
-                      borderRadius: BorderRadius.circular(_radius - _frame),
-                      child: Image.memory(
-                        photo,
-                        width: _size - 2 * _frame,
-                        height: _size - 2 * _frame,
-                        cacheWidth: decodeWidth,
-                        fit: BoxFit.cover,
-                        gaplessPlayback: true,
-                        // A picture that cannot be shown falls back to the letter.
-                        errorBuilder: (context, error, stackTrace) =>
-                            Center(child: letter),
-                      ),
+        // The square is 46 dp; the 1 dp around it is part of the 48 dp
+        // touch area.
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox.square(
+          dimension: 48,
+          child: Center(
+            // The label above is read instead of the letter or the photo.
+            child: ExcludeSemantics(
+              child: Container(
+                width: _size,
+                height: _size,
+                padding: const EdgeInsets.all(_frame),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppColors.secondaryNavy, AppColors.teal],
+                  ),
+                  borderRadius: BorderRadius.circular(_radius),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.teal.withValues(alpha: 0.15),
+                      blurRadius: 12,
+                      offset: const Offset(0, 5),
                     ),
+                  ],
+                ),
+                alignment: Alignment.center,
+                // Fades between the letter and the photo. A changed photo keeps
+                // the old picture until the new one is ready (gaplessPlayback).
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: photo == null
+                      ? KeyedSubtree(key: const ValueKey('letter'), child: letter)
+                      : ClipRRect(
+                          key: const ValueKey('photo'),
+                          borderRadius: BorderRadius.circular(_radius - _frame),
+                          child: Image.memory(
+                            photo,
+                            width: _size - 2 * _frame,
+                            height: _size - 2 * _frame,
+                            cacheWidth: decodeWidth,
+                            fit: BoxFit.cover,
+                            gaplessPlayback: true,
+                            // A picture that cannot be shown falls back to the letter.
+                            errorBuilder: (context, error, stackTrace) =>
+                                Center(child: letter),
+                          ),
+                        ),
+                ),
+              ),
             ),
           ),
         ),

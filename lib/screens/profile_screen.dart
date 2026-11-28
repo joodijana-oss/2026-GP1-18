@@ -1220,7 +1220,11 @@ class _ProfileScreenState extends State<ProfileScreen>
 
       child: Container(
 
-        padding: const EdgeInsets.all(13),
+        // Less padding beside the pencil, so its full 48 dp touch area fits
+        // and the row keeps its height.
+        padding: onEdit != null
+            ? const EdgeInsets.fromLTRB(13, 9, 9, 9)
+            : const EdgeInsets.all(13),
 
         decoration: BoxDecoration(
 
@@ -1258,49 +1262,60 @@ class _ProfileScreenState extends State<ProfileScreen>
 
             Expanded(
 
-              child: Column(
+              // 4 more above and below the text beside a pencil, so it has the
+              // 13 of the other rows: a value on two lines or larger text
+              // gives the row the same height as a row without a pencil.
+              child: Padding(
 
-                crossAxisAlignment: CrossAxisAlignment.start,
+                padding: onEdit != null
+                    ? const EdgeInsets.symmetric(vertical: 4)
+                    : EdgeInsets.zero,
 
-                children: [
+                child: Column(
 
-                  Text(
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
-                    label,
+                  children: [
 
-                    style: TextStyle(
+                    Text(
 
-                      color: AppColors.secondaryText,
+                      label,
 
-                      fontSize: 12,
+                      style: TextStyle(
 
-                      fontWeight: FontWeight.w500,
+                        color: AppColors.secondaryText,
 
-                    ),
+                        fontSize: 12,
 
-                  ),
+                        fontWeight: FontWeight.w500,
 
-                  const SizedBox(height: 3),
-
-                  Text(
-
-                    value,
-
-                    style: TextStyle(
-
-                      color: AppColors.navyText,
-
-                      fontSize: 13,
-
-                      fontWeight: FontWeight.w700,
-
-                      height: 1.25,
+                      ),
 
                     ),
 
-                  ),
+                    const SizedBox(height: 3),
 
-                ],
+                    Text(
+
+                      value,
+
+                      style: TextStyle(
+
+                        color: AppColors.navyText,
+
+                        fontSize: 13,
+
+                        fontWeight: FontWeight.w700,
+
+                        height: 1.25,
+
+                      ),
+
+                    ),
+
+                  ],
+
+                ),
 
               ),
 
@@ -1310,7 +1325,6 @@ class _ProfileScreenState extends State<ProfileScreen>
               IconButton(
                 onPressed: onEdit,
                 tooltip: 'Edit $label',
-                visualDensity: VisualDensity.compact,
                 icon: Icon(
                   Icons.edit_outlined,
                   color: AppColors.tealText,

@@ -19,6 +19,15 @@ void main() {
     expect(find.text('Light'), findsOneWidget);
     expect(find.text('Dark'), findsOneWidget);
 
+    // Each option has a 48 dp touch area, and the pill drawn for the
+    // selected option is still 44 dp tall.
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    final pill = find.ancestor(
+      of: find.text('Auto'),
+      matching: find.byType(AnimatedContainer),
+    );
+    expect(tester.getSize(pill).height, 44);
+
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
     expect(theme.choice, AppThemeChoice.dark);

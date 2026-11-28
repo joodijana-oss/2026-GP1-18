@@ -527,9 +527,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       SliverToBoxAdapter(
         child: _entrance(delay: 100, child: _buildFilters(recs)),
       ),
-      _gap(16),
       _padded(_buildShowingRow(shown.length, recs.matched.length)),
-      _gap(14),
       if (shown.isEmpty)
         _padded(
           _buildInfoCard(
@@ -703,7 +701,8 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: _choiceLabel('Type'),
         ),
-        const SizedBox(height: 10),
+        // 4 less than before: each chip has 4 dp of touch area above it
+        const SizedBox(height: 6),
         _chipRow([
           _filterChip(
             label: 'All',
@@ -719,12 +718,12 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
               onTap: () => _chooseType(type),
             ),
         ]),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: _choiceLabel('Source'),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 6),
         _chipRow([
           _filterChip(
             label: 'All sources',
@@ -781,38 +780,44 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       label: label,
       child: GestureDetector(
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: selected ? AppColors.navy : AppColors.softBackground,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: selected ? AppColors.navy : AppColors.lightGray,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(
-                  icon,
-                  color: selected ? AppColors.onBrand : AppColors.tealText,
-                  size: 16,
-                ),
-                const SizedBox(width: 6),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  color: selected ? AppColors.onBrand : AppColors.navyText,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
-                ),
+        // The chip looks 40 dp tall; the 4 dp above and below it are part of
+        // its touch area, which is 48 dp tall.
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            height: 40,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: selected ? AppColors.navy : AppColors.softBackground,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: selected ? AppColors.navy : AppColors.lightGray,
               ),
-            ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(
+                    icon,
+                    color: selected ? AppColors.onBrand : AppColors.tealText,
+                    size: 16,
+                  ),
+                  const SizedBox(width: 6),
+                ],
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: selected ? AppColors.onBrand : AppColors.navyText,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -821,35 +826,52 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
 
   Widget _buildShowingRow(int shown, int total) {
     final filtered = _type != null || _source != null;
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            'Showing $shown of $total',
-            style: TextStyle(
-              color: AppColors.secondaryText,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        if (filtered)
-          GestureDetector(
-            onTap: _clearFilters,
-            behavior: HitTestBehavior.opaque,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text(
-                'Clear Filters',
-                style: TextStyle(
-                  color: AppColors.tealText,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                ),
+    // 48 dp tall with or without "Clear Filters", so the list does not jump
+    // when the link appears. The row also gives the space above and below it.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Showing $shown of $total',
+              style: TextStyle(
+                color: AppColors.secondaryText,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
-      ],
+          if (filtered)
+            // Its own node, so screen readers hear "Clear Filters, button"
+            // and not the "Showing" text with it.
+            Semantics(
+              container: true,
+              button: true,
+              child: GestureDetector(
+                onTap: _clearFilters,
+                behavior: HitTestBehavior.opaque,
+                // A 48 x 48 dp touch area around the short link
+                child: Container(
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    'Clear Filters',
+                    style: TextStyle(
+                      color: AppColors.tealText,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 

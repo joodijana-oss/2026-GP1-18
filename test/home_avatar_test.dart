@@ -123,6 +123,17 @@ final _letter = find.descendant(
   matching: find.text('S'),
 );
 
+/// The gradient square that is drawn. The touch area around it is larger.
+final _square = find.descendant(
+  of: find.byType(HomeAvatar),
+  matching: find.byWidgetPredicate(
+    (widget) =>
+        widget is Container &&
+        widget.decoration is BoxDecoration &&
+        (widget.decoration! as BoxDecoration).gradient != null,
+  ),
+);
+
 /// The bytes of the photo the avatar shows, or null when it shows none. The
 /// photo is decoded at a smaller size, so the bytes sit inside a ResizeImage.
 Uint8List? _shownBytes(WidgetTester tester) {
@@ -153,7 +164,9 @@ void main() {
 
     expect(_shownBytes(tester), same(_pngA));
     expect(_letter, findsNothing);
-    expect(tester.getSize(find.byType(HomeAvatar)), const Size(46, 46));
+    // A 48 dp touch area around the 46 dp square.
+    expect(tester.getSize(find.byType(HomeAvatar)), const Size(48, 48));
+    expect(tester.getSize(_square), const Size(46, 46));
     // The gradient shows as a 2 px frame around the photo.
     expect(tester.getSize(_image), const Size(42, 42));
     // Decoded at twice the box width, not at the saved size. Only the width
@@ -417,6 +430,7 @@ void main() {
     // The label is exactly this, so the letter is not read out.
     expect(tester.getSemantics(find.byType(HomeAvatar)).label, 'Open profile');
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
 
     final noPhoto = _FakePhotos();
     await tester.pumpWidget(Container());
@@ -429,6 +443,7 @@ void main() {
     );
     expect(tester.getSemantics(find.byType(HomeAvatar)).label, 'Open profile');
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
 
     handle.dispose();
   });
@@ -443,7 +458,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 1200));
 
         expect(find.byType(HomeAvatar), findsOneWidget);
-        expect(tester.getSize(find.byType(HomeAvatar)), const Size(46, 46));
+        expect(tester.getSize(find.byType(HomeAvatar)), const Size(48, 48));
+        expect(tester.getSize(_square), const Size(46, 46));
         // Without Firebase the name and the photo cannot be read.
         expect(
           find.descendant(

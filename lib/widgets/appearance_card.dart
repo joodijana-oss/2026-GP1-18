@@ -77,7 +77,9 @@ class AppearanceCard extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Container(
-                padding: const EdgeInsets.all(4),
+                // 2 dp less above and below: each option's touch area takes
+                // that space, so the track stays 52 dp tall.
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 decoration: BoxDecoration(
                   color: AppColors.lightGray.withValues(alpha: 0.6),
                   borderRadius: BorderRadius.circular(16),
@@ -129,27 +131,32 @@ class AppearanceCard extends StatelessWidget {
         child: InkWell(
           onTap: () => ThemeController.instance.setChoice(choice),
           borderRadius: BorderRadius.circular(12),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            height: 44,
-            decoration: BoxDecoration(
-              color: selected ? AppColors.teal : Colors.transparent,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(icon, size: 18, color: foreground),
-                const SizedBox(width: 6),
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: foreground,
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
+          // The pill is 44 dp tall; with 2 dp above and below it the touch
+          // area is 48 dp.
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              height: 44,
+              decoration: BoxDecoration(
+                color: selected ? AppColors.teal : Colors.transparent,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, size: 18, color: foreground),
+                  const SizedBox(width: 6),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: foreground,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

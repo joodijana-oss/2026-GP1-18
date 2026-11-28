@@ -1498,7 +1498,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ],
               ),
 
-              const SizedBox(height: 19),
+              const SizedBox(height: 6),
 
               // Job Demand Heatmap = the Saudi market feature in Explore
               Material(
@@ -1506,10 +1506,10 @@ class _HomeScreenState extends State<HomeScreen>
                 child: InkWell(
                 onTap: () => _openScreen((_) => marketScreen),
                 borderRadius: BorderRadius.circular(12),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 3,
-                  ),
+                // 48 dp tall so the short link is easy to tap. The gap above
+                // is smaller by the same amount, so the text stays in place.
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -1540,7 +1540,6 @@ class _HomeScreenState extends State<HomeScreen>
               // market feature is not built yet. Screen readers hear
               // "Coming soon" on the link instead of on the badge.
               if (marketSoon) ...[
-                const SizedBox(height: 8),
                 const ExcludeSemantics(child: SoonBadge()),
               ],
             ],
