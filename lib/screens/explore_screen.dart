@@ -148,16 +148,27 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
+  // The Home tab, and the back button when this page is the only one.
+  // Home is underneath only when this tab replaced a Profile that was
+  // opened from Home's avatar. Then going Home shows that Home again
+  // instead of stacking a second one. Otherwise this tab replaced Home, so
+  // a new Home takes its place (it loads fresh data).
+  void _goHome() {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.popUntil((route) => route.isFirst);
+    } else {
+      navigator.pushReplacement(
+        MaterialPageRoute(builder: (_) => const HomeScreen()),
+      );
+    }
+  }
+
   void _onBottomNavTap(int index) {
     if (index == _currentIndex) return;
 
     if (index == 0) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (_) => const HomeScreen(),
-        ),
-      );
+      _goHome();
     }
 
     // Community opens on top of this tab, so going back returns here.
@@ -186,6 +197,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return PopScope(
+      // When this page is the only one (opened from the bottom tabs), the
+      // phone's back button goes to Home, like the Home tab, instead of
+      // closing the app. With a page underneath, back works as usual,
+      // back-swipe preview included.
+      canPop: ModalRoute.canPopOf(context) ?? false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _goHome();
+      },
+      child: _buildPage(),
+    );
+  }
+
+  Widget _buildPage() {
     final filtered = _filteredFeatures;
 
     return Scaffold(

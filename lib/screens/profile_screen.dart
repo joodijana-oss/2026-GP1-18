@@ -460,17 +460,37 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Widget build(BuildContext context) {
 
-    return Scaffold(
+    return PopScope(
 
-      backgroundColor: AppColors.background,
+      // When this page is the only one (opened from the bottom tabs), the
 
-      bottomNavigationBar: _buildBottomNavigation(),
+      // phone's back button goes to Home, like the Home tab, instead of
 
-      body: SafeArea(
+      // closing the app. With a page underneath (Profile opened from Home's
 
-        bottom: false,
+      // avatar) back works as usual, back-swipe preview included.
 
-        child: _buildBody(),
+      canPop: ModalRoute.canPopOf(context) ?? false,
+
+      onPopInvokedWithResult: (didPop, _) {
+
+        if (!didPop) _goHome();
+
+      },
+
+      child: Scaffold(
+
+        backgroundColor: AppColors.background,
+
+        bottomNavigationBar: _buildBottomNavigation(),
+
+        body: SafeArea(
+
+          bottom: false,
+
+          child: _buildBody(),
+
+        ),
 
       ),
 
@@ -3532,15 +3552,33 @@ class _ProfileScreenState extends State<ProfileScreen>
 
 
 
+  // The Home tab, and the back button when this page is the only one.
+
+  // Home is underneath only when Profile was opened from Home's avatar (or
+
+  // this tab replaced a page that was). Then going Home shows that Home
+
+  // again instead of stacking a second one. Otherwise this tab replaced
+
+  // Home, so a new Home takes its place (it loads fresh data).
+
   void _goHome() {
 
-    Navigator.pushReplacement(
+    final navigator = Navigator.of(context);
 
-      context,
+    if (navigator.canPop()) {
 
-      MaterialPageRoute(builder: (_) => const HomeScreen()),
+      navigator.popUntil((route) => route.isFirst);
 
-    );
+    } else {
+
+      navigator.pushReplacement(
+
+        MaterialPageRoute(builder: (_) => const HomeScreen()),
+
+      );
+
+    }
 
   }
 
