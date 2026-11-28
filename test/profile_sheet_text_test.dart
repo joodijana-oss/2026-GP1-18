@@ -30,4 +30,10 @@ void main() {
           r'horizontal:\s*16,?\s*\)')),
     );
   });
+
+  test('field messages in the edit sheets can use up to three lines', () {
+    // Every field in the sheets (text, dropdown, date) uses this decoration.
+    final decoration = _profileMethod('InputDecoration _inputDecoration(');
+    expect(decoration, contains('errorMaxLines: 3'));
+  });
 }

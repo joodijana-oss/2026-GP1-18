@@ -3514,6 +3514,8 @@ class _ProfileScreenState extends State<ProfileScreen>
       hintText: hint,
       hintStyle: TextStyle(color: AppColors.hintText, fontSize: 13),
       errorText: errorText,
+      // At large text sizes a message needs more than one line
+      errorMaxLines: 3,
       prefixIcon: Icon(icon, color: AppColors.secondaryText, size: 21),
       suffixIcon: suffixIcon,
       filled: true,
