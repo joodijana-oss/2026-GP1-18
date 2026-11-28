@@ -11,6 +11,7 @@ import '../../services/claude_service.dart';
 import '../../services/job_market_service.dart';
 import '../../services/user_service.dart';
 import '../../theme/app_colors.dart';
+import '../../widgets/soon_badge.dart';
 import '../learning_roadmap/learning_roadmap_screen.dart';
 
 class CareerAnalysisScreen extends StatefulWidget {
@@ -1096,6 +1097,11 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
     );
   }
 
+  // The learning roadmap is not built yet. When it leaves comingSoonScreens
+  // (lib/widgets/soon_badge.dart), the badge and the spoken "Coming soon"
+  // go away by themselves.
+  bool get _roadmapSoon => isComingSoon(const LearningRoadmapScreen());
+
   Widget _buildNextStepCard() {
     return Container(
       width: double.infinity,
@@ -1142,6 +1148,14 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                     height: 1.5,
                   ),
                 ),
+
+                // A "Soon" badge, as on Home's "Your Next Step" card. The
+                // card isn't tapped as a whole, so screen readers hear
+                // "Coming soon" on the button instead of on the badge.
+                if (_roadmapSoon) ...[
+                  const SizedBox(height: 8),
+                  const ExcludeSemantics(child: SoonBadge()),
+                ],
               ],
             ),
           ),
@@ -1230,7 +1244,12 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
         ],
       ),
       child: ElevatedButton(
-        onPressed: _showRoadmapConfirmation,
+        // Opens the roadmap page straight away. It is not built yet, so
+        // there is nothing to confirm or create.
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const LearningRoadmapScreen()),
+        ),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
@@ -1239,7 +1258,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
             borderRadius: BorderRadius.circular(20),
           ),
         ),
-        child: const Row(
+        child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // Flexible: with a large system font the label wraps instead
@@ -1247,180 +1266,23 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
             Flexible(
               child: Text(
                 'Create My Roadmap',
+                semanticsLabel:
+                    _roadmapSoon ? 'Create My Roadmap, Coming soon' : null,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ),
-            SizedBox(width: 10),
-            Icon(
+            const SizedBox(width: 10),
+            const Icon(
               Icons.arrow_forward_rounded,
               size: 22,
             ),
           ],
         ),
       ),
-    );
-  }
-
-  // =========================================================
-  // ROADMAP CONFIRMATION
-  // =========================================================
-
-  void _showRoadmapConfirmation() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (bottomSheetContext) {
-        return Container(
-          padding: const EdgeInsets.fromLTRB(
-            24,
-            12,
-            24,
-            28,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.softBackground,
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(30),
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 42,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: AppColors.lightGray,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 22),
-              Row(
-                children: [
-                  Container(
-                    width: 46,
-                    height: 46,
-                    decoration: BoxDecoration(
-                      color: AppColors.lightTeal,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Icon(
-                      Icons.account_tree_outlined,
-                      color: AppColors.tealText,
-                      size: 24,
-                    ),
-                  ),
-                  const SizedBox(width: 13),
-                  Expanded(
-                    child: Text(
-                      'Create your learning roadmap?',
-                      style: TextStyle(
-                        color: AppColors.navyText,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Text(
-                'Masra will use your latest skill gaps and career goal to create a personalized learning roadmap.',
-                style: TextStyle(
-                  color: AppColors.secondaryText,
-                  fontSize: 14,
-                  height: 1.5,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: SizedBox(
-                      height: 54,
-                      child: OutlinedButton(
-                        onPressed: () {
-                          Navigator.pop(bottomSheetContext);
-                        },
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.navyText,
-                          side: BorderSide(
-                            color: AppColors.lightGray,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(18),
-                          ),
-                        ),
-                        child: const Text(
-                          'Cancel',
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Container(
-                      height: 54,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(18),
-                        gradient: LinearGradient(
-                          colors: [
-                            AppColors.navy,
-                            AppColors.secondaryNavy,
-                            AppColors.teal,
-                          ],
-                        ),
-                      ),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.pop(bottomSheetContext);
-
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  const LearningRoadmapScreen(),
-                            ),
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.transparent,
-                          shadowColor: Colors.transparent,
-                          foregroundColor: AppColors.onBrand,
-                          shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(18),
-                          ),
-                        ),
-                        child: const Text(
-                          'Create',
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      },
     );
   }
 

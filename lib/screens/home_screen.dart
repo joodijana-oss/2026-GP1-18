@@ -255,16 +255,23 @@ class _HomeScreenState extends State<HomeScreen>
       );
   }
 
-  // Unlocked stages open their screen; locked ones explain why
+  // Unlocked stages open their screen; locked ones explain why. A stage that
+  // comes after a feature that is not built yet can never unlock, so it says
+  // it is coming soon instead of asking the user to finish that feature.
+  // Only stages 0 and 1 are ever set today, so when a later stage's feature
+  // is built, real stage progress has to be saved and this rechecked.
   void _openJourneyStage(int stage) {
     if (stage > currentJourneyStage) {
-      final previous = _nextSteps[stage - 1].badge;
+      final previous = _nextSteps[stage - 1];
+      final message = opensComingSoon(context, previous.destination)
+          ? 'The ${_nextSteps[stage].badge} stage is coming soon.'
+          : 'Complete ${previous.badge} first to unlock this stage.';
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
             behavior: SnackBarBehavior.floating,
-            content: Text('Complete $previous first to unlock this stage.'),
+            content: Text(message),
           ),
         );
       return;
