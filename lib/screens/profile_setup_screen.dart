@@ -102,9 +102,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
   bool isPickingCv = false;
 
-  // Same red as the "Remove File" button
-  static const Color _cvErrorColor = Color(0xFFC94C4C);
-
   // True while the picked file is being validated
   bool isCheckingCv = false;
 
@@ -230,9 +227,12 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
               decoration: BoxDecoration(
 
+                // An error uses the same red as every other error on
+                // Setup, on a tint of it, so the icon reads in dark mode too
+
                 color: isError
 
-                    ? const Color(0xFFFCE8E8)
+                    ? AppColors.errorText.withValues(alpha: 0.10)
 
                     : const Color(0xFFE4F6EF),
 
@@ -250,7 +250,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
                 color: isError
 
-                    ? const Color(0xFFC94C4C)
+                    ? AppColors.errorText
 
                     : const Color(0xFF23966F),
 
@@ -1309,9 +1309,24 @@ SizedBox(
 
                             key: ValueKey(currentStep),
 
-                            child:
+                            // Field errors ("This field is required.") use
+                            // AppColors.errorText, the red of the CV error
+                            // on step 3, so every error on Setup has one
+                            // colour in light and dark mode.
 
-                                buildCurrentStep(),
+                            child: Theme(
+
+                              data: Theme.of(context).copyWith(
+
+                                colorScheme: Theme.of(context)
+                                    .colorScheme
+                                    .copyWith(error: AppColors.errorText),
+
+                              ),
+
+                              child: buildCurrentStep(),
+
+                            ),
 
                           ),
 
@@ -2049,7 +2064,7 @@ SizedBox(
 
               color: cvError != null
 
-                  ? _cvErrorColor
+                  ? AppColors.errorText
 
                   : hasCv
 
@@ -2275,47 +2290,56 @@ SizedBox(
 
                 const SizedBox(height: 14),
 
-                Row(
+                // Screen readers read the message as soon as it appears
+                Semantics(
 
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  liveRegion: true,
 
-                  children: [
+                  container: true,
 
-                    const Icon(
+                  child: Row(
 
-                      Icons.error_outline_rounded,
+                    crossAxisAlignment: CrossAxisAlignment.start,
 
-                      color: _cvErrorColor,
+                    children: [
 
-                      size: 18,
+                      Icon(
 
-                    ),
+                        Icons.error_outline_rounded,
 
-                    const SizedBox(width: 7),
+                        color: AppColors.errorText,
 
-                    Expanded(
+                        size: 18,
 
-                      child: Text(
+                      ),
 
-                        cvError!,
+                      const SizedBox(width: 7),
 
-                        style: const TextStyle(
+                      Expanded(
 
-                          color: _cvErrorColor,
+                        child: Text(
 
-                          fontSize: 12.5,
+                          cvError!,
 
-                          fontWeight: FontWeight.w600,
+                          style: TextStyle(
 
-                          height: 1.4,
+                            color: AppColors.errorText,
+
+                            fontSize: 12.5,
+
+                            fontWeight: FontWeight.w600,
+
+                            height: 1.4,
+
+                          ),
 
                         ),
 
                       ),
 
-                    ),
+                    ],
 
-                  ],
+                  ),
 
                 ),
 
@@ -2477,13 +2501,11 @@ SizedBox(
 
                       TextButton.styleFrom(
 
+                    // The red of the errors on Setup
+
                     foregroundColor:
 
-                        const Color(
-
-                      0xFFC94C4C,
-
-                    ),
+                        AppColors.errorText,
 
                   ),
 
@@ -3039,13 +3061,9 @@ SizedBox(
 
               borderSide:
 
-                  const BorderSide(
+                  BorderSide(
 
-                color: Color(
-
-                  0xFFC94C4C,
-
-                ),
+                color: AppColors.errorText,
 
               ),
 

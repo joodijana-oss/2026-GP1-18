@@ -85,6 +85,10 @@ class AppColors {
   // dark gold. Dark mode keeps the brand gold, which reads well.
   static Color get goldText => _pick(0xFF9A5B00, 0xFFF2B544);
 
+  // Error text and icons on a surface. Darker than the old #C94C4C in
+  // light mode and light pink in dark mode, so the message reads in both.
+  static Color get errorText => _pick(0xFFB3261E, 0xFFF2B8B5);
+
   // =========================
   // ON BRAND FILLS (same in light and dark)
   // =========================
