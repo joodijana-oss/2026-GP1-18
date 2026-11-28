@@ -68,8 +68,7 @@ class OpportunityLabels {
   static bool isUrgent(int? days) => days != null && days <= 7;
 
   /// Text colour for a close deadline (readable in light and dark mode).
-  static Color get urgentText =>
-      AppColors.isDark ? const Color(0xFFF2B544) : const Color(0xFF9A5B00);
+  static Color get urgentText => AppColors.goldText;
 
   /// "A, B, C" and how many are left out ("+2 more").
   static ({String shown, int more}) shortList(

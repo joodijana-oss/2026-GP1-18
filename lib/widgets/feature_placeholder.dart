@@ -136,7 +136,7 @@ class ComingSoonMessage extends StatelessWidget {
                     child: Text(
                       'Coming soon',
                       style: TextStyle(
-                        color: AppColors.gold,
+                        color: AppColors.goldText,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

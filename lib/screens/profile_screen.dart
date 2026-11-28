@@ -1980,7 +1980,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   strokeWidth: 2,
 
-                  color: AppColors.gold,
+                  color: AppColors.goldText,
 
                 ),
 
@@ -1992,7 +1992,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 style: TextStyle(
 
-                  color: AppColors.gold,
+                  color: AppColors.goldText,
 
                   fontSize: 12,
 

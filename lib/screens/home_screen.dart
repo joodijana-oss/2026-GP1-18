@@ -1082,7 +1082,7 @@ class _HomeScreenState extends State<HomeScreen>
                   child: Icon(
                     item.icon,
                     color: goldAccent
-                        ? AppColors.gold
+                        ? AppColors.goldText
                         : AppColors.tealText,
                     size: 23,
                   ),
@@ -1104,7 +1104,7 @@ class _HomeScreenState extends State<HomeScreen>
                   item.type.toUpperCase(),
                   style: TextStyle(
                     color: goldAccent
-                        ? AppColors.gold
+                        ? AppColors.goldText
                         : AppColors.tealText,
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -1465,7 +1465,7 @@ class _HomeScreenState extends State<HomeScreen>
                     child: Text(
                       'HIGH',
                       style: TextStyle(
-                        color: AppColors.gold,
+                        color: AppColors.goldText,
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                       ),

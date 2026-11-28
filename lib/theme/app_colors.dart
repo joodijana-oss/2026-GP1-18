@@ -76,6 +76,11 @@ class AppColors {
 
   static Color get tealText => _pick(0xFF0B91A6, 0xFF43C6DA);
 
+  // Gold text on a light surface (cream card, gold-tinted pill). The brand
+  // gold is too light to read there in light mode, so light mode uses a
+  // dark gold. Dark mode keeps the brand gold, which reads well.
+  static Color get goldText => _pick(0xFF9A5B00, 0xFFF2B544);
+
   // =========================
   // ON BRAND FILLS (same in light and dark)
   // =========================
