@@ -28,6 +28,8 @@ import '../widgets/appearance_card.dart';
 
 import '../widgets/analysis_update_prompt.dart';
 
+import '../widgets/labeled_field.dart';
+
 import '../widgets/profile_avatar.dart';
 
 import 'explore_screen.dart';
@@ -2751,6 +2753,8 @@ class _ProfileScreenState extends State<ProfileScreen>
     final result = await showModalBottomSheet<_EditResult>(
       context: context,
       isScrollControlled: true,
+      // A sheet that fills a small phone stays below the status bar
+      useSafeArea: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -2827,6 +2831,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                 ),
                 child: SafeArea(
                   top: false,
+                  // With labels the Email sheet can be taller than a small
+                  // phone with the keyboard up, so it scrolls instead of
+                  // overflowing. Short sheets fit and look the same.
+                  child: SingleChildScrollView(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(22, 22, 22, 16),
                     child: Form(
@@ -2945,6 +2953,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                       ),
                     ),
                   ),
+                  ),
                 ),
               ),
             );
@@ -3010,54 +3019,60 @@ class _ProfileScreenState extends State<ProfileScreen>
       buildField: (_, setSheetState) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextFormField(
-            autofocus: true,
-            keyboardType: TextInputType.emailAddress,
-            autocorrect: false,
-            forceErrorText: emailError,
-            // Live: error updates on every keystroke once typing starts
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            onChanged: (value) {
-              // Rebuild so the Save button follows the field
-              setSheetState(() {
-                newEmail = value;
-                emailError = null;
-              });
-            },
-            validator: validateNewEmail,
-            style: TextStyle(color: AppColors.navyText, fontSize: 14),
-            decoration: _inputDecoration(
-              hint: Validators.emailHint,
-              icon: Icons.email_outlined,
+          LabeledField(
+            label: 'New Email Address',
+            child: TextFormField(
+              autofocus: true,
+              keyboardType: TextInputType.emailAddress,
+              autocorrect: false,
+              forceErrorText: emailError,
+              // Live: error updates on every keystroke once typing starts
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              onChanged: (value) {
+                // Rebuild so the Save button follows the field
+                setSheetState(() {
+                  newEmail = value;
+                  emailError = null;
+                });
+              },
+              validator: validateNewEmail,
+              style: TextStyle(color: AppColors.navyText, fontSize: 14),
+              decoration: _inputDecoration(
+                hint: Validators.emailHint,
+                icon: Icons.email_outlined,
+              ),
             ),
           ),
           const SizedBox(height: 14),
-          TextFormField(
-            obscureText: hidePassword,
-            forceErrorText: passwordError,
-            // "Password is required" only after the user has typed here
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            onChanged: (value) {
-              setSheetState(() {
-                password = value;
-                passwordError = null;
-              });
-            },
-            validator: Validators.enteredPassword,
-            style: TextStyle(color: AppColors.navyText, fontSize: 14),
-            decoration: _inputDecoration(
-              hint: 'Enter your current password',
-              icon: Icons.lock_outline_rounded,
-              suffixIcon: IconButton(
-                tooltip: 'Show or hide password',
-                onPressed: () =>
-                    setSheetState(() => hidePassword = !hidePassword),
-                icon: Icon(
-                  hidePassword
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility_outlined,
-                  color: AppColors.secondaryText,
-                  size: 21,
+          LabeledField(
+            label: 'Current Password',
+            child: TextFormField(
+              obscureText: hidePassword,
+              forceErrorText: passwordError,
+              // "Password is required" only after the user has typed here
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              onChanged: (value) {
+                setSheetState(() {
+                  password = value;
+                  passwordError = null;
+                });
+              },
+              validator: Validators.enteredPassword,
+              style: TextStyle(color: AppColors.navyText, fontSize: 14),
+              decoration: _inputDecoration(
+                hint: 'Enter your current password',
+                icon: Icons.lock_outline_rounded,
+                suffixIcon: IconButton(
+                  tooltip: 'Show or hide password',
+                  onPressed: () =>
+                      setSheetState(() => hidePassword = !hidePassword),
+                  icon: Icon(
+                    hidePassword
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                    color: AppColors.secondaryText,
+                    size: 21,
+                  ),
                 ),
               ),
             ),
@@ -3133,18 +3148,21 @@ class _ProfileScreenState extends State<ProfileScreen>
     await _showEditSheet(
       label: 'Name',
       canSave: () => Validators.fullName(name) == null,
-      buildField: (_, setSheetState) => TextFormField(
-        initialValue: name,
-        autofocus: true,
-        textCapitalization: TextCapitalization.words,
-        // Live: "required" shows as soon as the name is cleared
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        onChanged: (value) => setSheetState(() => name = value),
-        validator: Validators.fullName,
-        style: TextStyle(color: AppColors.navyText, fontSize: 14),
-        decoration: _inputDecoration(
-          hint: 'Enter your name',
-          icon: Icons.person_outline_rounded,
+      buildField: (_, setSheetState) => LabeledField(
+        label: 'Name',
+        child: TextFormField(
+          initialValue: name,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          // Live: "required" shows as soon as the name is cleared
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          onChanged: (value) => setSheetState(() => name = value),
+          validator: Validators.fullName,
+          style: TextStyle(color: AppColors.navyText, fontSize: 14),
+          decoration: _inputDecoration(
+            hint: 'Enter your name',
+            icon: Icons.person_outline_rounded,
+          ),
         ),
       ),
       buildUpdate: () => {'fullName': name.trim()},
@@ -3166,12 +3184,15 @@ class _ProfileScreenState extends State<ProfileScreen>
     await _showEditSheet(
       label: label,
       canSave: () => selected != null,
-      buildField: (_, setSheetState) => _dropdownField(
-        hint: hint,
-        icon: icon,
-        value: selected,
-        options: options,
-        onChanged: (value) => setSheetState(() => selected = value),
+      buildField: (_, setSheetState) => LabeledField(
+        label: label,
+        child: _dropdownField(
+          hint: hint,
+          icon: icon,
+          value: selected,
+          options: options,
+          onChanged: (value) => setSheetState(() => selected = value),
+        ),
       ),
       buildUpdate: () => {fieldKey: selected},
     );
@@ -3198,20 +3219,25 @@ class _ProfileScreenState extends State<ProfileScreen>
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _dropdownField(
-            hint: 'Select your status',
-            icon: Icons.workspace_premium_outlined,
-            value: status,
-            options: {for (final s in ProfileOptions.graduationStatuses) s: s},
-            onChanged: (value) {
-              setSheetState(() {
-                status = value;
-                final range = _graduationDateRange(value);
-                needsDate = range != null &&
-                    (savedDate == null || !_isDateInRange(savedDate, range));
-                date = needsDate ? null : savedDate;
-              });
-            },
+          LabeledField(
+            label: 'Academic Status',
+            child: _dropdownField(
+              hint: 'Select your status',
+              icon: Icons.workspace_premium_outlined,
+              value: status,
+              options: {
+                for (final s in ProfileOptions.graduationStatuses) s: s,
+              },
+              onChanged: (value) {
+                setSheetState(() {
+                  status = value;
+                  final range = _graduationDateRange(value);
+                  needsDate = range != null &&
+                      (savedDate == null || !_isDateInRange(savedDate, range));
+                  date = needsDate ? null : savedDate;
+                });
+              },
+            ),
           ),
           if (needsDate) ...[
             const SizedBox(height: 14),
@@ -3225,11 +3251,14 @@ class _ProfileScreenState extends State<ProfileScreen>
               ),
             ),
             const SizedBox(height: 10),
-            _graduationDateField(
-              sheetContext: sheetContext,
-              date: date,
-              range: _graduationDateRange(status),
-              onPicked: (picked) => setSheetState(() => date = picked),
+            LabeledField(
+              label: 'Graduation Date',
+              child: _graduationDateField(
+                sheetContext: sheetContext,
+                date: date,
+                range: _graduationDateRange(status),
+                onPicked: (picked) => setSheetState(() => date = picked),
+              ),
             ),
           ],
         ],
@@ -3267,11 +3296,14 @@ class _ProfileScreenState extends State<ProfileScreen>
     await _showEditSheet(
       label: 'Graduation Date',
       canSave: () => date != null,
-      buildField: (sheetContext, setSheetState) => _graduationDateField(
-        sheetContext: sheetContext,
-        date: date,
-        range: range,
-        onPicked: (picked) => setSheetState(() => date = picked),
+      buildField: (sheetContext, setSheetState) => LabeledField(
+        label: 'Graduation Date',
+        child: _graduationDateField(
+          sheetContext: sheetContext,
+          date: date,
+          range: range,
+          onPicked: (picked) => setSheetState(() => date = picked),
+        ),
       ),
       buildUpdate: () {
         final newDate = date!;
@@ -3458,7 +3490,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: AppColors.onBrandMuted, fontSize: 13),
+      hintStyle: TextStyle(color: AppColors.hintText, fontSize: 13),
       errorText: errorText,
       prefixIcon: Icon(icon, color: AppColors.secondaryText, size: 21),
       suffixIcon: suffixIcon,

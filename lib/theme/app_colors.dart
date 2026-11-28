@@ -70,6 +70,10 @@ class AppColors {
   // النصوص الثانوية (GUIDE • DEVELOP • ACHIEVE)
   static Color get secondaryText => _pick(0xFF60788C, 0xFF9DB0BD);
 
+  // Hint (placeholder) text inside a field. A little darker than
+  // secondaryText in light mode so it stays readable on the field fill.
+  static Color get hintText => _pick(0xFF4F6577, 0xFF9DB0BD);
+
   static Color get navyText => _pick(0xFF06365A, 0xFFE4EEF3);
 
   static Color get secondaryNavyText => _pick(0xFF0B4F6C, 0xFFB9CFDA);

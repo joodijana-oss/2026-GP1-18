@@ -2782,8 +2782,8 @@ SizedBox(
                 isEmpty: date == null,
                 decoration: InputDecoration(
                   hintText: 'Select your graduation month and year',
-                  hintStyle: const TextStyle(
-                    color: AppColors.onBrandMuted,
+                  hintStyle: TextStyle(
+                    color: AppColors.hintText,
                     fontSize: 13,
                   ),
                   errorText: field.errorText,
