@@ -346,15 +346,21 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   controller: _scrollController,
                   // The back button's 48 dp touch area is taller than the
                   // title (29), so the top space and the gap under the
-                  // header are 9.5 less than before ((48 - 29) / 2). The
-                  // arrow, the title and the page stay where they were.
-                  padding: const EdgeInsets.fromLTRB(20, 6.5, 20, 30),
+                  // header are 9.5 less than before ((48 - 29) / 2). It is
+                  // also wider than the arrow, so the page starts 13.5
+                  // further left and the content under the header gets it
+                  // back. The arrow, the title and the page stay where
+                  // they were.
+                  padding: const EdgeInsets.fromLTRB(6.5, 6.5, 20, 30),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildHeader(),
                       const SizedBox(height: 18.5),
-                      _buildContent(),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 13.5),
+                        child: _buildContent(),
+                      ),
                     ],
                   ),
                 ),
@@ -366,21 +372,20 @@ class _CertificationsScreenState extends State<CertificationsScreen>
   Widget _buildHeader() {
     return Row(
       children: [
-        // A 48 dp touch area with a "Back" label for screen readers. It is
-        // moved left by its extra padding ((48 - 21) / 2) so the arrow stays
-        // lined up with the cards below, and the title stays where it was.
-        Transform.translate(
-          offset: const Offset(-13.5, 0),
-          child: IconButton(
-            onPressed: _handleBack,
-            tooltip: 'Back',
-            icon: Icon(
-              Icons.arrow_back_ios_new_rounded,
-              color: AppColors.navyText,
-              size: 21,
-            ),
+        // A 48 dp touch area with a "Back" label for screen readers. The
+        // row starts 13.5 left of the page ((48 - 21) / 2), so the arrow
+        // lines up with the cards below and the whole area takes taps. The
+        // title stays where it was, 13.5 after the area.
+        IconButton(
+          onPressed: _handleBack,
+          tooltip: 'Back',
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: AppColors.navyText,
+            size: 21,
           ),
         ),
+        const SizedBox(width: 13.5),
         Expanded(
           child: Text(
             'Certification Recommender',

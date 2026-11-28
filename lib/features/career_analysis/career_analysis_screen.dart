@@ -298,9 +298,16 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                 ),
               )
             : SingleChildScrollView(
+                // The back button's 48 dp touch area is taller than the
+                // title (29), so the top space and the gap under the
+                // header are 9.5 less than before ((48 - 29) / 2). It is
+                // also wider than the arrow, so the page starts 13.5
+                // further left and the content under the header gets it
+                // back. The arrow, the title and the page stay where they
+                // were.
                 padding: const EdgeInsets.fromLTRB(
-                  20,
-                  16,
+                  6.5,
+                  6.5,
                   20,
                   30,
                 ),
@@ -308,24 +315,27 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildHeader(),
-                    const SizedBox(height: 28),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 480),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeInCubic,
-                      transitionBuilder: (child, animation) {
-                        return FadeTransition(
-                          opacity: animation,
-                          child: SlideTransition(
-                            position: Tween<Offset>(
-                              begin: const Offset(0.03, 0.05),
-                              end: Offset.zero,
-                            ).animate(animation),
-                            child: child,
-                          ),
-                        );
-                      },
-                      child: _buildCurrentContent(),
+                    const SizedBox(height: 18.5),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 13.5),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 480),
+                        switchInCurve: Curves.easeOutCubic,
+                        switchOutCurve: Curves.easeInCubic,
+                        transitionBuilder: (child, animation) {
+                          return FadeTransition(
+                            opacity: animation,
+                            child: SlideTransition(
+                              position: Tween<Offset>(
+                                begin: const Offset(0.03, 0.05),
+                                end: Offset.zero,
+                              ).animate(animation),
+                              child: child,
+                            ),
+                          );
+                        },
+                        child: _buildCurrentContent(),
+                      ),
                     ),
                   ],
                 ),
@@ -358,15 +368,20 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
   Widget _buildHeader() {
     return Row(
       children: [
-        GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Icon(
+        // A 48 dp touch area with a "Back" label for screen readers. The
+        // row starts 13.5 left of the page ((48 - 21) / 2), so the arrow
+        // lines up with the cards below and the whole area takes taps. The
+        // title stays where it was, 13.5 after the area.
+        IconButton(
+          onPressed: () => Navigator.pop(context),
+          tooltip: 'Back',
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.navyText,
             size: 21,
           ),
         ),
-        const SizedBox(width: 26),
+        const SizedBox(width: 13.5),
         Text(
           'AI Career Analysis',
           style: TextStyle(

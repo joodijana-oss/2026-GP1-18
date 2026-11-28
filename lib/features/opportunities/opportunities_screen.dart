@@ -312,7 +312,13 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                   slivers: [
                     _padded(
                       _buildHeader(),
-                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+                      // The back button's 48 dp touch area is taller than the
+                      // title (29), so the top space and the gap under the
+                      // header are 9.5 less than before ((48 - 29) / 2). It
+                      // is also wider than the arrow, so the header starts
+                      // 13.5 further left than the page. The arrow, the
+                      // title and the page stay where they were.
+                      padding: const EdgeInsets.fromLTRB(6.5, 6.5, 20, 18.5),
                     ),
                     ..._buildContent(),
                     const SliverToBoxAdapter(child: SizedBox(height: 30)),
@@ -339,15 +345,20 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   Widget _buildHeader() {
     return Row(
       children: [
-        GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Icon(
+        // A 48 dp touch area with a "Back" label for screen readers. The
+        // row starts 13.5 left of the page ((48 - 21) / 2), so the arrow
+        // lines up with the cards below and the whole area takes taps. The
+        // title stays where it was, 13.5 after the area.
+        IconButton(
+          onPressed: () => Navigator.pop(context),
+          tooltip: 'Back',
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.navyText,
             size: 21,
           ),
         ),
-        const SizedBox(width: 26),
+        const SizedBox(width: 13.5),
         Expanded(
           child: Text(
             'Opportunity Radar',

@@ -67,62 +67,77 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 30),
+          // The back button's 48 dp touch area is taller than the
+          // title (29), so the top space and the gap under the
+          // header are 9.5 less than before ((48 - 29) / 2). It is
+          // also wider than the arrow, so the page starts 13.5
+          // further left and the content under the header gets it
+          // back. The arrow, the title and the page stay where they
+          // were.
+          padding: const EdgeInsets.fromLTRB(6.5, 6.5, 20, 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(),
-              const SizedBox(height: 28),
-              _entrance(delay: 0, child: _buildHero()),
-              const SizedBox(height: 18),
-              _entrance(delay: 60, child: _buildWhyCard()),
-              const SizedBox(height: 16),
-              _entrance(delay: 120, child: _buildDatesCard()),
-              const SizedBox(height: 16),
-              _entrance(
-                delay: 170,
-                child: _sectionCard(
-                  icon: Icons.description_rounded,
-                  title: 'About This Opportunity',
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      description.isEmpty
-                          ? 'No description yet. Open the page on ${_sourceName()} for the full details.'
-                          : description,
-                      style: _bodyStyle,
+              const SizedBox(height: 18.5),
+              Padding(
+                padding: const EdgeInsets.only(left: 13.5),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _entrance(delay: 0, child: _buildHero()),
+                    const SizedBox(height: 18),
+                    _entrance(delay: 60, child: _buildWhyCard()),
+                    const SizedBox(height: 16),
+                    _entrance(delay: 120, child: _buildDatesCard()),
+                    const SizedBox(height: 16),
+                    _entrance(
+                      delay: 170,
+                      child: _sectionCard(
+                        icon: Icons.description_rounded,
+                        title: 'About This Opportunity',
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: Text(
+                            description.isEmpty
+                                ? 'No description yet. Open the page on ${_sourceName()} for the full details.'
+                                : description,
+                            style: _bodyStyle,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                    if (objectives.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      _entrance(
+                        delay: 210,
+                        child: _sectionCard(
+                          icon: Icons.school_outlined,
+                          title: 'What You Will Learn',
+                          child: _bulletList(objectives),
+                        ),
+                      ),
+                    ],
+                    if (requirements.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      _entrance(
+                        delay: 240,
+                        child: _sectionCard(
+                          icon: Icons.checklist_rounded,
+                          title: 'Requirements',
+                          child: _bulletList(requirements),
+                        ),
+                      ),
+                    ],
+                    if (skills.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      _entrance(delay: 270, child: _buildSkillsCard(skills)),
+                    ],
+                    const SizedBox(height: 26),
+                    _entrance(delay: 320, child: _buildSourceButton()),
+                  ],
                 ),
               ),
-              if (objectives.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                _entrance(
-                  delay: 210,
-                  child: _sectionCard(
-                    icon: Icons.school_outlined,
-                    title: 'What You Will Learn',
-                    child: _bulletList(objectives),
-                  ),
-                ),
-              ],
-              if (requirements.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                _entrance(
-                  delay: 240,
-                  child: _sectionCard(
-                    icon: Icons.checklist_rounded,
-                    title: 'Requirements',
-                    child: _bulletList(requirements),
-                  ),
-                ),
-              ],
-              if (skills.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                _entrance(delay: 270, child: _buildSkillsCard(skills)),
-              ],
-              const SizedBox(height: 26),
-              _entrance(delay: 320, child: _buildSourceButton()),
             ],
           ),
         ),
@@ -148,15 +163,20 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
   Widget _buildHeader() {
     return Row(
       children: [
-        GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Icon(
+        // A 48 dp touch area with a "Back" label for screen readers. The
+        // row starts 13.5 left of the page ((48 - 21) / 2), so the arrow
+        // lines up with the cards below and the whole area takes taps. The
+        // title stays where it was, 13.5 after the area.
+        IconButton(
+          onPressed: () => Navigator.pop(context),
+          tooltip: 'Back',
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.navyText,
             size: 21,
           ),
         ),
-        const SizedBox(width: 26),
+        const SizedBox(width: 13.5),
         Expanded(
           child: Text(
             'Opportunity Details',
