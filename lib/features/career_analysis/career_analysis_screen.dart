@@ -1188,7 +1188,9 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
 
     return Container(
       width: double.infinity,
-      height: 60,
+      // At least 60 dp tall, and taller with a large system font, so the
+      // label is never cut off.
+      constraints: const BoxConstraints(minHeight: 60),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         gradient: LinearGradient(
@@ -1222,6 +1224,9 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
           shadowColor: Colors.transparent,
           foregroundColor: AppColors.onBrand,
           disabledForegroundColor: AppColors.onBrand,
+          // Less than the theme's 16 dp above and below the label, so the
+          // button stays 60 tall up to a larger text size.
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
@@ -1240,7 +1245,9 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
   Widget _buildRoadmapButton() {
     return Container(
       width: double.infinity,
-      height: 60,
+      // At least 60 dp tall, and taller with a large system font, so the
+      // label is never cut off.
+      constraints: const BoxConstraints(minHeight: 60),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         gradient: LinearGradient(
@@ -1269,6 +1276,9 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
           foregroundColor: AppColors.onBrand,
+          // Less than the theme's 16 dp above and below the label, so the
+          // button stays 60 tall up to a larger text size.
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
