@@ -1129,27 +1129,36 @@ class _HomeScreenState extends State<HomeScreen>
                   ),
                 ),
 
-                if (soon) ...[
-                  const SizedBox(width: 10),
-                  const Expanded(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: SoonBadge(),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                ] else
-                  const Spacer(),
+                if (soon) const SizedBox(width: 10),
 
-                Text(
-                  item.type.toUpperCase(),
-                  style: TextStyle(
-                    color: goldAccent
-                        ? AppColors.goldText
-                        : AppColors.tealText,
-                    fontSize: AppFontSize.caption,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
+                // The Soon badge and the type label sit at the right end.
+                // At very large text sizes the label ends with "..."
+                // instead of running past the edge of the card.
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (soon) ...[
+                        const SoonBadge(),
+                        const SizedBox(width: 8),
+                      ],
+                      Flexible(
+                        child: Text(
+                          item.type.toUpperCase(),
+                          style: TextStyle(
+                            color: goldAccent
+                                ? AppColors.goldText
+                                : AppColors.tealText,
+                            fontSize: AppFontSize.caption,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.5,
+                          ),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
