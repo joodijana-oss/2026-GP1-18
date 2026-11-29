@@ -1,6 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_button_metrics.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 import '../utils/validators.dart';
 import '../widgets/password_rules_checklist.dart';
 import 'forgot_password_screen.dart';
@@ -257,7 +261,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
         elevation: 8,
         margin: const EdgeInsets.fromLTRB(20, 0, 20, 22),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.row)),
         duration: const Duration(seconds: 3),
         content: Row(
           children: [
@@ -268,7 +272,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                 color: isError
                     ? const Color(0xFFFDECEC)
                     : const Color(0xFFE4F6EF),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 isError ? Icons.error_outline_rounded : Icons.check_rounded,
@@ -288,7 +292,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                     title,
                     style: TextStyle(
                       color: AppColors.navyText,
-                      fontSize: 14,
+                      fontSize: AppFontSize.bodyLarge,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -298,7 +302,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                       subtitle,
                       style: TextStyle(
                         color: AppColors.secondaryText,
-                        fontSize: 12,
+                        fontSize: AppFontSize.caption,
                       ),
                     ),
                   ],
@@ -433,7 +437,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                             height: 43,
                             decoration: BoxDecoration(
                               color: AppColors.onBrand.withValues(alpha: 0.13),
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(AppRadii.field),
                               border: Border.all(
                                 color: AppColors.onBrand.withValues(alpha: 0.20),
                               ),
@@ -463,8 +467,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                     decoration: BoxDecoration(
                       color: AppColors.background,
                       borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(38),
-                        topRight: Radius.circular(38),
+                        topLeft: Radius.circular(AppRadii.headerCurve),
+                        topRight: Radius.circular(AppRadii.headerCurve),
                       ),
                     ),
                     child: Column(
@@ -476,7 +480,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                           height: 5,
                           decoration: BoxDecoration(
                             color: AppColors.teal,
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(AppRadii.card),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -541,7 +545,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
               'Checking your reset link...',
               style: TextStyle(
                 color: AppColors.secondaryText,
-                fontSize: 14,
+                fontSize: AppFontSize.bodyLarge,
               ),
             ),
           ],
@@ -567,7 +571,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
           title,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 29,
+            fontSize: AppFontSize.pageTitle,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.7,
           ),
@@ -578,7 +582,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
           padding: const EdgeInsets.all(17),
           decoration: BoxDecoration(
             color: const Color(0xFFFDECEC),
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(AppRadii.row),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -590,7 +594,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                   message,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 14,
+                    fontSize: AppFontSize.bodyLarge,
                     fontWeight: FontWeight.w600,
                     height: 1.45,
                   ),
@@ -622,7 +626,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
             'New Password',
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 29,
+              fontSize: AppFontSize.pageTitle,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.7,
             ),
@@ -634,7 +638,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                 : 'Create a new password for $_email.',
             style: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 14,
+              fontSize: AppFontSize.bodyLarge,
               height: 1.45,
             ),
           ),
@@ -727,9 +731,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
       opacity: onPressed != null || loading ? 1 : 0.5,
       child: Container(
       width: double.infinity,
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: [
             AppColors.navy,
@@ -737,13 +741,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
             AppColors.teal,
           ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.teal.withValues(alpha: 0.24),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        boxShadow: AppShadows.buttonGlow,
       ),
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
@@ -754,7 +752,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
           foregroundColor: AppColors.onBrand,
           disabledForegroundColor: AppColors.onBrand,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
         child: loading
@@ -772,8 +770,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                   Text(
                     text,
                     style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
+                      fontSize: AppButtonMetrics.primaryLabelSize,
+                      fontWeight: AppButtonMetrics.labelWeight,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -808,7 +806,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
           label,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 13,
+            fontSize: AppFontSize.body,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -824,14 +822,14 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
               : AutovalidateMode.disabled,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 14.5,
+            fontSize: AppFontSize.bodyLarge,
             fontWeight: FontWeight.w500,
           ),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 14,
+              fontSize: AppFontSize.bodyLarge,
             ),
             helperText: helperText,
             helperStyle: const TextStyle(
@@ -846,7 +844,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
               height: 38,
               decoration: BoxDecoration(
                 color: AppColors.teal.withValues(alpha: 0.09),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 icon,
@@ -862,26 +860,26 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
               horizontal: 15,
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: BorderSide(
                 color: AppColors.lightGray,
               ),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: BorderSide(
                 color: AppColors.tealText,
                 width: 1.5,
               ),
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: const BorderSide(
                 color: Colors.redAccent,
               ),
             ),
             focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: const BorderSide(
                 color: Colors.redAccent,
               ),
