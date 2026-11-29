@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../features/career_analysis/career_analysis_screen.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_text_styles.dart';
 
 /// Shown after the user replaces the CV in the profile.
 ///
@@ -15,7 +17,7 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
       return AlertDialog(
         backgroundColor: AppColors.softBackground,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadii.large),
         ),
         // At large text sizes on a small phone the message is taller than the
         // screen. It scrolls instead of being cut off.
@@ -30,7 +32,7 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 19,
+            fontSize: AppFontSize.sectionTitle,
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -39,7 +41,7 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.secondaryText,
-            fontSize: 13,
+            fontSize: AppFontSize.body,
             height: 1.45,
           ),
         ),

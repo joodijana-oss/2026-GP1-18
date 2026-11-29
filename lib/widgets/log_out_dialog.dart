@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_text_styles.dart';
 
 // Same red as the Log Out tile in Profile.
 const Color _logoutRed = Color(0xFFD64545);
@@ -15,13 +17,13 @@ Future<bool> confirmLogOut(BuildContext context) async {
       return AlertDialog(
         backgroundColor: AppColors.softBackground,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadii.large),
         ),
         title: Text(
           'Log Out',
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 19,
+            fontSize: AppFontSize.sectionTitle,
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -29,7 +31,7 @@ Future<bool> confirmLogOut(BuildContext context) async {
           'Are you sure you want to log out?',
           style: TextStyle(
             color: AppColors.secondaryText,
-            fontSize: 13,
+            fontSize: AppFontSize.body,
             height: 1.45,
           ),
         ),

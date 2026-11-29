@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
 
 /// A field with its name above it, in the same style as the labels on
 /// Log In and Sign Up. The name stays on screen while typing, and screen
@@ -24,7 +25,7 @@ class LabeledField extends StatelessWidget {
             label,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 13,
+              fontSize: AppFontSize.body,
               fontWeight: FontWeight.w700,
             ),
           ),
