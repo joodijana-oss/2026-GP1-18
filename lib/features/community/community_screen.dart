@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../screens/home_screen.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_text_styles.dart';
 import '../../widgets/feature_placeholder.dart';
 
 /// The Community screen.
@@ -86,7 +87,7 @@ class CommunityScreen extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppColors.navyText,
-                fontSize: 20,
+                fontSize: AppFontSize.sectionTitle,
                 fontWeight: FontWeight.w700,
               ),
             ),
