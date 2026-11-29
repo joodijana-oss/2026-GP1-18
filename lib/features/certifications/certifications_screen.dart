@@ -9,6 +9,10 @@ import '../../services/certification_service.dart';
 import '../../services/content_based_recommender.dart';
 import '../../services/user_service.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_button_metrics.dart';
+import '../../theme/app_radii.dart';
+import '../../theme/app_shadows.dart';
+import '../../theme/app_text_styles.dart';
 import '../career_analysis/career_analysis_screen.dart';
 import 'certification_details_screen.dart';
 import 'certification_setup_memory.dart';
@@ -393,7 +397,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 20,
+              fontSize: AppFontSize.sectionTitle,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -528,7 +532,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
       text,
       style: TextStyle(
         color: AppColors.navyText,
-        fontSize: 15,
+        fontSize: AppFontSize.label,
         fontWeight: FontWeight.w800,
       ),
     );
@@ -552,7 +556,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: selected ? AppColors.teal : AppColors.softBackground,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AppRadii.row),
             border: Border.all(
               color: selected ? AppColors.teal : AppColors.lightGray,
               width: selected ? 1.5 : 1,
@@ -571,7 +575,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                 title,
                 style: TextStyle(
                   color: selected ? AppColors.onBrand : AppColors.navyText,
-                  fontSize: 13.5,
+                  fontSize: AppFontSize.body,
                   fontWeight: FontWeight.w800,
                   height: 1.3,
                 ),
@@ -583,7 +587,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   color: selected
                       ? AppColors.onBrand.withValues(alpha: 0.85)
                       : AppColors.secondaryText,
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
                   height: 1.35,
                 ),
               ),
@@ -612,7 +616,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: selected ? AppColors.navy : AppColors.softBackground,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadii.field),
             border: Border.all(
               color: selected ? AppColors.navy : AppColors.lightGray,
             ),
@@ -622,7 +626,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
             textAlign: TextAlign.center,
             style: TextStyle(
               color: selected ? AppColors.onBrand : AppColors.navyText,
-              fontSize: 14,
+              fontSize: AppFontSize.bodyLarge,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -638,10 +642,10 @@ class _CertificationsScreenState extends State<CertificationsScreen>
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
-      decoration: _cardDecoration(radius: 20),
+      decoration: _cardDecoration(radius: AppRadii.card),
       child: Row(
         children: [
-          _iconTile(Icons.document_scanner_outlined, size: 54, radius: 16, iconSize: 28),
+          _iconTile(Icons.document_scanner_outlined, size: 54, radius: AppRadii.medium, iconSize: 28),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -653,7 +657,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 15,
+                    fontSize: AppFontSize.label,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -662,7 +666,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   subtitle,
                   style: TextStyle(
                     color: AppColors.secondaryText,
-                    fontSize: 12.5,
+                    fontSize: AppFontSize.caption,
                   ),
                 ),
               ],
@@ -674,7 +678,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
             height: 32,
             decoration: BoxDecoration(
               color: AppColors.lightTeal,
-              borderRadius: BorderRadius.circular(11),
+              borderRadius: BorderRadius.circular(AppRadii.small),
             ),
             child: Icon(
               Icons.check_rounded,
@@ -715,7 +719,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColors.navyText,
-                fontSize: 16,
+                fontSize: AppFontSize.listTitle,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -724,7 +728,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
               'This only takes a moment.',
               style: TextStyle(
                 color: AppColors.secondaryText,
-                fontSize: 13,
+                fontSize: AppFontSize.body,
               ),
             ),
           ],
@@ -820,7 +824,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                 'Your Certification Matches',
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 26,
+                  fontSize: AppFontSize.featureTitle,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -0.5,
                 ),
@@ -832,7 +836,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                     : 'Certifications that build on the skills you already have.',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 13.5,
+                  fontSize: AppFontSize.body,
                   height: 1.5,
                 ),
               ),
@@ -884,7 +888,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                     : 'Showing ${shown.length} of $found certifications that build on your skills. Tap Change and choose All to see every one.',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 12.5,
+                  fontSize: AppFontSize.caption,
                   height: 1.5,
                 ),
               ),
@@ -901,7 +905,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                         : 'We found $found certifications that build on your skills, fewer than the $limit you chose.'),
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 12.5,
+                  fontSize: AppFontSize.caption,
                   height: 1.5,
                 ),
               ),
@@ -923,7 +927,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                 : '${recs.hiddenOwned} certifications already listed in your CV are hidden.',
             style: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 12.5,
+              fontSize: AppFontSize.caption,
               height: 1.5,
             ),
           ),
@@ -977,7 +981,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
     final icon = _iconTile(
       Icons.tune_rounded,
       size: tileSize,
-      radius: 13,
+      radius: AppRadii.small,
       iconSize: 22,
     );
 
@@ -988,7 +992,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
           'Your choices',
           style: TextStyle(
             color: AppColors.secondaryText,
-            fontSize: 12,
+            fontSize: AppFontSize.caption,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -998,7 +1002,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
           CertificationSetupMemory.choicesSummary(_goal, _limit),
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 14.5,
+            fontSize: AppFontSize.bodyLarge,
             fontWeight: FontWeight.w800,
             height: 1.3,
           ),
@@ -1010,10 +1014,10 @@ class _CertificationsScreenState extends State<CertificationsScreen>
       onPressed: _openChangeChoices,
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.tealText,
-        side: BorderSide(color: AppColors.tealText, width: 1.5),
+        side: BorderSide(color: AppColors.tealText, width: AppButtonMetrics.smallBorderWidth),
         // A minimum height instead of a fixed one, so large text does not
         // clip.
-        minimumSize: const Size(0, 40),
+        minimumSize: const Size(0, AppButtonMetrics.smallHeight),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(13),
@@ -1026,7 +1030,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      decoration: _cardDecoration(radius: 20),
+      decoration: _cardDecoration(radius: AppRadii.card),
       child: LayoutBuilder(
         builder: (context, constraints) {
           // Room left for the texts when the button sits beside them. They
@@ -1038,7 +1042,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
               buttonGap -
               _changeButtonWidth(context);
           final textScale =
-              MediaQuery.textScalerOf(context).scale(14.5) / 14.5;
+              MediaQuery.textScalerOf(context).scale(AppFontSize.bodyLarge) / AppFontSize.bodyLarge;
 
           if (textRoom >= 120 * textScale) {
             return Row(
@@ -1096,13 +1100,13 @@ class _CertificationsScreenState extends State<CertificationsScreen>
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
-      decoration: _cardDecoration(radius: 22),
+      decoration: _cardDecoration(radius: AppRadii.card),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              _iconTile(Icons.track_changes_rounded, size: 43, radius: 13),
+              _iconTile(Icons.track_changes_rounded, size: 43, radius: AppRadii.small),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -1112,7 +1116,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                       'Based on your analysis',
                       style: TextStyle(
                         color: AppColors.navyText,
-                        fontSize: 15,
+                        fontSize: AppFontSize.label,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -1123,7 +1127,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: AppColors.secondaryText,
-                        fontSize: 12.5,
+                        fontSize: AppFontSize.caption,
                       ),
                     ),
                   ],
@@ -1136,7 +1140,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
             _forGaps ? 'Your skill gaps' : 'Your current skills',
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 13,
+              fontSize: AppFontSize.body,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -1148,7 +1152,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   : 'No skills were found in your latest analysis.',
               style: TextStyle(
                 color: AppColors.secondaryText,
-                fontSize: 12.5,
+                fontSize: AppFontSize.caption,
               ),
             )
           else
@@ -1184,7 +1188,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.all(18),
-            decoration: _cardDecoration(radius: 22),
+            decoration: _cardDecoration(radius: AppRadii.card),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1194,7 +1198,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                     _iconTile(
                       Icons.workspace_premium_outlined,
                       size: 54,
-                      radius: 16,
+                      radius: AppRadii.medium,
                       iconSize: 28,
                     ),
                     const SizedBox(width: 14),
@@ -1208,7 +1212,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: AppColors.secondaryText,
-                              fontSize: 12.5,
+                              fontSize: AppFontSize.caption,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -1219,7 +1223,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: AppColors.navyText,
-                              fontSize: 16,
+                              fontSize: AppFontSize.listTitle,
                               fontWeight: FontWeight.w800,
                               height: 1.3,
                             ),
@@ -1251,7 +1255,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppColors.secondaryText,
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     height: 1.5,
                   ),
                 ),
@@ -1266,14 +1270,14 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                           : 'Uses ${match.matchCount} of your $totalTargets ${totalTargets == 1 ? 'skill' : 'skills'}',
                       style: TextStyle(
                         color: AppColors.tealText,
-                        fontSize: 12,
+                        fontSize: AppFontSize.caption,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(AppRadii.bar),
                         child: LinearProgressIndicator(
                           value: totalTargets == 0
                               ? 0
@@ -1299,7 +1303,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
   Widget _buildWhyBox(CertificationMatch match) {
     final baseStyle = TextStyle(
       color: AppColors.secondaryNavyText,
-      fontSize: 13,
+      fontSize: AppFontSize.body,
       fontWeight: FontWeight.w500,
       height: 1.5,
     );
@@ -1313,7 +1317,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.lightTeal.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1374,13 +1378,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
       color: AppColors.softBackground,
       borderRadius: BorderRadius.circular(radius),
       border: Border.all(color: AppColors.lightGray),
-      boxShadow: [
-        BoxShadow(
-          color: AppColors.navy.withValues(alpha: 0.035),
-          blurRadius: 14,
-          offset: const Offset(0, 6),
-        ),
-      ],
+      boxShadow: AppShadows.card,
     );
   }
 
@@ -1406,7 +1404,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.medium),
         border: Border.all(color: AppColors.lightGray),
       ),
       child: Row(
@@ -1421,7 +1419,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
               text,
               style: TextStyle(
                 color: AppColors.navyText,
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1438,13 +1436,13 @@ class _CertificationsScreenState extends State<CertificationsScreen>
         color: warning
             ? AppColors.gold.withValues(alpha: 0.22)
             : AppColors.lightTeal,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Text(
         text,
         style: TextStyle(
           color: warning ? AppColors.navyText : AppColors.secondaryNavyText,
-          fontSize: 12,
+          fontSize: AppFontSize.caption,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -1461,7 +1459,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
               title,
               style: TextStyle(
                 color: AppColors.navyText,
-                fontSize: 16,
+                fontSize: AppFontSize.listTitle,
                 fontWeight: FontWeight.w900,
               ),
             ),
@@ -1470,13 +1468,13 @@ class _CertificationsScreenState extends State<CertificationsScreen>
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(
               color: AppColors.lightTeal,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(AppRadii.card),
             ),
             child: Text(
               '$count',
               style: TextStyle(
                 color: AppColors.secondaryNavyText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -1494,11 +1492,11 @@ class _CertificationsScreenState extends State<CertificationsScreen>
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
-      decoration: _cardDecoration(radius: 20),
+      decoration: _cardDecoration(radius: AppRadii.card),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _iconTile(icon, size: 54, radius: 16, iconSize: 28),
+          _iconTile(icon, size: 54, radius: AppRadii.medium, iconSize: 28),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -1508,7 +1506,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   title,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 15,
+                    fontSize: AppFontSize.label,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -1517,7 +1515,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   subtitle,
                   style: TextStyle(
                     color: AppColors.secondaryText,
-                    fontSize: 12.5,
+                    fontSize: AppFontSize.caption,
                     height: 1.45,
                   ),
                 ),
@@ -1535,7 +1533,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.lightTeal.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1545,7 +1543,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
             height: 42,
             decoration: BoxDecoration(
               color: AppColors.softBackground,
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(AppRadii.small),
             ),
             child: Icon(
               Icons.refresh_rounded,
@@ -1562,7 +1560,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   title,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 16,
+                    fontSize: AppFontSize.listTitle,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -1571,7 +1569,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                   text,
                   style: TextStyle(
                     color: AppColors.secondaryText,
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     height: 1.5,
                   ),
                 ),
@@ -1593,7 +1591,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(AppRadii.extraLarge),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -1645,7 +1643,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                         title,
                         style: TextStyle(
                           color: AppColors.navyText,
-                          fontSize: 23,
+                          fontSize: AppFontSize.heroTitle,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.4,
                           height: 1.16,
@@ -1656,7 +1654,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                         text,
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 13,
+                          fontSize: AppFontSize.body,
                           height: 1.55,
                         ),
                       ),
@@ -1668,7 +1666,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.softBackground,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(AppRadii.card),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -1721,14 +1719,8 @@ class _CertificationsScreenState extends State<CertificationsScreen>
         height: 61,
         decoration: BoxDecoration(
           color: AppColors.softBackground,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.teal.withValues(alpha: 0.08),
-              blurRadius: 16,
-              offset: const Offset(0, 7),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(AppRadii.card),
+          boxShadow: AppShadows.iconTile,
         ),
         child: Icon(icon, color: AppColors.tealText, size: 30),
       ),
@@ -1741,9 +1733,9 @@ class _CertificationsScreenState extends State<CertificationsScreen>
   }) {
     return Container(
       width: double.infinity,
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: [
             AppColors.navy,
@@ -1751,13 +1743,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
             AppColors.teal,
           ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.teal.withValues(alpha: 0.24),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        boxShadow: AppShadows.buttonGlow,
       ),
       child: ElevatedButton(
         onPressed: onPressed,
@@ -1766,14 +1752,14 @@ class _CertificationsScreenState extends State<CertificationsScreen>
           shadowColor: Colors.transparent,
           foregroundColor: AppColors.onBrand,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
         child: Text(
           label,
           style: const TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
+            fontSize: AppButtonMetrics.primaryLabelSize,
+            fontWeight: AppButtonMetrics.labelWeight,
           ),
         ),
       ),
@@ -1791,7 +1777,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
         color: AppColors.isDark
             ? const Color(0xFF3A1F24)
             : const Color(0xFFFFEEEE),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1807,7 +1793,7 @@ class _CertificationsScreenState extends State<CertificationsScreen>
               message,
               style: TextStyle(
                 color: _errorText,
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w500,
               ),
             ),
