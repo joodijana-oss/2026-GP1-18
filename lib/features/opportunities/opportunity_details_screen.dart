@@ -4,6 +4,10 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../models/opportunity.dart';
 import '../../services/opportunity_recommender.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_button_metrics.dart';
+import '../../theme/app_radii.dart';
+import '../../theme/app_shadows.dart';
+import '../../theme/app_text_styles.dart';
 import '../../utils/skill_matcher.dart';
 import 'opportunity_labels.dart';
 
@@ -155,7 +159,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
 
   TextStyle get _bodyStyle => TextStyle(
         color: AppColors.secondaryNavyText,
-        fontSize: 13.5,
+        fontSize: AppFontSize.body,
         fontWeight: FontWeight.w500,
         height: 1.6,
       );
@@ -184,7 +188,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 20,
+              fontSize: AppFontSize.sectionTitle,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -200,7 +204,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(AppRadii.extraLarge),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -253,7 +257,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                           _o.providerLabel,
                           style: TextStyle(
                             color: AppColors.secondaryText,
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -263,6 +267,8 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                         _o.title,
                         style: TextStyle(
                           color: AppColors.navyText,
+                          // Kept at 22, not AppFontSize.heroTitle (23), so
+                          // a long title does not take an extra line.
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.3,
@@ -297,14 +303,8 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                   height: 61,
                   decoration: BoxDecoration(
                     color: AppColors.softBackground,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.teal.withValues(alpha: 0.08),
-                        blurRadius: 16,
-                        offset: const Offset(0, 7),
-                      ),
-                    ],
+                    borderRadius: BorderRadius.circular(AppRadii.card),
+                    boxShadow: AppShadows.iconTile,
                   ),
                   child: Icon(
                     OpportunityLabels.typeIcon(_o.type),
@@ -327,7 +327,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
         color: highlight
             ? AppColors.gold.withValues(alpha: 0.3)
             : AppColors.softBackground,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -341,6 +341,8 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
               text,
               style: TextStyle(
                 color: highlight ? AppColors.navyText : AppColors.tealText,
+                // Kept at 11.2, not AppFontSize.caption (12), so the pills do
+                // not wrap to an extra row.
                 fontSize: 11.2,
                 fontWeight: FontWeight.w700,
               ),
@@ -403,7 +405,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
 
   TextStyle get _reasonStyle => TextStyle(
         color: AppColors.secondaryNavyText,
-        fontSize: 13,
+        fontSize: AppFontSize.body,
         fontWeight: FontWeight.w500,
         height: 1.45,
       );
@@ -533,7 +535,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
             color: urgent
                 ? AppColors.gold.withValues(alpha: 0.22)
                 : AppColors.lightTeal.withValues(alpha: 0.6),
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadii.small),
           ),
           child: Icon(
             icon,
@@ -550,7 +552,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                 label,
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -559,7 +561,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                 value,
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 14,
+                  fontSize: AppFontSize.bodyLarge,
                   fontWeight: FontWeight.w700,
                   height: 1.35,
                 ),
@@ -572,7 +574,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                     color: urgent
                         ? OpportunityLabels.urgentText
                         : AppColors.tealText,
-                    fontSize: 12,
+                    fontSize: AppFontSize.caption,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -614,7 +616,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: covers ? AppColors.teal : AppColors.softBackground,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.medium),
         border: Border.all(
           color: covers ? AppColors.teal : AppColors.lightGray,
         ),
@@ -635,7 +637,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
               skill,
               style: TextStyle(
                 color: covers ? AppColors.onBrand : AppColors.navyText,
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -652,9 +654,9 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
     final available = _o.url.trim().isNotEmpty;
     return Container(
       width: double.infinity,
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: available
               ? [
@@ -667,15 +669,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                   AppColors.mediumGray,
                 ],
         ),
-        boxShadow: available
-            ? [
-                BoxShadow(
-                  color: AppColors.teal.withValues(alpha: 0.24),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
-                ),
-              ]
-            : [],
+        boxShadow: available ? AppShadows.buttonGlow : [],
       ),
       child: ElevatedButton(
         onPressed: available ? _openSource : null,
@@ -686,7 +680,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
           foregroundColor: AppColors.onBrand,
           disabledForegroundColor: AppColors.onBrand,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
         child: Row(
@@ -698,8 +692,8 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
+                  fontSize: AppButtonMetrics.primaryLabelSize,
+                  fontWeight: AppButtonMetrics.labelWeight,
                 ),
               ),
             ),
@@ -762,15 +756,9 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(color: AppColors.lightGray),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.035),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        boxShadow: AppShadows.card,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -782,7 +770,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                 height: 43,
                 decoration: BoxDecoration(
                   color: AppColors.lightTeal,
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: BorderRadius.circular(AppRadii.field),
                 ),
                 child: Icon(icon, color: AppColors.tealText, size: 23),
               ),
@@ -795,7 +783,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                       title,
                       style: TextStyle(
                         color: AppColors.navyText,
-                        fontSize: 17,
+                        fontSize: AppFontSize.cardTitle,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -805,7 +793,7 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                         subtitle,
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 12,
+                          fontSize: AppFontSize.caption,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
