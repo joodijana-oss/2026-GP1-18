@@ -6,6 +6,10 @@ import '../../services/career_path_service.dart';
 import '../../services/claude_service.dart';
 import '../../services/user_service.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_button_metrics.dart';
+import '../../theme/app_radii.dart';
+import '../../theme/app_shadows.dart';
+import '../../theme/app_text_styles.dart';
  
 // =========================================================
 // CV IMPROVEMENT ASSISTANT
@@ -315,7 +319,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 20,
+              fontSize: AppFontSize.sectionTitle,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -373,7 +377,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
             'Your review will cover',
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 16,
+              fontSize: AppFontSize.listTitle,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -405,7 +409,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(AppRadii.extraLarge),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -457,7 +461,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                         'Make your CV ATS-ready',
                         style: TextStyle(
                           color: AppColors.navyText,
-                          fontSize: 23,
+                          fontSize: AppFontSize.heroTitle,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.4,
                           height: 1.16,
@@ -468,7 +472,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                         'Find out what applicant tracking systems may miss in your CV and get clear suggestions to improve it.',
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 13,
+                          fontSize: AppFontSize.body,
                           height: 1.55,
                         ),
                       ),
@@ -499,14 +503,8 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                     height: 61,
                     decoration: BoxDecoration(
                       color: AppColors.softBackground,
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.teal.withValues(alpha: 0.08),
-                          blurRadius: 16,
-                          offset: const Offset(0, 7),
-                        ),
-                      ],
+                      borderRadius: BorderRadius.circular(AppRadii.card),
+                      boxShadow: AppShadows.iconTile,
                     ),
                     child: Icon(
                       Icons.edit_document,
@@ -533,15 +531,9 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(color: AppColors.lightGray),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.035),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        boxShadow: AppShadows.card,
       ),
       child: Row(
         children: [
@@ -550,7 +542,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
             height: 54,
             decoration: BoxDecoration(
               color: AppColors.lightTeal,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadii.medium),
             ),
             child: Icon(
               Icons.description_rounded,
@@ -569,7 +561,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 15,
+                    fontSize: AppFontSize.label,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -580,7 +572,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                       : 'Upload your CV in your profile before starting.',
                   style: TextStyle(
                     color: AppColors.secondaryText,
-                    fontSize: 12.5,
+                    fontSize: AppFontSize.caption,
                   ),
                 ),
               ],
@@ -592,7 +584,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
               height: 32,
               decoration: BoxDecoration(
                 color: AppColors.lightTeal,
-                borderRadius: BorderRadius.circular(11),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 Icons.check_rounded,
@@ -610,7 +602,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.medium),
         border: Border.all(color: AppColors.lightGray),
       ),
       child: Row(
@@ -622,7 +614,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
             area.title,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 13,
+              fontSize: AppFontSize.body,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -643,7 +635,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
           'Reviewing your CV',
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 24,
+            fontSize: AppFontSize.heroTitle,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.3,
           ),
@@ -653,7 +645,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
           'Masra is checking your CV against common ATS requirements.',
           style: TextStyle(
             color: AppColors.secondaryText,
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
             height: 1.5,
           ),
         ),
@@ -663,15 +655,9 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             color: AppColors.softBackground,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(AppRadii.large),
             border: Border.all(color: AppColors.lightGray),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.035),
-                blurRadius: 16,
-                offset: const Offset(0, 7),
-              ),
-            ],
+            boxShadow: AppShadows.card,
           ),
           child: Column(
             children: [
@@ -681,7 +667,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                 'Preparing your review',
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 17,
+                  fontSize: AppFontSize.cardTitle,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -690,7 +676,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                 'This may take a few moments.',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 12.5,
+                  fontSize: AppFontSize.caption,
                 ),
               ),
               const SizedBox(height: 24),
@@ -725,7 +711,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
         height: 74,
         decoration: BoxDecoration(
           color: AppColors.lightTeal,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadii.large),
         ),
         child: Icon(
           Icons.edit_document,
@@ -748,7 +734,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
         color: isCurrent
             ? AppColors.lightTeal.withValues(alpha: 0.45)
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         children: [
@@ -786,7 +772,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                 color: isCompleted || isCurrent
                     ? AppColors.navyText
                     : AppColors.secondaryText,
-                fontSize: 14,
+                fontSize: AppFontSize.bodyLarge,
                 fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
@@ -813,7 +799,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                 'CV Improvement Results',
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 26,
+                  fontSize: AppFontSize.featureTitle,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.5,
                 ),
@@ -823,7 +809,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                 'Review the issues found in each area and the suggested improvements.',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 13.5,
+                  fontSize: AppFontSize.body,
                   height: 1.5,
                 ),
               ),
@@ -857,7 +843,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
         color: AppColors.softBackground,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(AppRadii.card),
           side: BorderSide(color: AppColors.lightGray),
         ),
         child: ExpansionTile(
@@ -871,7 +857,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
             height: 43,
             decoration: BoxDecoration(
               color: AppColors.lightTeal,
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(AppRadii.field),
             ),
             child: Icon(area.icon, color: AppColors.tealText, size: 23),
           ),
@@ -879,7 +865,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
             area.title,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 17,
+              fontSize: AppFontSize.cardTitle,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -889,7 +875,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                 : 'No issues found',
             style: TextStyle(
               color: hasIssues ? AppColors.secondaryText : AppColors.tealText,
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -928,7 +914,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                   item['issue'].toString(),
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 13.5,
+                    fontSize: AppFontSize.body,
                     height: 1.45,
                     fontWeight: FontWeight.w700,
                   ),
@@ -943,7 +929,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: AppColors.lightTeal.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadii.field),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -959,7 +945,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                     item['suggestion'].toString(),
                     style: TextStyle(
                       color: AppColors.secondaryNavyText,
-                      fontSize: 13,
+                      fontSize: AppFontSize.body,
                       height: 1.45,
                       fontWeight: FontWeight.w500,
                     ),
@@ -989,7 +975,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
               'No improvement currently required.',
               style: TextStyle(
                 color: AppColors.secondaryNavyText,
-                fontSize: 13.5,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1008,23 +994,15 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
  
     return Container(
       width: double.infinity,
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: isDisabled
               ? [AppColors.mediumGray, AppColors.mediumGray]
               : [AppColors.navy, AppColors.secondaryNavy, AppColors.teal],
         ),
-        boxShadow: isDisabled
-            ? []
-            : [
-                BoxShadow(
-                  color: AppColors.teal.withValues(alpha: 0.24),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
-                ),
-              ],
+        boxShadow: isDisabled ? [] : AppShadows.buttonGlow,
       ),
       child: ElevatedButton(
         onPressed: isDisabled ? null : _startReview,
@@ -1035,14 +1013,14 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
           foregroundColor: AppColors.onBrand,
           disabledForegroundColor: AppColors.onBrand,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
         child: const Text(
           'Start Review',
           style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
+            fontSize: AppButtonMetrics.primaryLabelSize,
+            fontWeight: AppButtonMetrics.labelWeight,
           ),
         ),
       ),
@@ -1055,7 +1033,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: const Color(0xFFFFEEEE),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1071,7 +1049,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
               _errorMessage!,
               style: const TextStyle(
                 color: Color(0xFFB84545),
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -1111,7 +1089,7 @@ class _SuggestionsOnlyBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1126,7 +1104,7 @@ class _SuggestionsOnlyBadge extends StatelessWidget {
             'Your CV stays unchanged',
             style: TextStyle(
               color: AppColors.tealText,
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
               fontWeight: FontWeight.w700,
             ),
           ),
