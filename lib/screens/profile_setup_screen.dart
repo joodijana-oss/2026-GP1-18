@@ -16,6 +16,14 @@ import '../constants/profile_options.dart';
 
 import '../theme/app_colors.dart';
 
+import '../theme/app_button_metrics.dart';
+
+import '../theme/app_radii.dart';
+
+import '../theme/app_shadows.dart';
+
+import '../theme/app_text_styles.dart';
+
 import '../widgets/log_out_dialog.dart';
 
 import 'home_screen.dart';
@@ -211,7 +219,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
         shape: RoundedRectangleBorder(
 
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadii.row),
 
         ),
 
@@ -236,7 +244,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
                     : const Color(0xFFE4F6EF),
 
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
 
               ),
 
@@ -272,7 +280,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
                   color: AppColors.navyText,
 
-                  fontSize: 13,
+                  fontSize: AppFontSize.body,
 
                   fontWeight: FontWeight.w600,
 
@@ -1055,7 +1063,7 @@ SizedBox(
 
                 shape: RoundedRectangleBorder(
 
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(AppRadii.field),
 
                 ),
 
@@ -1097,7 +1105,7 @@ SizedBox(
 
                 ),
 
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadii.card),
 
                 border: Border.all(
 
@@ -1119,7 +1127,7 @@ SizedBox(
 
                   color: AppColors.onBrand,
 
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
 
                   fontWeight: FontWeight.w600,
 
@@ -1187,11 +1195,11 @@ SizedBox(
 
                         topLeft:
 
-                            Radius.circular(38),
+                            Radius.circular(AppRadii.headerCurve),
 
                         topRight:
 
-                            Radius.circular(38),
+                            Radius.circular(AppRadii.headerCurve),
 
                       ),
 
@@ -1223,7 +1231,7 @@ SizedBox(
 
                                 BorderRadius.circular(
 
-                              20,
+                              AppRadii.card,
 
                             ),
 
@@ -1247,7 +1255,7 @@ SizedBox(
 
                             color: AppColors.navyText,
 
-                            fontSize: 28,
+                            fontSize: AppFontSize.pageTitle,
 
                             fontWeight:
 
@@ -1271,7 +1279,7 @@ SizedBox(
 
                                 .secondaryText,
 
-                            fontSize: 14,
+                            fontSize: AppFontSize.bodyLarge,
 
                             height: 1.5,
 
@@ -1372,7 +1380,7 @@ SizedBox(
 
                                       .secondaryText,
 
-                                  fontSize: 14,
+                                  fontSize: AppButtonMetrics.textLabelSize,
 
                                   fontWeight:
 
@@ -1544,7 +1552,7 @@ SizedBox(
 
                                     .secondaryText,
 
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
 
                             fontWeight:
 
@@ -1586,7 +1594,7 @@ SizedBox(
 
                           BorderRadius.circular(
 
-                        10,
+                        AppRadii.small,
 
                       ),
 
@@ -2056,7 +2064,7 @@ SizedBox(
 
                 BorderRadius.circular(
 
-              22,
+              AppRadii.card,
 
             ),
 
@@ -2108,7 +2116,7 @@ SizedBox(
 
                       BorderRadius.circular(
 
-                    21,
+                    AppRadii.card,
 
                   ),
 
@@ -2208,7 +2216,7 @@ SizedBox(
 
                       .secondaryText,
 
-                  fontSize: 13,
+                  fontSize: AppFontSize.body,
 
                   height: 1.5,
 
@@ -2250,7 +2258,7 @@ SizedBox(
 
                         color: AppColors.tealText,
 
-                        fontSize: 12.5,
+                        fontSize: AppFontSize.caption,
 
                         fontWeight: FontWeight.w700,
 
@@ -2274,7 +2282,7 @@ SizedBox(
 
                   color: AppColors.tealText,
 
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
 
                   fontWeight:
 
@@ -2325,7 +2333,7 @@ SizedBox(
 
                             color: AppColors.errorText,
 
-                            fontSize: 12.5,
+                            fontSize: AppFontSize.caption,
 
                             fontWeight: FontWeight.w600,
 
@@ -2389,7 +2397,7 @@ SizedBox(
 
                           BorderRadius.circular(
 
-                        16,
+                        AppRadii.medium,
 
                       ),
 
@@ -2449,7 +2457,7 @@ SizedBox(
 
                     style: const TextStyle(
 
-                      fontSize: 14,
+                      fontSize: AppFontSize.bodyLarge,
 
                       fontWeight:
 
@@ -2549,7 +2557,7 @@ SizedBox(
 
                 BorderRadius.circular(
 
-              17,
+              AppRadii.row,
 
             ),
 
@@ -2589,7 +2597,7 @@ SizedBox(
 
                         .secondaryNavy,
 
-                    fontSize: 12,
+                    fontSize: AppFontSize.caption,
 
                     height: 1.55,
 
@@ -2698,7 +2706,7 @@ SizedBox(
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(24),
+          top: Radius.circular(AppRadii.large),
         ),
       ),
       builder: (sheetContext) {
@@ -2718,7 +2726,7 @@ SizedBox(
                           'Cancel',
                           style: TextStyle(
                             color: AppColors.secondaryText,
-                            fontSize: 15,
+                            fontSize: AppButtonMetrics.pickerLabelSize,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -2731,8 +2739,8 @@ SizedBox(
                           'Done',
                           style: TextStyle(
                             color: AppColors.tealText,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            fontSize: AppButtonMetrics.pickerLabelSize,
+                            fontWeight: AppButtonMetrics.labelWeight,
                           ),
                         ),
                       ),
@@ -2785,7 +2793,7 @@ SizedBox(
     final date = selectedGraduationDate;
 
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(15),
+      borderRadius: BorderRadius.circular(AppRadii.field),
       borderSide: BorderSide(
         color: AppColors.lightGray,
       ),
@@ -2798,7 +2806,7 @@ SizedBox(
           'Graduation Date',
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -2820,7 +2828,7 @@ SizedBox(
                   hintText: 'Select your graduation month and year',
                   hintStyle: TextStyle(
                     color: AppColors.hintText,
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                   ),
                   errorText: field.errorText,
                   prefixIcon: Icon(
@@ -2841,7 +2849,7 @@ SizedBox(
                   border: border,
                   enabledBorder: border,
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.circular(AppRadii.field),
                     borderSide: BorderSide(
                       color: AppColors.tealText,
                       width: 1.5,
@@ -2852,7 +2860,7 @@ SizedBox(
                   date == null ? '' : formatGraduationDate(date),
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 14,
+                    fontSize: AppFontSize.bodyLarge,
                   ),
                 ),
               ),
@@ -2903,7 +2911,7 @@ SizedBox(
 
             color: AppColors.navyText,
 
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
 
             fontWeight:
 
@@ -2927,7 +2935,7 @@ SizedBox(
 
             color: AppColors.navyText,
 
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
 
           ),
 
@@ -2943,7 +2951,7 @@ SizedBox(
 
                   .hintText,
 
-              fontSize: 13,
+              fontSize: AppFontSize.body,
 
             ),
 
@@ -2983,7 +2991,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3007,7 +3015,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3031,7 +3039,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3055,7 +3063,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3121,7 +3129,7 @@ SizedBox(
 
             color: AppColors.navyText,
 
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
 
             fontWeight:
 
@@ -3146,7 +3154,7 @@ SizedBox(
           hint: Text(
             hint,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: AppColors.hintText, fontSize: 13),
+            style: TextStyle(color: AppColors.hintText, fontSize: AppFontSize.body),
           ),
 
           items: items,
@@ -3171,7 +3179,7 @@ SizedBox(
 
             color: AppColors.navyText,
 
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
 
           ),
 
@@ -3231,7 +3239,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3255,7 +3263,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3279,7 +3287,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3325,7 +3333,7 @@ SizedBox(
 
       width: double.infinity,
 
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
 
       decoration: BoxDecoration(
 
@@ -3333,7 +3341,7 @@ SizedBox(
 
             BorderRadius.circular(
 
-          20,
+          AppButtonMetrics.primaryRadius,
 
         ),
 
@@ -3361,31 +3369,7 @@ SizedBox(
 
         ),
 
-        boxShadow: isDisabled
-
-            ? []
-
-            : [
-
-                BoxShadow(
-
-                  color: AppColors.teal
-
-                      .withValues(
-
-                    alpha: 0.24,
-
-                  ),
-
-                  blurRadius: 18,
-
-                  offset:
-
-                      const Offset(0, 8),
-
-                ),
-
-              ],
+        boxShadow: isDisabled ? [] : AppShadows.buttonGlow,
 
       ),
 
@@ -3431,7 +3415,7 @@ SizedBox(
 
                 BorderRadius.circular(
 
-              20,
+              AppButtonMetrics.primaryRadius,
 
             ),
 
@@ -3481,11 +3465,11 @@ SizedBox(
 
                         const TextStyle(
 
-                      fontSize: 17,
+                      fontSize: AppButtonMetrics.primaryLabelSize,
 
                       fontWeight:
 
-                          FontWeight.w700,
+                          AppButtonMetrics.labelWeight,
 
                     ),
 
