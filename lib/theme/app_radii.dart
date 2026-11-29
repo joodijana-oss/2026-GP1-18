@@ -3,7 +3,8 @@
 /// Eleven values, each the one the app already used most for its roles.
 /// Values that were 1 or 2 dp away snap to the nearest one (for example 27
 /// to 28). A value exactly halfway between two follows a fixed choice (for
-/// example 15 to 14 and 26 to 28).
+/// example 15 to 14 and 26 to 28), except 13: it goes to 12 on 42 dp icon
+/// tiles and to 14 on 43 dp icon tiles.
 class AppRadii {
   /// Progress bars and sheet handles.
   static const double bar = 4;
