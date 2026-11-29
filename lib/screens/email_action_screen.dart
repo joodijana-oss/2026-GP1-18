@@ -1,6 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_button_metrics.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 import 'login_screen.dart';
 
 // ============================================================
@@ -151,7 +155,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
         elevation: 8,
         margin: const EdgeInsets.fromLTRB(20, 0, 20, 22),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.row)),
         duration: const Duration(seconds: 3),
         content: Row(
           children: [
@@ -162,7 +166,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
                 color: isError
                     ? const Color(0xFFFDECEC)
                     : const Color(0xFFE4F6EF),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 isError ? Icons.error_outline_rounded : Icons.check_rounded,
@@ -182,7 +186,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
                     title,
                     style: TextStyle(
                       color: AppColors.navyText,
-                      fontSize: 14,
+                      fontSize: AppFontSize.bodyLarge,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -192,7 +196,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
                       subtitle,
                       style: TextStyle(
                         color: AppColors.secondaryText,
-                        fontSize: 12,
+                        fontSize: AppFontSize.caption,
                       ),
                     ),
                   ],
@@ -327,7 +331,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
                             height: 43,
                             decoration: BoxDecoration(
                               color: AppColors.onBrand.withValues(alpha: 0.13),
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(AppRadii.field),
                               border: Border.all(
                                 color: AppColors.onBrand.withValues(alpha: 0.20),
                               ),
@@ -359,8 +363,8 @@ class _EmailActionScreenState extends State<EmailActionScreen>
                     decoration: BoxDecoration(
                       color: AppColors.background,
                       borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(38),
-                        topRight: Radius.circular(38),
+                        topLeft: Radius.circular(AppRadii.headerCurve),
+                        topRight: Radius.circular(AppRadii.headerCurve),
                       ),
                     ),
                     child: Column(
@@ -372,7 +376,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
                           height: 5,
                           decoration: BoxDecoration(
                             color: AppColors.teal,
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(AppRadii.card),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -437,7 +441,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
                   : 'Confirming your new email address...',
               style: TextStyle(
                 color: AppColors.secondaryText,
-                fontSize: 14,
+                fontSize: AppFontSize.bodyLarge,
               ),
             ),
           ],
@@ -463,7 +467,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
           title,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 29,
+            fontSize: AppFontSize.pageTitle,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.7,
           ),
@@ -474,7 +478,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
           padding: const EdgeInsets.all(17),
           decoration: BoxDecoration(
             color: const Color(0xFFFDECEC),
-            borderRadius: BorderRadius.circular(17),
+            borderRadius: BorderRadius.circular(AppRadii.row),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -486,7 +490,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
                   message,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 14,
+                    fontSize: AppFontSize.bodyLarge,
                     fontWeight: FontWeight.w600,
                     height: 1.45,
                   ),
@@ -515,9 +519,9 @@ class _EmailActionScreenState extends State<EmailActionScreen>
   }) {
     return Container(
       width: double.infinity,
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: [
             AppColors.navy,
@@ -525,13 +529,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
             AppColors.teal,
           ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.teal.withValues(alpha: 0.24),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        boxShadow: AppShadows.buttonGlow,
       ),
       child: ElevatedButton(
         onPressed: onPressed,
@@ -540,7 +538,7 @@ class _EmailActionScreenState extends State<EmailActionScreen>
           shadowColor: Colors.transparent,
           foregroundColor: AppColors.onBrand,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
         child: Row(
@@ -549,8 +547,8 @@ class _EmailActionScreenState extends State<EmailActionScreen>
             Text(
               text,
               style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
+                fontSize: AppButtonMetrics.primaryLabelSize,
+                fontWeight: AppButtonMetrics.labelWeight,
               ),
             ),
             const SizedBox(width: 10),
