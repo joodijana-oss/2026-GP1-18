@@ -9,7 +9,7 @@ class ProjectDiscoveryScreen extends StatelessWidget {
     return const FeaturePlaceholder(
       title: 'Smart Project Discovery',
       description: 'Discover GitHub projects matched to your skills and interests.',
-      icon: Icons.code_outlined,
+      icon: Icons.code_rounded,
     );
   }
 }

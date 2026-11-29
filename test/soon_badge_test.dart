@@ -20,8 +20,9 @@ import 'package:masra/widgets/feature_placeholder.dart';
 import 'package:masra/widgets/soon_badge.dart';
 
 // The "Soon" badge on every card and tile that opens a feature that is not
-// built yet, the one list that decides which features those are, and the
-// learning roadmap prompt that must stay as it is. Home and Explore are
+// built yet, the one list that decides which features those are, the locked
+// journey stages that say they are coming soon, and the "Create My Roadmap"
+// button that opens the roadmap's Coming soon page. Home and Explore are
 // pumped without a Firebase app: their loads fail quietly and Home shows its
 // recommendations error message instead of cards.
 //
@@ -368,7 +369,7 @@ void main() {
 
       expect(_tileBadge('Match a Job'), findsOneWidget);
       expect(_tileBadge('Practice\nInterview'), findsOneWidget);
-      expect(_tileBadge('Analyze CV'), findsNothing);
+      expect(_tileBadge('AI Career\nAnalysis'), findsNothing);
       expect(_tileBadge('Improve CV'), findsNothing);
       expect(tester.widget<SoonBadge>(_tileBadge('Match a Job')).small, isTrue);
     });
@@ -389,7 +390,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        tester.getSemantics(find.text('Analyze CV')).label,
+        tester.getSemantics(find.text('AI Career\nAnalysis')).label,
         isNot(contains('Coming soon')),
       );
       semantics.dispose();
@@ -411,7 +412,9 @@ void main() {
       );
       // Stage 0: the button opens Career Analysis, which is built
       expect(
-        find.bySemanticsLabel(RegExp(r'Start Analysis[\s\S]*Coming soon')),
+        find.bySemanticsLabel(
+          RegExp(r'Go to AI Career Analysis[\s\S]*Coming soon'),
+        ),
         findsNothing,
       );
 
@@ -440,6 +443,52 @@ void main() {
       expect(find.text('Coming soon'), findsOneWidget);
     });
 
+    // The journey only reaches stage 0 or 1. Build and Prepare come after a
+    // feature that is not built yet, so they can never unlock and say they
+    // are coming soon instead of asking the user to finish that feature.
+    for (final stage in [0, 1]) {
+      testWidgets(
+        'at stage $stage Build and Prepare say they are coming soon',
+        (tester) async {
+          _setSurface(tester, const Size(390, 2600));
+          await _pumpHome(tester);
+          await _setStage(tester, stage);
+
+          await tester.tap(find.text('Build'));
+          await tester.pump(const Duration(seconds: 1));
+          expect(find.text('The Build stage is coming soon.'), findsOneWidget);
+          expect(find.textContaining('Complete Develop'), findsNothing);
+
+          await tester.tap(find.text('Prepare'));
+          await tester.pump(const Duration(seconds: 1));
+          await tester.pump(const Duration(seconds: 1));
+          expect(
+            find.text('The Prepare stage is coming soon.'),
+            findsOneWidget,
+          );
+          expect(find.textContaining('Complete Build'), findsNothing);
+        },
+      );
+    }
+
+    // At stage 1 the next step badge also says "Develop", so the journey
+    // node is only found by its text at stage 0.
+    testWidgets('before an analysis Develop still asks for Analyze first', (
+      tester,
+    ) async {
+      _setSurface(tester, const Size(390, 2600));
+      await _pumpHome(tester);
+
+      await tester.tap(find.text('Develop'));
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(
+        find.text('Complete Analyze first to unlock this stage.'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('coming soon'), findsNothing);
+    });
+
     testWidgets('the Saudi Market Insight card has the badge under its link', (
       tester,
     ) async {
@@ -460,7 +509,7 @@ void main() {
       _setSurface(tester, const Size(390, 2600));
       await _pumpHome(tester);
 
-      expect(find.text('Start Analysis'), findsWidgets);
+      expect(find.text('Go to AI Career Analysis'), findsOneWidget);
       expect(
         find.byWidgetPredicate((w) => w is SoonBadge && w.onBrand),
         findsNothing,
@@ -524,7 +573,7 @@ void main() {
 
       final heights = [
         for (final label in [
-          'Analyze CV',
+          'AI Career\nAnalysis',
           'Improve CV',
           'Match a Job',
           'Practice\nInterview',
@@ -605,22 +654,28 @@ void main() {
   });
 
   group('the learning roadmap stays', () {
-    // The prompt is a private part of a screen that needs Firebase, so its
-    // source text is checked instead.
-    test('the "Create your learning roadmap?" prompt is unchanged', () {
+    // The results card and button are a private part of a screen that needs
+    // Firebase, so its source text is checked instead.
+    test('"Create My Roadmap" opens the roadmap with a Soon badge and no '
+        'prompt to create one', () {
       final source = File(
         'lib/features/career_analysis/career_analysis_screen.dart',
       ).readAsStringSync();
 
       for (final text in [
         "'Create My Roadmap'",
-        "'Create your learning roadmap?'",
-        "'Masra will use your latest skill gaps and career goal to create a personalized learning roadmap.'",
-        "'Cancel'",
-        "'Create'",
+        "'Create My Roadmap, Coming soon'",
         'const LearningRoadmapScreen()',
+        'SoonBadge',
       ]) {
         expect(source, contains(text));
+      }
+      for (final text in [
+        "'Create your learning roadmap?'",
+        "'Masra will use your latest skill gaps",
+        '_showRoadmapConfirmation',
+      ]) {
+        expect(source, isNot(contains(text)));
       }
     });
 

@@ -7,6 +7,7 @@ import '../features/learning_roadmap/learning_roadmap_screen.dart';
 import '../features/mock_interview/mock_interview_screen.dart';
 import '../features/project_discovery/project_discovery_screen.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_radii.dart';
 
 /// Feature screens that are not built yet. Each one opens the "Coming soon"
 /// placeholder page. Every card and tile that opens one of them shows a
@@ -66,7 +67,7 @@ class SoonBadge extends StatelessWidget {
           : const EdgeInsets.only(left: 7, right: 9),
       decoration: BoxDecoration(
         color: AppColors.gold.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadii.badge),
         border: Border.all(color: AppColors.gold.withValues(alpha: 0.6)),
       ),
       child: Row(

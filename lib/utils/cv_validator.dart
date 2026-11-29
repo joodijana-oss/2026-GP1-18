@@ -1,7 +1,7 @@
 // ============================================================
 // CV VALIDATOR
 // Checks a picked CV file before it's accepted.
-// Order: format -> size (before reading) -> parse -> page count -> content.
+// Order: format -> size (before reading) -> parse -> page count -> text.
 // ============================================================
 
 import 'package:flutter/foundation.dart';
@@ -52,6 +52,11 @@ class CvValidator {
   static const String tooManyPagesMessage = 'Your CV must be 3 pages or less.';
   static const String emptyMessage =
       'This file appears to be empty. Please upload a CV with content.';
+  // Pages but no text: a scanned image or a blank page (they look the same
+  // here). Calling a scanned CV "empty" would be wrong.
+  static const String noTextMessage =
+      "We couldn't find any text in this PDF. If it's a scan, upload a PDF "
+      'made in Word or Google Docs.';
   static const String unreadableMessage =
       "We couldn't read this file. Please upload a valid PDF.";
 
@@ -112,10 +117,14 @@ class CvValidator {
       return _reject(tooManyPagesMessage);
     }
 
-    // 5) No pages or no readable text
-    // Note: scanned image-only PDFs have no text, so they land here too.
-    if (content.pageCount < 1 || content.text.isEmpty) {
+    // 5) No pages
+    if (content.pageCount < 1) {
       return _reject(emptyMessage);
+    }
+
+    // 6) No readable text. Scanned image-only PDFs have no text layer.
+    if (content.text.isEmpty) {
+      return _reject(noTextMessage);
     }
 
     _log('accepted');

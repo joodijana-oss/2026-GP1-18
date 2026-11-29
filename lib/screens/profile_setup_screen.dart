@@ -16,6 +16,16 @@ import '../constants/profile_options.dart';
 
 import '../theme/app_colors.dart';
 
+import '../theme/app_button_metrics.dart';
+
+import '../theme/app_radii.dart';
+
+import '../theme/app_shadows.dart';
+
+import '../theme/app_text_styles.dart';
+
+import '../widgets/log_out_dialog.dart';
+
 import 'home_screen.dart';
 
 import 'signup_screen.dart';
@@ -99,9 +109,6 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
   int currentStep = 0;
 
   bool isPickingCv = false;
-
-  // Same red as the "Remove File" button
-  static const Color _cvErrorColor = Color(0xFFC94C4C);
 
   // True while the picked file is being validated
   bool isCheckingCv = false;
@@ -212,7 +219,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
         shape: RoundedRectangleBorder(
 
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadii.row),
 
         ),
 
@@ -228,13 +235,16 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
               decoration: BoxDecoration(
 
+                // An error uses the same red as every other error on
+                // Setup, on a tint of it, so the icon reads in dark mode too
+
                 color: isError
 
-                    ? const Color(0xFFFCE8E8)
+                    ? AppColors.errorText.withValues(alpha: 0.10)
 
                     : const Color(0xFFE4F6EF),
 
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
 
               ),
 
@@ -248,7 +258,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
                 color: isError
 
-                    ? const Color(0xFFC94C4C)
+                    ? AppColors.errorText
 
                     : const Color(0xFF23966F),
 
@@ -270,7 +280,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
                   color: AppColors.navyText,
 
-                  fontSize: 13,
+                  fontSize: AppFontSize.body,
 
                   fontWeight: FontWeight.w600,
 
@@ -380,6 +390,19 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen>
 
     }
 
+  }
+
+  // Step 1 has no step before it, so its back arrow logs out and opens
+  // Sign Up. It asks first, with the same dialog as Log Out in Profile.
+  Future<void> _confirmLeaveSetup() async {
+    if (!await confirmLogOut(context)) return;
+    await FirebaseAuth.instance.signOut();
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => const SignupScreen()),
+      (route) => false,
+    );
   }
 
   // =========================================================
@@ -707,6 +730,32 @@ await UserService().saveCv(
 
   Widget build(BuildContext context) {
 
+    return PopScope(
+
+      // On steps 2 and 3 the phone's back button goes to the previous step,
+
+      // like "Previous Step", instead of closing the app and losing what was
+
+      // entered. On step 1 it works as before.
+
+      canPop: currentStep == 0,
+
+      onPopInvokedWithResult: (didPop, _) {
+
+        if (!didPop) previousStep();
+
+      },
+
+      child: _buildPage(context),
+
+    );
+
+  }
+
+
+
+  Widget _buildPage(BuildContext context) {
+
     return Scaffold(
 
       backgroundColor: AppColors.background,
@@ -957,9 +1006,15 @@ SizedBox(
 
   child: Padding(
 
-    padding: const EdgeInsets.symmetric(
+    // The back button's 48 dp touch area is 3 wider than its 42 dp box on
+    // each side, so the left padding and the space above are 3 less. The
+    // box and the step number stay where they were.
 
-      horizontal: 22,
+    padding: const EdgeInsets.only(
+
+      left: 19,
+
+      right: 22,
 
     ),
 
@@ -967,7 +1022,7 @@ SizedBox(
 
       children: [
 
-        const SizedBox(height: 8),
+        const SizedBox(height: 5),
 
         Row(
 
@@ -975,61 +1030,54 @@ SizedBox(
 
             // BACK ARROW
 
-            GestureDetector(
+            // The button draws the 42 dp box itself, so its touch area is
+            // the full 48 dp around the box, not 40 dp inside it.
 
-              onTap: currentStep > 0
-    ? previousStep
-    : () async {
-        await FirebaseAuth.instance.signOut();
+            IconButton(
 
-        if (!context.mounted) return;
+              tooltip: 'Back',
 
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const SignupScreen(),
-          ),
-          (route) => false,
-        );
-      },
+              onPressed: currentStep > 0 ? previousStep : _confirmLeaveSetup,
 
-              child: Container(
+              style: IconButton.styleFrom(
 
-                width: 42,
+                fixedSize: const Size(42, 42),
 
-                height: 42,
+                minimumSize: const Size(42, 42),
 
-                decoration: BoxDecoration(
+                backgroundColor: AppColors.onBrand.withValues(
+
+                  alpha: 0.13,
+
+                ),
+
+                side: BorderSide(
 
                   color: AppColors.onBrand.withValues(
 
-                    alpha: 0.13,
-
-                  ),
-
-                  borderRadius: BorderRadius.circular(14),
-
-                  border: Border.all(
-
-                    color: AppColors.onBrand.withValues(
-
-                      alpha: 0.18,
-
-                    ),
+                    alpha: 0.18,
 
                   ),
 
                 ),
 
-                child: const Icon(
+                shape: RoundedRectangleBorder(
 
-                  Icons.arrow_back_rounded,
-
-                  color: AppColors.onBrand,
-
-                  size: 22,
+                  borderRadius: BorderRadius.circular(AppRadii.field),
 
                 ),
+
+                tapTargetSize: MaterialTapTargetSize.padded,
+
+              ),
+
+              icon: const Icon(
+
+                Icons.arrow_back_rounded,
+
+                color: AppColors.onBrand,
+
+                size: 22,
 
               ),
 
@@ -1057,7 +1105,7 @@ SizedBox(
 
                 ),
 
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadii.card),
 
                 border: Border.all(
 
@@ -1079,7 +1127,7 @@ SizedBox(
 
                   color: AppColors.onBrand,
 
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
 
                   fontWeight: FontWeight.w600,
 
@@ -1147,11 +1195,11 @@ SizedBox(
 
                         topLeft:
 
-                            Radius.circular(38),
+                            Radius.circular(AppRadii.headerCurve),
 
                         topRight:
 
-                            Radius.circular(38),
+                            Radius.circular(AppRadii.headerCurve),
 
                       ),
 
@@ -1183,7 +1231,7 @@ SizedBox(
 
                                 BorderRadius.circular(
 
-                              20,
+                              AppRadii.card,
 
                             ),
 
@@ -1207,7 +1255,7 @@ SizedBox(
 
                             color: AppColors.navyText,
 
-                            fontSize: 28,
+                            fontSize: AppFontSize.pageTitle,
 
                             fontWeight:
 
@@ -1231,7 +1279,7 @@ SizedBox(
 
                                 .secondaryText,
 
-                            fontSize: 14,
+                            fontSize: AppFontSize.bodyLarge,
 
                             height: 1.5,
 
@@ -1269,9 +1317,24 @@ SizedBox(
 
                             key: ValueKey(currentStep),
 
-                            child:
+                            // Field errors ("This field is required.") use
+                            // AppColors.errorText, the red of the CV error
+                            // on step 3, so every error on Setup has one
+                            // colour in light and dark mode.
 
-                                buildCurrentStep(),
+                            child: Theme(
+
+                              data: Theme.of(context).copyWith(
+
+                                colorScheme: Theme.of(context)
+                                    .colorScheme
+                                    .copyWith(error: AppColors.errorText),
+
+                              ),
+
+                              child: buildCurrentStep(),
+
+                            ),
 
                           ),
 
@@ -1317,7 +1380,7 @@ SizedBox(
 
                                       .secondaryText,
 
-                                  fontSize: 14,
+                                  fontSize: AppButtonMetrics.textLabelSize,
 
                                   fontWeight:
 
@@ -1489,7 +1552,7 @@ SizedBox(
 
                                     .secondaryText,
 
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
 
                             fontWeight:
 
@@ -1531,7 +1594,7 @@ SizedBox(
 
                           BorderRadius.circular(
 
-                        10,
+                        AppRadii.small,
 
                       ),
 
@@ -2001,7 +2064,7 @@ SizedBox(
 
                 BorderRadius.circular(
 
-              22,
+              AppRadii.card,
 
             ),
 
@@ -2009,7 +2072,7 @@ SizedBox(
 
               color: cvError != null
 
-                  ? _cvErrorColor
+                  ? AppColors.errorText
 
                   : hasCv
 
@@ -2053,7 +2116,7 @@ SizedBox(
 
                       BorderRadius.circular(
 
-                    21,
+                    AppRadii.card,
 
                   ),
 
@@ -2153,7 +2216,7 @@ SizedBox(
 
                       .secondaryText,
 
-                  fontSize: 13,
+                  fontSize: AppFontSize.body,
 
                   height: 1.5,
 
@@ -2195,7 +2258,7 @@ SizedBox(
 
                         color: AppColors.tealText,
 
-                        fontSize: 12.5,
+                        fontSize: AppFontSize.caption,
 
                         fontWeight: FontWeight.w700,
 
@@ -2219,7 +2282,7 @@ SizedBox(
 
                   color: AppColors.tealText,
 
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
 
                   fontWeight:
 
@@ -2235,47 +2298,56 @@ SizedBox(
 
                 const SizedBox(height: 14),
 
-                Row(
+                // Screen readers read the message as soon as it appears
+                Semantics(
 
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  liveRegion: true,
 
-                  children: [
+                  container: true,
 
-                    const Icon(
+                  child: Row(
 
-                      Icons.error_outline_rounded,
+                    crossAxisAlignment: CrossAxisAlignment.start,
 
-                      color: _cvErrorColor,
+                    children: [
 
-                      size: 18,
+                      Icon(
 
-                    ),
+                        Icons.error_outline_rounded,
 
-                    const SizedBox(width: 7),
+                        color: AppColors.errorText,
 
-                    Expanded(
+                        size: 18,
 
-                      child: Text(
+                      ),
 
-                        cvError!,
+                      const SizedBox(width: 7),
 
-                        style: const TextStyle(
+                      Expanded(
 
-                          color: _cvErrorColor,
+                        child: Text(
 
-                          fontSize: 12.5,
+                          cvError!,
 
-                          fontWeight: FontWeight.w600,
+                          style: TextStyle(
 
-                          height: 1.4,
+                            color: AppColors.errorText,
+
+                            fontSize: AppFontSize.caption,
+
+                            fontWeight: FontWeight.w600,
+
+                            height: 1.4,
+
+                          ),
 
                         ),
 
                       ),
 
-                    ),
+                    ],
 
-                  ],
+                  ),
 
                 ),
 
@@ -2325,7 +2397,7 @@ SizedBox(
 
                           BorderRadius.circular(
 
-                        16,
+                        AppRadii.medium,
 
                       ),
 
@@ -2385,7 +2457,7 @@ SizedBox(
 
                     style: const TextStyle(
 
-                      fontSize: 14,
+                      fontSize: AppFontSize.bodyLarge,
 
                       fontWeight:
 
@@ -2437,13 +2509,11 @@ SizedBox(
 
                       TextButton.styleFrom(
 
+                    // The red of the errors on Setup
+
                     foregroundColor:
 
-                        const Color(
-
-                      0xFFC94C4C,
-
-                    ),
+                        AppColors.errorText,
 
                   ),
 
@@ -2487,7 +2557,7 @@ SizedBox(
 
                 BorderRadius.circular(
 
-              17,
+              AppRadii.row,
 
             ),
 
@@ -2527,7 +2597,7 @@ SizedBox(
 
                         .secondaryNavy,
 
-                    fontSize: 12,
+                    fontSize: AppFontSize.caption,
 
                     height: 1.55,
 
@@ -2636,7 +2706,7 @@ SizedBox(
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(24),
+          top: Radius.circular(AppRadii.large),
         ),
       ),
       builder: (sheetContext) {
@@ -2656,7 +2726,7 @@ SizedBox(
                           'Cancel',
                           style: TextStyle(
                             color: AppColors.secondaryText,
-                            fontSize: 15,
+                            fontSize: AppButtonMetrics.pickerLabelSize,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -2669,8 +2739,8 @@ SizedBox(
                           'Done',
                           style: TextStyle(
                             color: AppColors.tealText,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            fontSize: AppButtonMetrics.pickerLabelSize,
+                            fontWeight: AppButtonMetrics.labelWeight,
                           ),
                         ),
                       ),
@@ -2723,7 +2793,7 @@ SizedBox(
     final date = selectedGraduationDate;
 
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(15),
+      borderRadius: BorderRadius.circular(AppRadii.field),
       borderSide: BorderSide(
         color: AppColors.lightGray,
       ),
@@ -2736,7 +2806,7 @@ SizedBox(
           'Graduation Date',
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -2756,9 +2826,9 @@ SizedBox(
                 isEmpty: date == null,
                 decoration: InputDecoration(
                   hintText: 'Select your graduation month and year',
-                  hintStyle: const TextStyle(
-                    color: AppColors.onBrandMuted,
-                    fontSize: 13,
+                  hintStyle: TextStyle(
+                    color: AppColors.hintText,
+                    fontSize: AppFontSize.body,
                   ),
                   errorText: field.errorText,
                   prefixIcon: Icon(
@@ -2779,7 +2849,7 @@ SizedBox(
                   border: border,
                   enabledBorder: border,
                   focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.circular(AppRadii.field),
                     borderSide: BorderSide(
                       color: AppColors.tealText,
                       width: 1.5,
@@ -2790,7 +2860,7 @@ SizedBox(
                   date == null ? '' : formatGraduationDate(date),
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 14,
+                    fontSize: AppFontSize.bodyLarge,
                   ),
                 ),
               ),
@@ -2841,7 +2911,7 @@ SizedBox(
 
             color: AppColors.navyText,
 
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
 
             fontWeight:
 
@@ -2865,7 +2935,7 @@ SizedBox(
 
             color: AppColors.navyText,
 
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
 
           ),
 
@@ -2879,9 +2949,9 @@ SizedBox(
 
               color: AppColors
 
-                  .mediumGray,
+                  .hintText,
 
-              fontSize: 13,
+              fontSize: AppFontSize.body,
 
             ),
 
@@ -2921,7 +2991,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -2945,7 +3015,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -2969,7 +3039,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -2993,19 +3063,15 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
               borderSide:
 
-                  const BorderSide(
+                  BorderSide(
 
-                color: Color(
-
-                  0xFFC94C4C,
-
-                ),
+                color: AppColors.errorText,
 
               ),
 
@@ -3063,7 +3129,7 @@ SizedBox(
 
             color: AppColors.navyText,
 
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
 
             fontWeight:
 
@@ -3082,6 +3148,14 @@ SizedBox(
           initialValue: value,
 
           isExpanded: true,
+
+          // The dropdown draws its hint itself and ignores the decoration's
+          // hintStyle, so the hint's colour and size are set here.
+          hint: Text(
+            hint,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: AppColors.hintText, fontSize: AppFontSize.body),
+          ),
 
           items: items,
 
@@ -3105,7 +3179,7 @@ SizedBox(
 
             color: AppColors.navyText,
 
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
 
           ),
 
@@ -3128,18 +3202,6 @@ SizedBox(
           decoration: InputDecoration(
 
             hintText: hint,
-
-            hintStyle:
-
-                TextStyle(
-
-              color: AppColors
-
-                  .mediumGray,
-
-              fontSize: 13,
-
-            ),
 
             prefixIcon: Icon(
 
@@ -3177,7 +3239,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3201,7 +3263,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3225,7 +3287,7 @@ SizedBox(
 
                   BorderRadius.circular(
 
-                15,
+                AppRadii.field,
 
               ),
 
@@ -3271,7 +3333,7 @@ SizedBox(
 
       width: double.infinity,
 
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
 
       decoration: BoxDecoration(
 
@@ -3279,7 +3341,7 @@ SizedBox(
 
             BorderRadius.circular(
 
-          20,
+          AppButtonMetrics.primaryRadius,
 
         ),
 
@@ -3307,31 +3369,7 @@ SizedBox(
 
         ),
 
-        boxShadow: isDisabled
-
-            ? []
-
-            : [
-
-                BoxShadow(
-
-                  color: AppColors.teal
-
-                      .withValues(
-
-                    alpha: 0.24,
-
-                  ),
-
-                  blurRadius: 18,
-
-                  offset:
-
-                      const Offset(0, 8),
-
-                ),
-
-              ],
+        boxShadow: isDisabled ? [] : AppShadows.buttonGlow,
 
       ),
 
@@ -3377,7 +3415,7 @@ SizedBox(
 
                 BorderRadius.circular(
 
-              20,
+              AppButtonMetrics.primaryRadius,
 
             ),
 
@@ -3427,11 +3465,11 @@ SizedBox(
 
                         const TextStyle(
 
-                      fontSize: 17,
+                      fontSize: AppButtonMetrics.primaryLabelSize,
 
                       fontWeight:
 
-                          FontWeight.w700,
+                          AppButtonMetrics.labelWeight,
 
                     ),
 

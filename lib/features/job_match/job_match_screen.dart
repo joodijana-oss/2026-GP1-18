@@ -9,7 +9,7 @@ class JobMatchScreen extends StatelessWidget {
     return const FeaturePlaceholder(
       title: 'Job Match',
       description: 'Compare your profile with job requirements and discover your match.',
-      icon: Icons.work_outline,
+      icon: Icons.work_outline_rounded,
     );
   }
 }

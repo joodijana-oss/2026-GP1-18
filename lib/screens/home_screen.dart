@@ -1,5 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_button_metrics.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 import '../services/user_service.dart';
 import '../services/certification_service.dart';
 import '../services/content_based_recommender.dart';
@@ -173,7 +179,8 @@ class _HomeScreenState extends State<HomeScreen>
       title: 'Analyze your readiness',
       description:
           'Discover your strengths and skill gaps for your target career path.',
-      buttonLabel: 'Start Analysis',
+      // Opens the page; "Analyze CV" on that page starts the analysis
+      buttonLabel: 'Go to AI Career Analysis',
       destination: (_) => const CareerAnalysisScreen(),
     ),
     _NextStepContent(
@@ -255,16 +262,23 @@ class _HomeScreenState extends State<HomeScreen>
       );
   }
 
-  // Unlocked stages open their screen; locked ones explain why
+  // Unlocked stages open their screen; locked ones explain why. A stage that
+  // comes after a feature that is not built yet can never unlock, so it says
+  // it is coming soon instead of asking the user to finish that feature.
+  // Only stages 0 and 1 are ever set today, so when a later stage's feature
+  // is built, real stage progress has to be saved and this rechecked.
   void _openJourneyStage(int stage) {
     if (stage > currentJourneyStage) {
-      final previous = _nextSteps[stage - 1].badge;
+      final previous = _nextSteps[stage - 1];
+      final message = opensComingSoon(context, previous.destination)
+          ? 'The ${_nextSteps[stage].badge} stage is coming soon.'
+          : 'Complete ${previous.badge} first to unlock this stage.';
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
             behavior: SnackBarBehavior.floating,
-            content: Text('Complete $previous first to unlock this stage.'),
+            content: Text(message),
           ),
         );
       return;
@@ -468,7 +482,7 @@ class _HomeScreenState extends State<HomeScreen>
             userName.isNotEmpty ? '$greeting, $_displayName' : greeting,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 29,
+              fontSize: AppFontSize.pageTitle,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.8,
             ),
@@ -480,7 +494,7 @@ class _HomeScreenState extends State<HomeScreen>
             "Let's continue building your career.",
             style: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 14.5,
+              fontSize: AppFontSize.bodyLarge,
               height: 1.4,
             ),
           ),
@@ -516,7 +530,7 @@ class _HomeScreenState extends State<HomeScreen>
           width: double.infinity,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -526,13 +540,7 @@ class _HomeScreenState extends State<HomeScreen>
                 AppColors.teal,
               ],
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.17),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
-            ],
+            boxShadow: AppShadows.hero,
           ),
           child: Stack(
             children: [
@@ -584,7 +592,7 @@ class _HomeScreenState extends State<HomeScreen>
                             color: AppColors.onBrand.withValues(
                               alpha: 0.12,
                             ),
-                            borderRadius: BorderRadius.circular(15),
+                            borderRadius: BorderRadius.circular(AppRadii.field),
                           ),
                           child: const Icon(
                             Icons.route_rounded,
@@ -612,7 +620,7 @@ class _HomeScreenState extends State<HomeScreen>
                                 'Keep moving forward in your career journey.',
                                 style: TextStyle(
                                   color: Color(0xFFC7D6DF),
-                                  fontSize: 12,
+                                  fontSize: AppFontSize.caption,
                                 ),
                               ),
                             ],
@@ -628,13 +636,13 @@ class _HomeScreenState extends State<HomeScreen>
                             color: AppColors.gold.withValues(
                               alpha: 0.18,
                             ),
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(AppRadii.card),
                           ),
                           child: Text(
                             step.badge,
                             style: TextStyle(
                               color: AppColors.gold,
-                              fontSize: 12,
+                              fontSize: AppFontSize.caption,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -649,7 +657,7 @@ class _HomeScreenState extends State<HomeScreen>
                       step.title,
                       style: const TextStyle(
                         color: AppColors.onBrand,
-                        fontSize: 24,
+                        fontSize: AppFontSize.heroTitle,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.5,
                       ),
@@ -663,7 +671,7 @@ class _HomeScreenState extends State<HomeScreen>
                         color: AppColors.onBrand.withValues(
                           alpha: 0.76,
                         ),
-                        fontSize: 12.5,
+                        fontSize: AppFontSize.caption,
                         height: 1.45,
                       ),
                     ),
@@ -706,15 +714,19 @@ class _HomeScreenState extends State<HomeScreen>
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
-                                step.buttonLabel,
-                                semanticsLabel: soon
-                                    ? '${step.buttonLabel}, Coming soon'
-                                    : null,
-                                style: const TextStyle(
-                                  color: AppColors.onBrand,
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w700,
+                              // A long label wraps inside the card at large
+                              // text instead of running off it.
+                              Flexible(
+                                child: Text(
+                                  step.buttonLabel,
+                                  semanticsLabel: soon
+                                      ? '${step.buttonLabel}, Coming soon'
+                                      : null,
+                                  style: const TextStyle(
+                                    color: AppColors.onBrand,
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 7),
@@ -760,17 +772,11 @@ class _HomeScreenState extends State<HomeScreen>
           width: double.infinity,
           decoration: BoxDecoration(
             color: AppColors.softBackground,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
             border: Border.all(
               color: AppColors.lightGray,
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.045),
-                blurRadius: 18,
-                offset: const Offset(0, 7),
-              ),
-            ],
+            boxShadow: AppShadows.card,
           ),
           child: Stack(
             children: [
@@ -792,7 +798,8 @@ class _HomeScreenState extends State<HomeScreen>
                   child: JourneyNode(
                     title: 'Analyze',
                     subtitle: 'Understand\nyour readiness',
-                    icon: Icons.psychology_alt_rounded,
+                    // The same icons as the features in Explore
+                    icon: Icons.document_scanner_outlined,
                     state: _journeyState(0),
                   ),
                 ),
@@ -807,7 +814,7 @@ class _HomeScreenState extends State<HomeScreen>
                   child: JourneyNode(
                     title: 'Develop',
                     subtitle: 'Build your\nskills',
-                    icon: Icons.auto_graph_rounded,
+                    icon: Icons.account_tree_outlined,
                     state: _journeyState(1),
                   ),
                 ),
@@ -822,7 +829,7 @@ class _HomeScreenState extends State<HomeScreen>
                   child: JourneyNode(
                     title: 'Build',
                     subtitle: 'Gain real\nexperience',
-                    icon: Icons.handyman_outlined,
+                    icon: Icons.code_rounded,
                     state: _journeyState(2),
                   ),
                 ),
@@ -837,7 +844,7 @@ class _HomeScreenState extends State<HomeScreen>
                   child: JourneyNode(
                     title: 'Prepare',
                     subtitle: 'Get job-ready',
-                    icon: Icons.work_outline_rounded,
+                    icon: Icons.chat_bubble_outline_rounded,
                     state: _journeyState(3),
                   ),
                 ),
@@ -878,7 +885,7 @@ class _HomeScreenState extends State<HomeScreen>
                   'Recommended for You',
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 21,
+                    fontSize: AppFontSize.sectionTitle,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.4,
                   ),
@@ -892,8 +899,8 @@ class _HomeScreenState extends State<HomeScreen>
                   'See All',
                   style: TextStyle(
                     color: AppColors.tealText,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                    fontSize: AppButtonMetrics.textLabelSize,
+                    fontWeight: AppButtonMetrics.labelWeight,
                   ),
                 ),
               ),
@@ -922,7 +929,7 @@ class _HomeScreenState extends State<HomeScreen>
           _recommendationsMessage(
             icon: Icons.document_scanner_outlined,
             text: 'Analyze your CV to get certifications that fit your skill gaps.',
-            buttonLabel: 'Start Analysis',
+            buttonLabel: 'AI Career Analysis',
             onPressed: () =>
                 _openScreen((_) => const CareerAnalysisScreen()),
           )
@@ -967,51 +974,98 @@ class _HomeScreenState extends State<HomeScreen>
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: AppColors.softBackground,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadii.large),
           border: Border.all(
             color: AppColors.tealText.withValues(alpha: 0.16),
           ),
         ),
-        child: Row(
-          children: [
-            Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(
-                color: AppColors.lightTeal.withValues(alpha: 0.60),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(icon, color: AppColors.tealText, size: 23),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Text(
-                text,
-                style: TextStyle(
-                  color: AppColors.secondaryText,
-                  fontSize: 13,
-                  height: 1.4,
+        // The link's widest size depends on the row's width.
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // The width the message and the link share: the row less the
+            // icon and the two gaps.
+            final shared = constraints.maxWidth - 46 - 14 - 8;
+            final linkStyle = TextStyle(
+              color: AppColors.tealText,
+              fontSize: AppButtonMetrics.textLabelSize,
+              fontWeight: AppButtonMetrics.labelWeight,
+            );
+
+            return Row(
+              children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: AppColors.lightTeal.withValues(alpha: 0.60),
+                    borderRadius: BorderRadius.circular(AppRadii.field),
+                  ),
+                  child: Icon(icon, color: AppColors.tealText, size: 23),
                 ),
-              ),
-            ),
-            if (buttonLabel != null && onPressed != null) ...[
-              const SizedBox(width: 8),
-              TextButton(
-                onPressed: onPressed,
-                child: Text(
-                  buttonLabel,
-                  style: TextStyle(
-                    color: AppColors.tealText,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    text,
+                    style: TextStyle(
+                      color: AppColors.secondaryText,
+                      fontSize: AppFontSize.body,
+                      height: 1.4,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ],
+                if (buttonLabel != null && onPressed != null) ...[
+                  const SizedBox(width: 8),
+                  // A short label such as "Try Again" takes only its own
+                  // width and the message gets the rest. A long one gets at
+                  // most half and wraps, so it does not squeeze the message
+                  // or run off the card, but never less than its longest
+                  // word plus the button's side padding (24 at normal text
+                  // size, its largest), so no word is split.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: math.min(
+                        shared,
+                        math.max(
+                          shared / 2,
+                          _longestWordWidth(buttonLabel, linkStyle) + 24,
+                        ),
+                      ),
+                    ),
+                    child: TextButton(
+                      onPressed: onPressed,
+                      child: Text(
+                        buttonLabel,
+                        textAlign: TextAlign.center,
+                        style: linkStyle,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            );
+          },
         ),
       ),
     );
+  }
+
+  // The width of the longest word of [label] at the phone's text size, as a
+  // TextButton draws it (its text style is the theme's labelLarge with
+  // [style] on top).
+  double _longestWordWidth(String label, TextStyle style) {
+    final buttonStyle =
+        Theme.of(context).textTheme.labelLarge?.merge(style) ?? style;
+    var longest = 0.0;
+    for (final word in label.split(' ')) {
+      final painter = TextPainter(
+        text: TextSpan(text: word, style: buttonStyle),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout();
+      longest = math.max(longest, painter.width);
+      painter.dispose();
+    }
+    return longest.ceilToDouble();
   }
 
   Widget _recommendationCard(
@@ -1034,7 +1088,7 @@ class _HomeScreenState extends State<HomeScreen>
       onTap: destination == null
           ? _showComingSoon
           : () => _openScreen(destination),
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(AppRadii.large),
       splashColor: AppColors.teal.withValues(alpha: 0.12),
       highlightColor: AppColors.teal.withValues(alpha: 0.06),
       child: Ink(
@@ -1042,19 +1096,13 @@ class _HomeScreenState extends State<HomeScreen>
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: AppColors.softBackground,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadii.large),
           border: Border.all(
             color: goldAccent
                 ? AppColors.gold.withValues(alpha: 0.25)
                 : AppColors.tealText.withValues(alpha: 0.16),
           ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.navy.withValues(alpha: 0.045),
-              blurRadius: 15,
-              offset: const Offset(0, 7),
-            ),
-          ],
+          boxShadow: AppShadows.card,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1070,38 +1118,47 @@ class _HomeScreenState extends State<HomeScreen>
                         : AppColors.lightTeal.withValues(
                             alpha: 0.60,
                           ),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(AppRadii.field),
                   ),
                   child: Icon(
                     item.icon,
                     color: goldAccent
-                        ? AppColors.gold
+                        ? AppColors.goldText
                         : AppColors.tealText,
                     size: 23,
                   ),
                 ),
 
-                if (soon) ...[
-                  const SizedBox(width: 10),
-                  const Expanded(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: SoonBadge(),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                ] else
-                  const Spacer(),
+                if (soon) const SizedBox(width: 10),
 
-                Text(
-                  item.type.toUpperCase(),
-                  style: TextStyle(
-                    color: goldAccent
-                        ? AppColors.gold
-                        : AppColors.tealText,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.5,
+                // The Soon badge and the type label sit at the right end.
+                // At very large text sizes the label ends with "..."
+                // instead of running past the edge of the card.
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (soon) ...[
+                        const SoonBadge(),
+                        const SizedBox(width: 8),
+                      ],
+                      Flexible(
+                        child: Text(
+                          item.type.toUpperCase(),
+                          style: TextStyle(
+                            color: goldAccent
+                                ? AppColors.goldText
+                                : AppColors.tealText,
+                            fontSize: AppFontSize.caption,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.5,
+                          ),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -1115,7 +1172,7 @@ class _HomeScreenState extends State<HomeScreen>
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppColors.navyText,
-                fontSize: 16,
+                fontSize: AppFontSize.listTitle,
                 height: 1.25,
                 fontWeight: FontWeight.w800,
               ),
@@ -1127,7 +1184,7 @@ class _HomeScreenState extends State<HomeScreen>
               item.provider,
               style: TextStyle(
                 color: AppColors.secondaryText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -1149,7 +1206,7 @@ class _HomeScreenState extends State<HomeScreen>
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: AppColors.secondaryText,
-                      fontSize: 12,
+                      fontSize: AppFontSize.caption,
                     ),
                   ),
                 ),
@@ -1183,13 +1240,14 @@ class _HomeScreenState extends State<HomeScreen>
   Widget _buildQuickActions() {
     final actions = [
       QuickActionItem(
-        title: 'Analyze CV',
+        // Names the page it opens, on two lines like "Practice\nInterview"
+        title: 'AI Career\nAnalysis',
         icon: Icons.document_scanner_outlined,
         destination: (_) => const CareerAnalysisScreen(),
       ),
       QuickActionItem(
         title: 'Improve CV',
-        icon: Icons.edit_note_rounded,
+        icon: Icons.edit_document,
         destination: (_) => const CVImprovementScreen(),
       ),
       QuickActionItem(
@@ -1199,7 +1257,7 @@ class _HomeScreenState extends State<HomeScreen>
       ),
       QuickActionItem(
         title: 'Practice\nInterview',
-        icon: Icons.record_voice_over_outlined,
+        icon: Icons.chat_bubble_outline_rounded,
         destination: (_) => const MockInterviewScreen(),
       ),
     ];
@@ -1255,7 +1313,7 @@ class _HomeScreenState extends State<HomeScreen>
     QuickActionItem action,
     int index,
   ) {
-    final radius = BorderRadius.circular(20);
+    final radius = BorderRadius.circular(AppRadii.card);
 
     // A "Soon" badge under the label when the tile opens a feature that is
     // not built yet
@@ -1268,13 +1326,7 @@ class _HomeScreenState extends State<HomeScreen>
         DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: radius,
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.045),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
+            boxShadow: AppShadows.card,
           ),
           child: Material(
             color: AppColors.softBackground,
@@ -1302,7 +1354,7 @@ class _HomeScreenState extends State<HomeScreen>
                           : AppColors.lightTeal.withValues(
                               alpha: 0.55,
                             ),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadii.small),
                     ),
                     child: Icon(
                       action.icon,
@@ -1332,15 +1384,17 @@ class _HomeScreenState extends State<HomeScreen>
             children: [
               ConstrainedBox(
                 constraints: BoxConstraints(
-                  minHeight:
-                      MediaQuery.textScalerOf(context).scale(12) * 1.25 * 2,
+                  minHeight: MediaQuery.textScalerOf(context)
+                          .scale(AppFontSize.caption) *
+                      1.25 *
+                      2,
                 ),
                 child: Text(
                   action.title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 12,
+                    fontSize: AppFontSize.caption,
                     fontWeight: FontWeight.w600,
                     height: 1.25,
                   ),
@@ -1382,17 +1436,11 @@ class _HomeScreenState extends State<HomeScreen>
           padding: const EdgeInsets.all(21),
           decoration: BoxDecoration(
             color: AppColors.softBackground,
-            borderRadius: BorderRadius.circular(27),
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
             border: Border.all(
               color: AppColors.tealText.withValues(alpha: 0.18),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.04),
-                blurRadius: 16,
-                offset: const Offset(0, 7),
-              ),
-            ],
+            boxShadow: AppShadows.card,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1409,10 +1457,12 @@ class _HomeScreenState extends State<HomeScreen>
                           AppColors.teal,
                         ],
                       ),
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(AppRadii.field),
                     ),
+                    // The Job Demand Heatmap's icon: "Explore Market"
+                    // opens it
                     child: const Icon(
-                      Icons.trending_up_rounded,
+                      Icons.map_outlined,
                       color: AppColors.onBrand,
                       size: 25,
                     ),
@@ -1428,7 +1478,7 @@ class _HomeScreenState extends State<HomeScreen>
                           'Technology roles are in demand',
                           style: TextStyle(
                             color: AppColors.navyText,
-                            fontSize: 15.5,
+                            fontSize: AppFontSize.label,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -1437,7 +1487,7 @@ class _HomeScreenState extends State<HomeScreen>
                           'Saudi Arabia',
                           style: TextStyle(
                             color: AppColors.secondaryText,
-                            fontSize: 12,
+                            fontSize: AppFontSize.caption,
                           ),
                         ),
                       ],
@@ -1453,13 +1503,13 @@ class _HomeScreenState extends State<HomeScreen>
                       color: AppColors.gold.withValues(
                         alpha: 0.12,
                       ),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadii.card),
                     ),
                     child: Text(
                       'HIGH',
                       style: TextStyle(
-                        color: AppColors.gold,
-                        fontSize: 11,
+                        color: AppColors.goldText,
+                        fontSize: AppFontSize.caption,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -1473,7 +1523,7 @@ class _HomeScreenState extends State<HomeScreen>
                 'Skills employers are looking for',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -1491,18 +1541,18 @@ class _HomeScreenState extends State<HomeScreen>
                 ],
               ),
 
-              const SizedBox(height: 19),
+              const SizedBox(height: 6),
 
               // Job Demand Heatmap = the Saudi market feature in Explore
               Material(
                 type: MaterialType.transparency,
                 child: InkWell(
                 onTap: () => _openScreen((_) => marketScreen),
-                borderRadius: BorderRadius.circular(12),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 3,
-                  ),
+                borderRadius: BorderRadius.circular(AppRadii.small),
+                // 48 dp tall so the short link is easy to tap. The gap above
+                // is smaller by the same amount, so the text stays in place.
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -1513,7 +1563,7 @@ class _HomeScreenState extends State<HomeScreen>
                             : null,
                         style: TextStyle(
                           color: AppColors.tealText,
-                          fontSize: 12.5,
+                          fontSize: AppFontSize.caption,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -1533,7 +1583,6 @@ class _HomeScreenState extends State<HomeScreen>
               // market feature is not built yet. Screen readers hear
               // "Coming soon" on the link instead of on the badge.
               if (marketSoon) ...[
-                const SizedBox(height: 8),
                 const ExcludeSemantics(child: SoonBadge()),
               ],
             ],
@@ -1553,13 +1602,13 @@ class _HomeScreenState extends State<HomeScreen>
         color: AppColors.lightTeal.withValues(
           alpha: 0.43,
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Text(
         name,
         style: TextStyle(
           color: AppColors.secondaryNavyText,
-          fontSize: 12,
+          fontSize: AppFontSize.caption,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -1589,14 +1638,8 @@ class _HomeScreenState extends State<HomeScreen>
                 AppColors.teal,
               ],
             ),
-            borderRadius: BorderRadius.circular(28),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.15),
-                blurRadius: 22,
-                offset: const Offset(0, 9),
-              ),
-            ],
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
+            boxShadow: AppShadows.hero,
           ),
           child: Stack(
             children: [
@@ -1645,7 +1688,7 @@ class _HomeScreenState extends State<HomeScreen>
                           decoration: BoxDecoration(
                             color: AppColors.gold,
                             borderRadius:
-                                BorderRadius.circular(20),
+                                BorderRadius.circular(AppRadii.card),
                           ),
                         ),
                         const SizedBox(width: 11),
@@ -1653,7 +1696,7 @@ class _HomeScreenState extends State<HomeScreen>
                           'Explore Masra',
                           style: TextStyle(
                             color: AppColors.onBrand,
-                            fontSize: 21,
+                            fontSize: AppFontSize.sectionTitle,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -1668,7 +1711,7 @@ class _HomeScreenState extends State<HomeScreen>
                         color: AppColors.onBrand.withValues(
                           alpha: 0.72,
                         ),
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         height: 1.5,
                       ),
                     ),
@@ -1679,15 +1722,13 @@ class _HomeScreenState extends State<HomeScreen>
                       onPressed: _switchToExploreTab,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.gold,
-                        foregroundColor: AppColors.onBrand,
+                        foregroundColor: AppColors.onGold,
                         elevation: 0,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 19,
-                          vertical: 13,
-                        ),
+                        padding: AppButtonMetrics.goldPadding,
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(
+                            AppButtonMetrics.goldRadius,
+                          ),
                         ),
                       ),
                       child: const Row(
@@ -1696,8 +1737,8 @@ class _HomeScreenState extends State<HomeScreen>
                           Text(
                             'View All Features',
                             style: TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w700,
+                              fontSize: AppButtonMetrics.goldLabelSize,
+                              fontWeight: AppButtonMetrics.labelWeight,
                             ),
                           ),
                           SizedBox(width: 9),
@@ -1733,7 +1774,7 @@ class _HomeScreenState extends State<HomeScreen>
           title,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 21,
+            fontSize: AppFontSize.sectionTitle,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.4,
           ),
@@ -1745,7 +1786,7 @@ class _HomeScreenState extends State<HomeScreen>
           subtitle,
           style: TextStyle(
             color: AppColors.secondaryText,
-            fontSize: 12.5,
+            fontSize: AppFontSize.caption,
             height: 1.4,
           ),
         ),
@@ -1766,13 +1807,7 @@ class _HomeScreenState extends State<HomeScreen>
             color: AppColors.lightGray.withValues(alpha: 0.8),
           ),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.055),
-            blurRadius: 18,
-            offset: const Offset(0, -5),
-          ),
-        ],
+        boxShadow: AppShadows.bottomBar,
       ),
       child: SafeArea(
         top: false,
@@ -1814,7 +1849,7 @@ class _HomeScreenState extends State<HomeScreen>
               // ==================================================
 
               _navItem(
-                icon: Icons.groups_2_outlined,
+                icon: Icons.people_outline_rounded,
                 label: 'Community',
                 selected: false,
                 // Community opens on top of Home, so going back
@@ -1882,7 +1917,7 @@ class _HomeScreenState extends State<HomeScreen>
                 alpha: 0.58,
               )
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Icon(
         icon,
@@ -1917,7 +1952,7 @@ class _HomeScreenState extends State<HomeScreen>
                 color: selected
                     ? AppColors.tealText
                     : AppColors.secondaryText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 fontWeight: selected
                     ? FontWeight.w700
                     : FontWeight.w500,
@@ -2044,16 +2079,7 @@ class JourneyNode extends StatelessWidget {
                 ),
                 width: current ? 2 : 1,
               ),
-              boxShadow: current
-                  ? [
-                      BoxShadow(
-                        color:
-                            AppColors.gold.withValues(alpha: 0.16),
-                        blurRadius: 16,
-                        spreadRadius: 2,
-                      ),
-                    ]
-                  : null,
+              boxShadow: current ? AppShadows.journeyGlow : null,
             ),
             child: Icon(
               completed
@@ -2074,7 +2100,7 @@ class JourneyNode extends StatelessWidget {
               color: current || completed
                   ? AppColors.navyText
                   : AppColors.secondaryText,
-              fontSize: 14,
+              fontSize: AppFontSize.bodyLarge,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -2085,7 +2111,7 @@ class JourneyNode extends StatelessWidget {
             subtitle,
             style: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
               height: 1.25,
             ),
           ),

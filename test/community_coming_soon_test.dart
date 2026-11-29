@@ -62,7 +62,7 @@ void main() {
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(Icons.groups_2_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.people_outline_rounded), findsOneWidget);
     // Once in the header and once in the body
     expect(find.text('Community'), findsNWidgets(2));
     expect(_inBody('Community'), findsOneWidget);

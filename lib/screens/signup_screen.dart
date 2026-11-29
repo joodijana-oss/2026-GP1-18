@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_button_metrics.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 import 'login_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:masra/services/user_service.dart';
@@ -17,8 +21,6 @@ class SignupScreen extends StatefulWidget {
 
 class _SignupScreenState extends State<SignupScreen>
     with SingleTickerProviderStateMixin {
-  final _formKey = GlobalKey<FormState>();
-
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -26,16 +28,25 @@ class _SignupScreenState extends State<SignupScreen>
 
   final _nameFocus = FocusNode();
   final _emailFocus = FocusNode();
+  final _confirmFocus = FocusNode();
 
   bool hidePassword = true;
   bool hideConfirmPassword = true;
   bool _loading = false;
 
-  // A field shows errors only after the user typed in it (or left it)
+  // A field shows its message only after the user left it, or after Create
+  // Account was tapped. The password checklist shows as soon as typing starts.
   bool _nameTouched = false;
   bool _emailTouched = false;
   bool _passwordTouched = false;
   bool _confirmTouched = false;
+
+  // True after Create Account was tapped once. From then on every field
+  // shows what is wrong with it now, and the message goes away as soon as
+  // the field is fixed.
+  bool _submitted = false;
+
+  final _scrollController = ScrollController();
 
   static const Color _successColor = PasswordRulesChecklist.successColor;
 
@@ -59,6 +70,9 @@ class _SignupScreenState extends State<SignupScreen>
     _emailFocus.addListener(() {
       if (!_emailFocus.hasFocus) setState(() => _emailTouched = true);
     });
+    _confirmFocus.addListener(() {
+      if (!_confirmFocus.hasFocus) setState(() => _confirmTouched = true);
+    });
 
     _backgroundController = AnimationController(
       vsync: this,
@@ -79,6 +93,7 @@ class _SignupScreenState extends State<SignupScreen>
   @override
   void dispose() {
     _backgroundController.dispose();
+    _scrollController.dispose();
 
     nameController.dispose();
     emailController.dispose();
@@ -87,16 +102,14 @@ class _SignupScreenState extends State<SignupScreen>
 
     _nameFocus.dispose();
     _emailFocus.dispose();
+    _confirmFocus.dispose();
 
     super.dispose();
   }
 
   void _onFieldChanged() {
     setState(() {
-      if (nameController.text.isNotEmpty) _nameTouched = true;
-      if (emailController.text.isNotEmpty) _emailTouched = true;
       if (passwordController.text.isNotEmpty) _passwordTouched = true;
-      if (confirmPasswordController.text.isNotEmpty) _confirmTouched = true;
     });
   }
 
@@ -122,13 +135,17 @@ class _SignupScreenState extends State<SignupScreen>
 
 Future<void> createAccount() async {
   if (_loading) return; // a second tap in the same frame
-  // Show the message under every empty or invalid field, even untouched ones
-  setState(() {
-    _nameTouched = true;
-    _emailTouched = true;
-    _confirmTouched = true;
-  });
-  if (!_formKey.currentState!.validate()) return;
+  // Show the message under every empty or invalid field, even untouched
+  // ones. The fields are checked here, not by the Form, so a message
+  // never stays after its field is fixed. A new field must be added here.
+  setState(() => _submitted = true);
+  final errors = [
+    _nameError(nameController.text),
+    _emailError(emailController.text),
+    _passwordError(passwordController.text),
+    _confirmError(confirmPasswordController.text),
+  ];
+  if (errors.any((error) => error != null)) return;
 
   setState(() => _loading = true);
 
@@ -189,7 +206,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
       elevation: 8,
       margin: const EdgeInsets.fromLTRB(20, 0, 20, 22),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.row)),
       duration: Duration(seconds: isError ? 3 : 1),
       content: Row(
         children: [
@@ -198,7 +215,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
             height: 38,
             decoration: BoxDecoration(
               color: isError ? const Color(0xFFFDECEC) : const Color(0xFFE4F6EF),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadii.small),
             ),
             child: Icon(
               isError ? Icons.error_outline_rounded : Icons.check_rounded,
@@ -216,7 +233,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                   title,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 14,
+                    fontSize: AppFontSize.bodyLarge,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -224,7 +241,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: TextStyle(color: AppColors.secondaryText, fontSize: 12),
+                    style: TextStyle(color: AppColors.secondaryText, fontSize: AppFontSize.caption),
                   ),
                 ],
               ],
@@ -370,7 +387,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
           // =====================================================
           SafeArea(
             child: SingleChildScrollView(
-    
+              controller: _scrollController,
               child: Column(
                 children: [
                   // =================================================
@@ -381,7 +398,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                     child: Column(
                       children: [
                         
-                        SizedBox(height: 95),
+                        SizedBox(height: 42),
 
                         // ---------------------------------------------
                         // SUBTITLE
@@ -390,7 +407,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                           'Your journey starts here.',
                           style: TextStyle(
                             color: AppColors.white,
-                            fontSize: 15,
+                            fontSize: AppFontSize.label,
                             fontWeight: FontWeight.w600,
                             letterSpacing: 0.2,
                           ),
@@ -408,19 +425,18 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                     width: double.infinity,
                     padding: const EdgeInsets.fromLTRB(
                       24,
-                      30,
+                      26,
                       24,
-                      28,
+                      20,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.background,
                       borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(38),
-                        topRight: Radius.circular(38),
+                        topLeft: Radius.circular(AppRadii.headerCurve),
+                        topRight: Radius.circular(AppRadii.headerCurve),
                       ),
                     ),
                     child: Form(
-                      key: _formKey,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -432,7 +448,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             height: 5,
                             decoration: BoxDecoration(
                               color: AppColors.teal,
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(AppRadii.card),
                             ),
                           ),
 
@@ -445,7 +461,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             'Create Your Account',
                             style: TextStyle(
                               color: AppColors.navyText,
-                              fontSize: 29,
+                              fontSize: AppFontSize.pageTitle,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.7,
                             ),
@@ -457,12 +473,12 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             'Join Masra and start building a career path made for you.',
                             style: TextStyle(
                               color: AppColors.secondaryText,
-                              fontSize: 14,
+                              fontSize: AppFontSize.bodyLarge,
                               height: 1.45,
                             ),
                           ),
 
-                          const SizedBox(height: 27),
+                          const SizedBox(height: 22),
 
                           // =================================================
                           // FULL NAME
@@ -473,13 +489,12 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             hint: 'Enter your name',
                             icon: Icons.person_outline_rounded,
                             focusNode: _nameFocus,
-                            errorText: _nameTouched
+                            errorText: _nameTouched || _submitted
                                 ? _nameError(nameController.text)
                                 : null,
-                            validator: _nameError,
                           ),
 
-                          const SizedBox(height: 17),
+                          const SizedBox(height: 14),
 
                           // =================================================
                           // EMAIL
@@ -491,7 +506,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             icon: Icons.mail_outline_rounded,
                             keyboardType: TextInputType.emailAddress,
                             focusNode: _emailFocus,
-                            errorText: _emailTouched
+                            errorText: _emailTouched || _submitted
                                 ? _emailError(emailController.text)
                                 : null,
                             // Green check once the email is valid
@@ -503,10 +518,9 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                     size: 21,
                                   )
                                 : null,
-                            validator: _emailError,
                           ),
 
-                          const SizedBox(height: 17),
+                          const SizedBox(height: 14),
 
                           // =================================================
                           // PASSWORD
@@ -532,7 +546,11 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                 size: 21,
                               ),
                             ),
-                            validator: _passwordError,
+                            // Before the first Create Account tap the
+                            // rules checklist is the only feedback.
+                            errorText: _submitted
+                                ? _passwordError(passwordController.text)
+                                : null,
                           ),
 
                           // Live rules checklist, shown once typing starts
@@ -543,7 +561,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             ),
                           ],
 
-                          const SizedBox(height: 17),
+                          const SizedBox(height: 14),
 
                           // =================================================
                           // CONFIRM PASSWORD
@@ -554,6 +572,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             hint: 'Re-enter your password',
                             icon: Icons.verified_user_outlined,
                             obscureText: hideConfirmPassword,
+                            focusNode: _confirmFocus,
                             suffixIcon: IconButton(
                               tooltip: 'Show or hide password',
                               onPressed: () {
@@ -570,20 +589,19 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                 size: 21,
                               ),
                             ),
-                            errorText: _confirmTouched
+                            errorText: _confirmTouched || _submitted
                                 ? _confirmError(confirmPasswordController.text)
                                 : null,
-                            helperText: _confirmTouched &&
+                            helperText: (_confirmTouched || _submitted) &&
                                     _confirmError(
                                           confirmPasswordController.text,
                                         ) ==
                                         null
                                 ? 'Passwords match.'
                                 : null,
-                            validator: _confirmError,
                           ),
 
-                          const SizedBox(height: 28),
+                          const SizedBox(height: 22),
 
                           // =================================================
                           // CREATE ACCOUNT BUTTON
@@ -595,9 +613,9 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             opacity: 1,
                             child: Container(
                             width: double.infinity,
-                            height: 60,
+                            height: AppButtonMetrics.primaryHeight,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
                               gradient: LinearGradient(
                                 colors: [
                                   AppColors.navy,
@@ -605,15 +623,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                   AppColors.teal,
                                 ],
                               ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.teal.withValues(
-                                    alpha: 0.24,
-                                  ),
-                                  blurRadius: 18,
-                                  offset: const Offset(0, 8),
-                                ),
-                              ],
+                              boxShadow: AppShadows.buttonGlow,
                             ),
                             child: ElevatedButton(
   onPressed: _loading ? null : createAccount,
@@ -624,7 +634,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
     foregroundColor: AppColors.onBrand,
     disabledForegroundColor: AppColors.onBrand,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
     ),
   ),
   child: _loading
@@ -642,8 +652,8 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
             Text(
               'Create Account',
               style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
+                fontSize: AppButtonMetrics.primaryLabelSize,
+                fontWeight: AppButtonMetrics.labelWeight,
               ),
             ),
             SizedBox(width: 10),
@@ -657,7 +667,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             ),
                           ),
 
-                          const SizedBox(height: 25),
+                          const SizedBox(height: 20),
 
                           // =================================================
                           // ALREADY WITH US
@@ -678,7 +688,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                   'Already with us?',
                                   style: TextStyle(
                                     color: AppColors.secondaryText,
-                                    fontSize: 12,
+                                    fontSize: AppFontSize.caption,
                                   ),
                                 ),
                               ),
@@ -691,23 +701,40 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                             ],
                           ),
 
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 16),
 
                           // =================================================
                           // LOGIN BUTTON
                           // =================================================
                           SizedBox(
                             width: double.infinity,
-                            height: 55,
+                            height: AppButtonMetrics.secondaryHeight,
                             child: OutlinedButton(
-                              onPressed: () {
-   Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const LoginScreen(),
-    ),
-  );
-},
+                              onPressed: () async {
+                                // Leave the field being typed in. If it kept
+                                // the focus, coming back would scroll the
+                                // form down to it again.
+                                FocusManager.instance.primaryFocus?.unfocus();
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const LoginScreen(),
+                                  ),
+                                );
+                                if (!mounted) return;
+                                // Back from Log In: no messages from the last
+                                // attempt, and the form starts at the top
+                                // again. What was typed stays.
+                                setState(() {
+                                  _submitted = false;
+                                  _nameTouched = false;
+                                  _emailTouched = false;
+                                  _confirmTouched = false;
+                                });
+                                if (_scrollController.hasClients) {
+                                  _scrollController.jumpTo(0);
+                                }
+                              },
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: AppColors.navyText,
                                 side: BorderSide(
@@ -716,20 +743,18 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                                   ),
                                 ),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(18),
+                                  borderRadius: BorderRadius.circular(AppButtonMetrics.secondaryRadius),
                                 ),
                               ),
                               child: const Text(
                                 'Log In',
                                 style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
+                                  fontSize: AppButtonMetrics.secondaryLabelSize,
+                                  fontWeight: AppButtonMetrics.labelWeight,
                                 ),
                               ),
                             ),
                           ),
-
-                          const SizedBox(height: 10),
                         ],
                       ),
                     ),
@@ -757,7 +782,6 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
     FocusNode? focusNode,
     String? errorText,
     String? helperText,
-    String? Function(String?)? validator,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -766,7 +790,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
           label,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 13,
+            fontSize: AppFontSize.body,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -778,10 +802,9 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
           focusNode: focusNode,
           obscureText: obscureText,
           keyboardType: keyboardType,
-          validator: validator,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 14.5,
+            fontSize: AppFontSize.bodyLarge,
             fontWeight: FontWeight.w500,
           ),
           decoration: InputDecoration(
@@ -796,7 +819,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
             errorMaxLines: 8,
             hintStyle: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 14,
+              fontSize: AppFontSize.bodyLarge,
             ),
 
             prefixIcon: Container(
@@ -805,7 +828,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
               height: 38,
               decoration: BoxDecoration(
                 color: AppColors.teal.withValues(alpha: 0.09),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 icon,
@@ -825,14 +848,14 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
             ),
 
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: BorderSide(
                 color: AppColors.lightGray,
               ),
             ),
 
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: BorderSide(
                 color: AppColors.tealText,
                 width: 1.5,
@@ -840,14 +863,14 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
             ),
 
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: const BorderSide(
                 color: Colors.redAccent,
               ),
             ),
 
             focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: const BorderSide(
                 color: Colors.redAccent,
               ),

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'signup_screen.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_button_metrics.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -192,7 +195,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       color: isDark
                           ? AppColors.onBrandTeal
                           : const Color(0xFF60788C),
-                      fontSize: 12,
+                      fontSize: AppFontSize.caption,
                       fontWeight: FontWeight.w500,
                       letterSpacing: 3.5,
                     ),
@@ -207,9 +210,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 // matching the sun and the road, so the first tap stands out.
 Container(
   width: double.infinity,
-  height: 60,
+  height: AppButtonMetrics.primaryHeight,
   decoration: BoxDecoration(
-    borderRadius: BorderRadius.circular(20),
+    borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
     gradient: LinearGradient(
       colors: isDark
           ? [AppColors.gold, _lightGold]
@@ -219,15 +222,15 @@ Container(
               AppColors.teal,
             ],
     ),
-    boxShadow: [
-      BoxShadow(
-        color: isDark
-            ? AppColors.gold.withValues(alpha: 0.38)
-            : AppColors.teal.withValues(alpha: 0.24),
-        blurRadius: isDark ? 22 : 18,
-        offset: const Offset(0, 8),
-      ),
-    ],
+    boxShadow: isDark
+        ? [
+            BoxShadow(
+              color: AppColors.gold.withValues(alpha: 0.38),
+              blurRadius: 22,
+              offset: const Offset(0, 8),
+            ),
+          ]
+        : AppShadows.buttonGlow,
   ),
   child: ElevatedButton(
     onPressed: () => goToSignUp(context),
@@ -236,7 +239,7 @@ Container(
       shadowColor: Colors.transparent,
       foregroundColor: isDark ? _navyOnGold : AppColors.onBrand,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
       ),
     ),
     child: const Row(
@@ -245,8 +248,8 @@ Container(
         Text(
           "Let's Get Started",
           style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
+            fontSize: AppButtonMetrics.primaryLabelSize,
+            fontWeight: AppButtonMetrics.labelWeight,
           ),
         ),
         SizedBox(width: 10),

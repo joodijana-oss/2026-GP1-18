@@ -9,6 +9,10 @@ import '../../services/opportunity_recommender.dart';
 import '../../services/opportunity_service.dart';
 import '../../services/user_service.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_button_metrics.dart';
+import '../../theme/app_radii.dart';
+import '../../theme/app_shadows.dart';
+import '../../theme/app_text_styles.dart';
 import '../career_analysis/career_analysis_screen.dart';
 import 'opportunity_details_screen.dart';
 import 'opportunity_labels.dart';
@@ -312,7 +316,13 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                   slivers: [
                     _padded(
                       _buildHeader(),
-                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+                      // The back button's 48 dp touch area is taller than the
+                      // title (29), so the top space and the gap under the
+                      // header are 9.5 less than before ((48 - 29) / 2). It
+                      // is also wider than the arrow, so the header starts
+                      // 13.5 further left than the page. The arrow, the
+                      // title and the page stay where they were.
+                      padding: const EdgeInsets.fromLTRB(6.5, 6.5, 20, 18.5),
                     ),
                     ..._buildContent(),
                     const SliverToBoxAdapter(child: SizedBox(height: 30)),
@@ -339,15 +349,20 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   Widget _buildHeader() {
     return Row(
       children: [
-        GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Icon(
+        // A 48 dp touch area with a "Back" label for screen readers. The
+        // row starts 13.5 left of the page ((48 - 21) / 2), so the arrow
+        // lines up with the cards below and the whole area takes taps. The
+        // title stays where it was, 13.5 after the area.
+        IconButton(
+          onPressed: () => Navigator.pop(context),
+          tooltip: 'Back',
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.navyText,
             size: 21,
           ),
         ),
-        const SizedBox(width: 26),
+        const SizedBox(width: 13.5),
         Expanded(
           child: Text(
             'Opportunity Radar',
@@ -355,7 +370,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 20,
+              fontSize: AppFontSize.sectionTitle,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -393,14 +408,14 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             text:
                 'Opportunity recommendations are built from your skill gaps and your career goal, so Masra needs your AI Career Analysis results first.',
             badge: 'Based on your career goal',
-            icon: Icons.insights_rounded,
+            icon: Icons.document_scanner_outlined,
           ),
         ),
         const SizedBox(height: 22),
         _entrance(
           delay: 80,
           child: _buildInfoCard(
-            icon: Icons.analytics_rounded,
+            icon: Icons.document_scanner_outlined,
             title: 'AI Career Analysis required',
             subtitle:
                 'Analyze your CV to unlock training programs, bootcamps and hackathons that match you.',
@@ -492,7 +507,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                 'Your Opportunity Matches',
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 26,
+                  fontSize: AppFontSize.featureTitle,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -0.5,
                 ),
@@ -502,7 +517,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                 'Training programs, bootcamps, hackathons and more that match your career goal and skill gaps.',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 13.5,
+                  fontSize: AppFontSize.body,
                   height: 1.5,
                 ),
               ),
@@ -516,9 +531,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       SliverToBoxAdapter(
         child: _entrance(delay: 100, child: _buildFilters(recs)),
       ),
-      _gap(16),
       _padded(_buildShowingRow(shown.length, recs.matched.length)),
-      _gap(14),
       if (shown.isEmpty)
         _padded(
           _buildInfoCard(
@@ -547,13 +560,13 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
-      decoration: _cardDecoration(radius: 22),
+      decoration: _cardDecoration(radius: AppRadii.card),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              _iconTile(Icons.track_changes_rounded, size: 43, radius: 13),
+              _iconTile(Icons.track_changes_rounded, size: 43, radius: AppRadii.small),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -563,7 +576,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                       'Based on your analysis',
                       style: TextStyle(
                         color: AppColors.navyText,
-                        fontSize: 15,
+                        fontSize: AppFontSize.label,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -574,7 +587,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: AppColors.secondaryText,
-                        fontSize: 12.5,
+                        fontSize: AppFontSize.caption,
                       ),
                     ),
                   ],
@@ -639,7 +652,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             text,
             style: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 12.5,
+              fontSize: AppFontSize.caption,
               height: 1.45,
             ),
           ),
@@ -653,7 +666,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.lightTeal.withValues(alpha: 0.45),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.medium),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -662,7 +675,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             value,
             style: TextStyle(
               color: AppColors.tealText,
-              fontSize: 22,
+              fontSize: AppFontSize.heroTitle,
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -671,7 +684,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             label,
             style: TextStyle(
               color: AppColors.secondaryNavyText,
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
               fontWeight: FontWeight.w600,
               height: 1.3,
             ),
@@ -692,7 +705,8 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: _choiceLabel('Type'),
         ),
-        const SizedBox(height: 10),
+        // 4 less than before: each chip has 4 dp of touch area above it
+        const SizedBox(height: 6),
         _chipRow([
           _filterChip(
             label: 'All',
@@ -708,12 +722,12 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
               onTap: () => _chooseType(type),
             ),
         ]),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: _choiceLabel('Source'),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 6),
         _chipRow([
           _filterChip(
             label: 'All sources',
@@ -752,7 +766,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       text,
       style: TextStyle(
         color: AppColors.navyText,
-        fontSize: 15,
+        fontSize: AppFontSize.label,
         fontWeight: FontWeight.w800,
       ),
     );
@@ -770,38 +784,44 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       label: label,
       child: GestureDetector(
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: selected ? AppColors.navy : AppColors.softBackground,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: selected ? AppColors.navy : AppColors.lightGray,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(
-                  icon,
-                  color: selected ? AppColors.onBrand : AppColors.tealText,
-                  size: 16,
-                ),
-                const SizedBox(width: 6),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  color: selected ? AppColors.onBrand : AppColors.navyText,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
-                ),
+        // The chip looks 40 dp tall; the 4 dp above and below it are part of
+        // its touch area, which is 48 dp tall.
+        behavior: HitTestBehavior.opaque,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            height: 40,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: selected ? AppColors.navy : AppColors.softBackground,
+              borderRadius: BorderRadius.circular(AppRadii.field),
+              border: Border.all(
+                color: selected ? AppColors.navy : AppColors.lightGray,
               ),
-            ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(
+                    icon,
+                    color: selected ? AppColors.onBrand : AppColors.tealText,
+                    size: 16,
+                  ),
+                  const SizedBox(width: 6),
+                ],
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: selected ? AppColors.onBrand : AppColors.navyText,
+                    fontSize: AppFontSize.body,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -810,35 +830,52 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
 
   Widget _buildShowingRow(int shown, int total) {
     final filtered = _type != null || _source != null;
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            'Showing $shown of $total',
-            style: TextStyle(
-              color: AppColors.secondaryText,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        if (filtered)
-          GestureDetector(
-            onTap: _clearFilters,
-            behavior: HitTestBehavior.opaque,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text(
-                'Clear Filters',
-                style: TextStyle(
-                  color: AppColors.tealText,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                ),
+    // 48 dp tall with or without "Clear Filters", so the list does not jump
+    // when the link appears. The row also gives the space above and below it.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Showing $shown of $total',
+              style: TextStyle(
+                color: AppColors.secondaryText,
+                fontSize: AppFontSize.body,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
-      ],
+          if (filtered)
+            // Its own node, so screen readers hear "Clear Filters, button"
+            // and not the "Showing" text with it.
+            Semantics(
+              container: true,
+              button: true,
+              child: GestureDetector(
+                onTap: _clearFilters,
+                behavior: HitTestBehavior.opaque,
+                // A 48 x 48 dp touch area around the short link
+                child: Container(
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    'Clear Filters',
+                    style: TextStyle(
+                      color: AppColors.tealText,
+                      fontSize: AppButtonMetrics.textLabelSize,
+                      fontWeight: AppButtonMetrics.labelWeight,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 
@@ -854,7 +891,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(18),
-        decoration: _cardDecoration(radius: 22),
+        decoration: _cardDecoration(radius: AppRadii.card),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -878,7 +915,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: AppColors.navyText,
-                      fontSize: 16,
+                      fontSize: AppFontSize.listTitle,
                       fontWeight: FontWeight.w800,
                       height: 1.3,
                     ),
@@ -900,7 +937,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 12.5,
+                  fontSize: AppFontSize.caption,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -997,7 +1034,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             info.text,
             style: TextStyle(
               color: color,
-              fontSize: 12.5,
+              fontSize: AppFontSize.caption,
               fontWeight: info.urgent ? FontWeight.w800 : FontWeight.w600,
               height: 1.4,
             ),
@@ -1012,7 +1049,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       decoration: BoxDecoration(
         color: AppColors.gold.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadii.small),
       ),
       child: line,
     );
@@ -1034,7 +1071,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 12.5,
+              fontSize: AppFontSize.caption,
               fontWeight: FontWeight.w500,
               height: 1.4,
             ),
@@ -1047,7 +1084,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   Widget _buildWhyBox(OpportunityMatch match) {
     final baseStyle = TextStyle(
       color: AppColors.secondaryNavyText,
-      fontSize: 13,
+      fontSize: AppFontSize.body,
       fontWeight: FontWeight.w500,
       height: 1.5,
     );
@@ -1098,7 +1135,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.lightTeal.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1133,7 +1170,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: AppColors.lightTeal,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1151,7 +1188,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppColors.secondaryNavyText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -1165,7 +1202,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(color: AppColors.lightGray),
       ),
       child: Row(
@@ -1184,7 +1221,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: AppColors.secondaryText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1201,7 +1238,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
         color: free
             ? AppColors.gold.withValues(alpha: 0.22)
             : AppColors.softBackground,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(
           color: free ? Colors.transparent : AppColors.lightGray,
         ),
@@ -1212,7 +1249,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
           color: AppColors.navyText,
-          fontSize: 12,
+          fontSize: AppFontSize.caption,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -1227,13 +1264,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       color: AppColors.softBackground,
       borderRadius: BorderRadius.circular(radius),
       border: Border.all(color: AppColors.lightGray),
-      boxShadow: [
-        BoxShadow(
-          color: AppColors.navy.withValues(alpha: 0.035),
-          blurRadius: 14,
-          offset: const Offset(0, 6),
-        ),
-      ],
+      boxShadow: AppShadows.card,
     );
   }
 
@@ -1262,11 +1293,11 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
-      decoration: _cardDecoration(radius: 20),
+      decoration: _cardDecoration(radius: AppRadii.card),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _iconTile(icon, size: 54, radius: 16, iconSize: 28),
+          _iconTile(icon, size: 54, radius: AppRadii.medium, iconSize: 28),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -1276,7 +1307,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                   title,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 15,
+                    fontSize: AppFontSize.label,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -1285,7 +1316,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                   subtitle,
                   style: TextStyle(
                     color: AppColors.secondaryText,
-                    fontSize: 12.5,
+                    fontSize: AppFontSize.caption,
                     height: 1.45,
                   ),
                 ),
@@ -1307,7 +1338,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(AppRadii.extraLarge),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -1359,7 +1390,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                         title,
                         style: TextStyle(
                           color: AppColors.navyText,
-                          fontSize: 23,
+                          fontSize: AppFontSize.heroTitle,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.4,
                           height: 1.16,
@@ -1370,7 +1401,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                         text,
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 13,
+                          fontSize: AppFontSize.body,
                           height: 1.55,
                         ),
                       ),
@@ -1382,7 +1413,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.softBackground,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(AppRadii.card),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -1398,7 +1429,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                                 badge,
                                 style: TextStyle(
                                   color: AppColors.tealText,
-                                  fontSize: 11.2,
+                                  fontSize: AppFontSize.caption,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
@@ -1437,14 +1468,8 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
         height: 61,
         decoration: BoxDecoration(
           color: AppColors.softBackground,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.teal.withValues(alpha: 0.08),
-              blurRadius: 16,
-              offset: const Offset(0, 7),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(AppRadii.card),
+          boxShadow: AppShadows.iconTile,
         ),
         child: Icon(icon, color: AppColors.tealText, size: 30),
       ),
@@ -1457,9 +1482,9 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   }) {
     return Container(
       width: double.infinity,
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: [
             AppColors.navy,
@@ -1467,13 +1492,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             AppColors.teal,
           ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.teal.withValues(alpha: 0.24),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        boxShadow: AppShadows.buttonGlow,
       ),
       child: ElevatedButton(
         onPressed: onPressed,
@@ -1482,14 +1501,14 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
           shadowColor: Colors.transparent,
           foregroundColor: AppColors.onBrand,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
         child: Text(
           label,
           style: const TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
+            fontSize: AppButtonMetrics.primaryLabelSize,
+            fontWeight: AppButtonMetrics.labelWeight,
           ),
         ),
       ),
@@ -1507,7 +1526,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
         color: AppColors.isDark
             ? const Color(0xFF3A1F24)
             : const Color(0xFFFFEEEE),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1523,7 +1542,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
               message,
               style: TextStyle(
                 color: _errorText,
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w500,
               ),
             ),

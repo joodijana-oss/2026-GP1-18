@@ -9,7 +9,7 @@ class MockInterviewScreen extends StatelessWidget {
     return const FeaturePlaceholder(
       title: 'AI Mock Interview Simulator',
       description: 'Practice realistic interviews and improve your interview skills with AI.',
-      icon: Icons.chat_bubble_outline,
+      icon: Icons.chat_bubble_outline_rounded,
     );
   }
 }

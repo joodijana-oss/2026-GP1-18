@@ -5,6 +5,10 @@ import '../../constants/profile_options.dart';
 import '../../models/certification.dart';
 import '../../services/content_based_recommender.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_button_metrics.dart';
+import '../../theme/app_radii.dart';
+import '../../theme/app_shadows.dart';
+import '../../theme/app_text_styles.dart';
 import '../../utils/skill_matcher.dart';
 
 /// Details of one recommended certification, with a link to the official
@@ -72,31 +76,46 @@ class _CertificationDetailsScreenState
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 30),
+          // The back button's 48 dp touch area is taller than the
+          // title (29), so the top space and the gap under the
+          // header are 9.5 less than before ((48 - 29) / 2). It is
+          // also wider than the arrow, so the page starts 13.5
+          // further left and the content under the header gets it
+          // back. The arrow, the title and the page stay where they
+          // were.
+          padding: const EdgeInsets.fromLTRB(6.5, 6.5, 20, 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(),
-              const SizedBox(height: 28),
-              _entrance(delay: 0, child: _buildHero()),
-              const SizedBox(height: 18),
-              if (!_cert.verified) ...[
-                _entrance(delay: 50, child: _buildNotice()),
-                const SizedBox(height: 18),
-              ],
-              _entrance(delay: 90, child: _buildAboutCard()),
-              const SizedBox(height: 16),
-              _entrance(delay: 150, child: _buildSkillsCard()),
-              const SizedBox(height: 16),
-              if (_cert.careerPaths.isNotEmpty) ...[
-                _entrance(delay: 180, child: _buildCareersCard()),
-                const SizedBox(height: 16),
-              ],
-              _entrance(delay: 210, child: _buildWhyCard()),
-              const SizedBox(height: 16),
-              _entrance(delay: 270, child: _buildFactsCard()),
-              const SizedBox(height: 26),
-              _entrance(delay: 330, child: _buildSourceButton()),
+              const SizedBox(height: 18.5),
+              Padding(
+                padding: const EdgeInsets.only(left: 13.5),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _entrance(delay: 0, child: _buildHero()),
+                    const SizedBox(height: 18),
+                    if (!_cert.verified) ...[
+                      _entrance(delay: 50, child: _buildNotice()),
+                      const SizedBox(height: 18),
+                    ],
+                    _entrance(delay: 90, child: _buildAboutCard()),
+                    const SizedBox(height: 16),
+                    _entrance(delay: 150, child: _buildSkillsCard()),
+                    const SizedBox(height: 16),
+                    if (_cert.careerPaths.isNotEmpty) ...[
+                      _entrance(delay: 180, child: _buildCareersCard()),
+                      const SizedBox(height: 16),
+                    ],
+                    _entrance(delay: 210, child: _buildWhyCard()),
+                    const SizedBox(height: 16),
+                    _entrance(delay: 270, child: _buildFactsCard()),
+                    const SizedBox(height: 26),
+                    _entrance(delay: 330, child: _buildSourceButton()),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -107,20 +126,25 @@ class _CertificationDetailsScreenState
   Widget _buildHeader() {
     return Row(
       children: [
-        GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Icon(
+        // A 48 dp touch area with a "Back" label for screen readers. The
+        // row starts 13.5 left of the page ((48 - 21) / 2), so the arrow
+        // lines up with the cards below and the whole area takes taps. The
+        // title stays where it was, 13.5 after the area.
+        IconButton(
+          onPressed: () => Navigator.pop(context),
+          tooltip: 'Back',
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.navyText,
             size: 21,
           ),
         ),
-        const SizedBox(width: 26),
+        const SizedBox(width: 13.5),
         Text(
           'Certification Details',
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 20,
+            fontSize: AppFontSize.sectionTitle,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -133,7 +157,7 @@ class _CertificationDetailsScreenState
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(AppRadii.extraLarge),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -185,7 +209,7 @@ class _CertificationDetailsScreenState
                         _cert.issuer,
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 13,
+                          fontSize: AppFontSize.body,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -194,6 +218,8 @@ class _CertificationDetailsScreenState
                         _cert.name,
                         style: TextStyle(
                           color: AppColors.navyText,
+                          // Kept at 22, not AppFontSize.heroTitle (23), so
+                          // a long title does not take an extra line.
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.3,
@@ -220,14 +246,8 @@ class _CertificationDetailsScreenState
                   height: 61,
                   decoration: BoxDecoration(
                     color: AppColors.softBackground,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.teal.withValues(alpha: 0.08),
-                        blurRadius: 16,
-                        offset: const Offset(0, 7),
-                      ),
-                    ],
+                    borderRadius: BorderRadius.circular(AppRadii.card),
+                    boxShadow: AppShadows.iconTile,
                   ),
                   child: Icon(
                     Icons.workspace_premium_outlined,
@@ -248,12 +268,14 @@ class _CertificationDetailsScreenState
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Text(
         text,
         style: TextStyle(
           color: AppColors.tealText,
+          // Kept at 11.2, not AppFontSize.caption (12), so the pills do
+          // not wrap to an extra row.
           fontSize: 11.2,
           fontWeight: FontWeight.w700,
         ),
@@ -267,7 +289,7 @@ class _CertificationDetailsScreenState
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.gold.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,7 +305,7 @@ class _CertificationDetailsScreenState
               'These details have not been verified on the official page yet. Check the official source before you decide.',
               style: TextStyle(
                 color: AppColors.navyText,
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w500,
                 height: 1.45,
               ),
@@ -304,7 +326,7 @@ class _CertificationDetailsScreenState
           _cert.description,
           style: TextStyle(
             color: AppColors.secondaryNavyText,
-            fontSize: 13.5,
+            fontSize: AppFontSize.body,
             fontWeight: FontWeight.w500,
             height: 1.6,
           ),
@@ -356,7 +378,7 @@ class _CertificationDetailsScreenState
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: covers ? AppColors.teal : AppColors.softBackground,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.medium),
         border: Border.all(
           color: covers ? AppColors.teal : AppColors.lightGray,
         ),
@@ -377,7 +399,7 @@ class _CertificationDetailsScreenState
               skill,
               style: TextStyle(
                 color: covers ? AppColors.onBrand : AppColors.navyText,
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -431,7 +453,7 @@ class _CertificationDetailsScreenState
                       reason,
                       style: TextStyle(
                         color: AppColors.secondaryNavyText,
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: FontWeight.w500,
                         height: 1.45,
                       ),
@@ -470,7 +492,7 @@ class _CertificationDetailsScreenState
                       fact.key,
                       style: TextStyle(
                         color: AppColors.secondaryText,
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                       ),
                     ),
                   ),
@@ -479,7 +501,7 @@ class _CertificationDetailsScreenState
                       fact.value,
                       style: TextStyle(
                         color: AppColors.navyText,
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -496,9 +518,9 @@ class _CertificationDetailsScreenState
     final available = _cert.officialUrl.trim().isNotEmpty;
     return Container(
       width: double.infinity,
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: available
               ? [
@@ -511,15 +533,7 @@ class _CertificationDetailsScreenState
                   AppColors.mediumGray,
                 ],
         ),
-        boxShadow: available
-            ? [
-                BoxShadow(
-                  color: AppColors.teal.withValues(alpha: 0.24),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
-                ),
-              ]
-            : [],
+        boxShadow: available ? AppShadows.buttonGlow : [],
       ),
       child: ElevatedButton(
         onPressed: available ? _openOfficialSource : null,
@@ -530,7 +544,7 @@ class _CertificationDetailsScreenState
           foregroundColor: AppColors.onBrand,
           disabledForegroundColor: AppColors.onBrand,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
         child: Row(
@@ -539,8 +553,8 @@ class _CertificationDetailsScreenState
             Text(
               available ? 'View Official Source' : 'Link Not Available',
               style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
+                fontSize: AppButtonMetrics.primaryLabelSize,
+                fontWeight: AppButtonMetrics.labelWeight,
               ),
             ),
             if (available) ...[
@@ -568,15 +582,9 @@ class _CertificationDetailsScreenState
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(color: AppColors.lightGray),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.035),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        boxShadow: AppShadows.card,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -588,7 +596,7 @@ class _CertificationDetailsScreenState
                 height: 43,
                 decoration: BoxDecoration(
                   color: AppColors.lightTeal,
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: BorderRadius.circular(AppRadii.field),
                 ),
                 child: Icon(icon, color: AppColors.tealText, size: 23),
               ),
@@ -601,7 +609,7 @@ class _CertificationDetailsScreenState
                       title,
                       style: TextStyle(
                         color: AppColors.navyText,
-                        fontSize: 17,
+                        fontSize: AppFontSize.cardTitle,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -611,7 +619,7 @@ class _CertificationDetailsScreenState
                         subtitle,
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 12,
+                          fontSize: AppFontSize.caption,
                           fontWeight: FontWeight.w500,
                         ),
                       ),

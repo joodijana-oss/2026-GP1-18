@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'app_radii.dart';
 
 class AppTheme {
   /// Theme for the current mode. Built from [AppColors], so set
@@ -51,7 +52,7 @@ class AppTheme {
             vertical: 16,
           ),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(AppRadii.extraLarge),
           ),
         ),
       ),
@@ -68,21 +69,21 @@ class AppTheme {
         ),
 
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadii.field),
           borderSide: BorderSide(
             color: AppColors.lightGray,
           ),
         ),
 
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadii.field),
           borderSide: BorderSide(
             color: AppColors.lightGray,
           ),
         ),
 
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadii.field),
           borderSide: BorderSide(
             color: AppColors.tealText,
             width: 1.5,

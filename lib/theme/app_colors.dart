@@ -70,11 +70,24 @@ class AppColors {
   // النصوص الثانوية (GUIDE • DEVELOP • ACHIEVE)
   static Color get secondaryText => _pick(0xFF60788C, 0xFF9DB0BD);
 
+  // Hint (placeholder) text inside a field. A little darker than
+  // secondaryText in light mode so it stays readable on the field fill.
+  static Color get hintText => _pick(0xFF4F6577, 0xFF9DB0BD);
+
   static Color get navyText => _pick(0xFF06365A, 0xFFE4EEF3);
 
   static Color get secondaryNavyText => _pick(0xFF0B4F6C, 0xFFB9CFDA);
 
   static Color get tealText => _pick(0xFF0B91A6, 0xFF43C6DA);
+
+  // Gold text on a light surface (cream card, gold-tinted pill). The brand
+  // gold is too light to read there in light mode, so light mode uses a
+  // dark gold. Dark mode keeps the brand gold, which reads well.
+  static Color get goldText => _pick(0xFF9A5B00, 0xFFF2B544);
+
+  // Error text and icons on a surface. Darker than the old #C94C4C in
+  // light mode and light pink in dark mode, so the message reads in both.
+  static Color get errorText => _pick(0xFFB3261E, 0xFFF2B8B5);
 
   // =========================
   // ON BRAND FILLS (same in light and dark)
@@ -87,4 +100,8 @@ class AppColors {
   static const Color onBrandGray = Color(0xFFE6EAED);
 
   static const Color onBrandMuted = Color(0xFFB8C2C8);
+
+  // Text and icons on a gold fill (View All Features). Gold is the same in
+  // both modes, so this is too. Navy reads on it; white does not.
+  static const Color onGold = Color(0xFF06365A);
 }

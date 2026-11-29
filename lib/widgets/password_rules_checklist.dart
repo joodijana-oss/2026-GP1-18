@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_text_styles.dart';
 import '../utils/password_validator.dart';
 
 // Live list of password rules: red ✕ while unmet, green ✓ once met.
@@ -45,7 +46,7 @@ class PasswordRulesChecklist extends StatelessWidget {
                     label,
                     style: TextStyle(
                       color: met ? successColor : errorColor,
-                      fontSize: 12.5,
+                      fontSize: AppFontSize.caption,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

@@ -24,9 +24,21 @@ import '../services/user_service.dart';
 
 import '../theme/app_colors.dart';
 
+import '../theme/app_button_metrics.dart';
+
+import '../theme/app_radii.dart';
+
+import '../theme/app_shadows.dart';
+
+import '../theme/app_text_styles.dart';
+
 import '../widgets/appearance_card.dart';
 
 import '../widgets/analysis_update_prompt.dart';
+
+import '../widgets/labeled_field.dart';
+
+import '../widgets/log_out_dialog.dart';
 
 import '../widgets/profile_avatar.dart';
 
@@ -460,17 +472,37 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Widget build(BuildContext context) {
 
-    return Scaffold(
+    return PopScope(
 
-      backgroundColor: AppColors.background,
+      // When this page is the only one (opened from the bottom tabs), the
 
-      bottomNavigationBar: _buildBottomNavigation(),
+      // phone's back button goes to Home, like the Home tab, instead of
 
-      body: SafeArea(
+      // closing the app. With a page underneath (Profile opened from Home's
 
-        bottom: false,
+      // avatar) back works as usual, back-swipe preview included.
 
-        child: _buildBody(),
+      canPop: ModalRoute.canPopOf(context) ?? false,
+
+      onPopInvokedWithResult: (didPop, _) {
+
+        if (!didPop) _goHome();
+
+      },
+
+      child: Scaffold(
+
+        backgroundColor: AppColors.background,
+
+        bottomNavigationBar: _buildBottomNavigation(),
+
+        body: SafeArea(
+
+          bottom: false,
+
+          child: _buildBody(),
+
+        ),
 
       ),
 
@@ -518,7 +550,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: AppColors.navyText,
 
-                  fontSize: 14,
+                  fontSize: AppFontSize.bodyLarge,
 
                   fontWeight: FontWeight.w600,
 
@@ -540,7 +572,9 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                     color: AppColors.tealText,
 
-                    fontWeight: FontWeight.w700,
+                    fontSize: AppButtonMetrics.textLabelSize,
+
+                    fontWeight: AppButtonMetrics.labelWeight,
 
                   ),
 
@@ -702,9 +736,9 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         borderRadius: const BorderRadius.only(
 
-          bottomLeft: Radius.circular(42),
+          bottomLeft: Radius.circular(AppRadii.profileHeader),
 
-          bottomRight: Radius.circular(42),
+          bottomRight: Radius.circular(AppRadii.profileHeader),
 
         ),
 
@@ -795,7 +829,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                         color: AppColors.onBrand,
 
-                        fontSize: 29,
+                        fontSize: AppFontSize.pageTitle,
 
                         fontWeight: FontWeight.w800,
 
@@ -853,7 +887,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                               color: AppColors.onBrand,
 
-                              fontSize: 23,
+                              fontSize: AppFontSize.heroTitle,
 
                               fontWeight: FontWeight.w800,
 
@@ -877,7 +911,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                               color: AppColors.onBrand.withValues(alpha: 0.70),
 
-                              fontSize: 13.5,
+                              fontSize: AppFontSize.body,
 
                               fontWeight: FontWeight.w500,
 
@@ -901,7 +935,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                               color: AppColors.gold.withValues(alpha: 0.15),
 
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(AppRadii.card),
 
                               border: Border.all(
 
@@ -941,7 +975,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                                       color: AppColors.gold,
 
-                                      fontSize: 12,
+                                      fontSize: AppFontSize.caption,
 
                                       fontWeight: FontWeight.w700,
 
@@ -1196,13 +1230,17 @@ class _ProfileScreenState extends State<ProfileScreen>
 
       child: Container(
 
-        padding: const EdgeInsets.all(13),
+        // Less padding beside the pencil, so its full 48 dp touch area fits
+        // and the row keeps its height.
+        padding: onEdit != null
+            ? const EdgeInsets.fromLTRB(13, 9, 9, 9)
+            : const EdgeInsets.all(13),
 
         decoration: BoxDecoration(
 
           color: AppColors.background,
 
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadii.row),
 
           border: Border.all(color: AppColors.lightGray),
 
@@ -1222,7 +1260,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: AppColors.teal.withValues(alpha: 0.10),
 
-                borderRadius: BorderRadius.circular(11),
+                borderRadius: BorderRadius.circular(AppRadii.small),
 
               ),
 
@@ -1234,49 +1272,60 @@ class _ProfileScreenState extends State<ProfileScreen>
 
             Expanded(
 
-              child: Column(
+              // 4 more above and below the text beside a pencil, so it has the
+              // 13 of the other rows: a value on two lines or larger text
+              // gives the row the same height as a row without a pencil.
+              child: Padding(
 
-                crossAxisAlignment: CrossAxisAlignment.start,
+                padding: onEdit != null
+                    ? const EdgeInsets.symmetric(vertical: 4)
+                    : EdgeInsets.zero,
 
-                children: [
+                child: Column(
 
-                  Text(
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
-                    label,
+                  children: [
 
-                    style: TextStyle(
+                    Text(
 
-                      color: AppColors.secondaryText,
+                      label,
 
-                      fontSize: 12,
+                      style: TextStyle(
 
-                      fontWeight: FontWeight.w500,
+                        color: AppColors.secondaryText,
 
-                    ),
+                        fontSize: AppFontSize.caption,
 
-                  ),
+                        fontWeight: FontWeight.w500,
 
-                  const SizedBox(height: 3),
-
-                  Text(
-
-                    value,
-
-                    style: TextStyle(
-
-                      color: AppColors.navyText,
-
-                      fontSize: 13,
-
-                      fontWeight: FontWeight.w700,
-
-                      height: 1.25,
+                      ),
 
                     ),
 
-                  ),
+                    const SizedBox(height: 3),
 
-                ],
+                    Text(
+
+                      value,
+
+                      style: TextStyle(
+
+                        color: AppColors.navyText,
+
+                        fontSize: AppFontSize.body,
+
+                        fontWeight: FontWeight.w700,
+
+                        height: 1.25,
+
+                      ),
+
+                    ),
+
+                  ],
+
+                ),
 
               ),
 
@@ -1286,7 +1335,6 @@ class _ProfileScreenState extends State<ProfileScreen>
               IconButton(
                 onPressed: onEdit,
                 tooltip: 'Edit $label',
-                visualDensity: VisualDensity.compact,
                 icon: Icon(
                   Icons.edit_outlined,
                   color: AppColors.tealText,
@@ -1378,7 +1426,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         color: AppColors.teal.withValues(alpha: 0.08),
 
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
 
         border: Border.all(color: AppColors.tealText.withValues(alpha: 0.15)),
 
@@ -1392,7 +1440,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
           color: AppColors.navyText,
 
-          fontSize: 12.5,
+          fontSize: AppFontSize.caption,
 
           fontWeight: FontWeight.w700,
 
@@ -1650,7 +1698,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
             color: AppColors.background,
 
-            borderRadius: BorderRadius.circular(19),
+            borderRadius: BorderRadius.circular(AppRadii.card),
 
             border: Border.all(color: AppColors.lightGray),
 
@@ -1672,7 +1720,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: accent.withValues(alpha: 0.10),
 
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(AppRadii.field),
 
                 ),
 
@@ -1698,7 +1746,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                         color: AppColors.navyText,
 
-                        fontSize: 14,
+                        fontSize: AppFontSize.bodyLarge,
 
                         fontWeight: FontWeight.w800,
 
@@ -1718,7 +1766,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                           color: AppColors.secondaryText,
 
-                          fontSize: 12,
+                          fontSize: AppFontSize.caption,
 
                           height: 1.35,
 
@@ -1808,7 +1856,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: AppColors.background,
 
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadii.card),
 
                 border: Border.all(color: AppColors.lightGray),
 
@@ -1836,7 +1884,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                       ),
 
-                      borderRadius: BorderRadius.circular(15),
+                      borderRadius: BorderRadius.circular(AppRadii.field),
 
                     ),
 
@@ -1874,7 +1922,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                             color: AppColors.navyText,
 
-                            fontSize: 13.5,
+                            fontSize: AppFontSize.body,
 
                             fontWeight: FontWeight.w800,
 
@@ -1894,7 +1942,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                               color: AppColors.secondaryText,
 
-                              fontSize: 12,
+                              fontSize: AppFontSize.caption,
 
                             ),
 
@@ -1930,59 +1978,69 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Widget _replaceCvButton(String label) {
 
-    return InkWell(
+    // Looks like the old pill. The touch area is 48 dp tall around it (the
+    // padded tap target), and screen readers hear a button.
+    return TextButton(
 
-      onTap: _isReplacingCv ? null : _replaceCv,
+      onPressed: _isReplacingCv ? null : _replaceCv,
 
-      borderRadius: BorderRadius.circular(12),
+      style: TextButton.styleFrom(
 
-      child: Container(
+        backgroundColor: AppColors.gold.withValues(alpha: 0.10),
+
+        disabledBackgroundColor: AppColors.gold.withValues(alpha: 0.10),
+
+        foregroundColor: AppColors.goldText,
 
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
 
-        decoration: BoxDecoration(
+        minimumSize: Size.zero,
 
-          color: AppColors.gold.withValues(alpha: 0.10),
+        tapTargetSize: MaterialTapTargetSize.padded,
 
-          borderRadius: BorderRadius.circular(12),
+        shape: RoundedRectangleBorder(
+
+          borderRadius: BorderRadius.circular(AppButtonMetrics.smallRadius),
 
         ),
 
-        child: _isReplacingCv
+      ),
 
-            ? SizedBox(
+      child: _isReplacingCv
 
-                width: 16,
+          ? SizedBox(
 
-                height: 16,
+              width: 16,
 
-                child: CircularProgressIndicator(
+              height: 16,
 
-                  strokeWidth: 2,
+              child: CircularProgressIndicator(
 
-                  color: AppColors.gold,
+                strokeWidth: 2,
 
-                ),
+                color: AppColors.goldText,
 
-              )
-
-            : Text(
-
-                label,
-
-                style: TextStyle(
-
-                  color: AppColors.gold,
-
-                  fontSize: 12,
-
-                  fontWeight: FontWeight.w800,
-
-                ),
+                semanticsLabel: 'Replacing CV',
 
               ),
 
-      ),
+            )
+
+          : Text(
+
+              label,
+
+              style: TextStyle(
+
+                color: AppColors.goldText,
+
+                fontSize: 12,
+
+                fontWeight: FontWeight.w800,
+
+              ),
+
+            ),
 
     );
 
@@ -2123,7 +2181,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         color: AppColors.background,
 
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadii.row),
 
         border: Border.all(color: AppColors.lightGray),
 
@@ -2137,7 +2195,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
           color: AppColors.secondaryText,
 
-          fontSize: 12.5,
+          fontSize: AppFontSize.caption,
 
           fontWeight: FontWeight.w500,
 
@@ -2167,7 +2225,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
       onTap: onTap,
 
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(AppRadii.card),
 
       child: Container(
 
@@ -2179,23 +2237,11 @@ class _ProfileScreenState extends State<ProfileScreen>
 
           color: AppColors.softBackground,
 
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppRadii.card),
 
           border: Border.all(color: accent.withValues(alpha: 0.15)),
 
-          boxShadow: [
-
-            BoxShadow(
-
-              color: AppColors.navy.withValues(alpha: 0.045),
-
-              blurRadius: 14,
-
-              offset: const Offset(0, 6),
-
-            ),
-
-          ],
+          boxShadow: AppShadows.card,
 
         ),
 
@@ -2215,7 +2261,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: accent.withValues(alpha: 0.10),
 
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
 
               ),
 
@@ -2233,7 +2279,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: AppColors.navyText,
 
-                fontSize: 13.5,
+                fontSize: AppFontSize.body,
 
                 fontWeight: FontWeight.w700,
 
@@ -2265,7 +2311,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         color: AppColors.softBackground,
 
-        borderRadius: BorderRadius.circular(27),
+        borderRadius: BorderRadius.circular(AppRadii.extraLarge),
 
         border: Border.all(
 
@@ -2273,19 +2319,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         ),
 
-        boxShadow: [
-
-          BoxShadow(
-
-            color: AppColors.navy.withValues(alpha: 0.045),
-
-            blurRadius: 18,
-
-            offset: const Offset(0, 7),
-
-          ),
-
-        ],
+        boxShadow: AppShadows.card,
 
       ),
 
@@ -2323,7 +2357,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
             color: accent.withValues(alpha: 0.09),
 
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadii.field),
 
           ),
 
@@ -2349,7 +2383,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: AppColors.navyText,
 
-                  fontSize: 19,
+                  fontSize: AppFontSize.sectionTitle,
 
                   fontWeight: FontWeight.w800,
 
@@ -2373,7 +2407,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: AppColors.secondaryText,
 
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
 
                 ),
 
@@ -2419,19 +2453,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         ),
 
-        boxShadow: [
-
-          BoxShadow(
-
-            color: AppColors.navy.withValues(alpha: 0.055),
-
-            blurRadius: 18,
-
-            offset: const Offset(0, -5),
-
-          ),
-
-        ],
+        boxShadow: AppShadows.bottomBar,
 
       ),
 
@@ -2447,9 +2469,11 @@ class _ProfileScreenState extends State<ProfileScreen>
 
             children: [
 
+              // The selected tab's icon is filled, the others are outlined,
+              // as in the bars on Home and Explore.
               _navItem(
 
-                icon: Icons.home_rounded,
+                icon: Icons.home_outlined,
 
                 label: 'Home',
 
@@ -2473,7 +2497,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
               _navItem(
 
-                icon: Icons.groups_2_outlined,
+                icon: Icons.people_outline_rounded,
 
                 label: 'Community',
 
@@ -2549,7 +2573,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                     : Colors.transparent,
 
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadii.card),
 
               ),
 
@@ -2611,7 +2635,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                 color: selected ? AppColors.tealText : AppColors.secondaryText,
 
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
 
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
 
@@ -2731,9 +2755,13 @@ class _ProfileScreenState extends State<ProfileScreen>
     final result = await showModalBottomSheet<_EditResult>(
       context: context,
       isScrollControlled: true,
+      // A sheet that fills a small phone stays below the status bar
+      useSafeArea: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.large),
+        ),
       ),
       builder: (sheetContext) {
         return StatefulBuilder(
@@ -2807,6 +2835,10 @@ class _ProfileScreenState extends State<ProfileScreen>
                 ),
                 child: SafeArea(
                   top: false,
+                  // With labels the Email sheet can be taller than a small
+                  // phone with the keyboard up, so it scrolls instead of
+                  // overflowing. Short sheets fit and look the same.
+                  child: SingleChildScrollView(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(22, 22, 22, 16),
                     child: Form(
@@ -2832,7 +2864,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                             children: [
                               Expanded(
                                 child: SizedBox(
-                                  height: 52,
+                                  height: AppButtonMetrics.sheetSecondaryHeight,
                                   child: OutlinedButton(
                                     onPressed: isSaving
                                         ? null
@@ -2845,14 +2877,17 @@ class _ProfileScreenState extends State<ProfileScreen>
                                         ),
                                       ),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(18),
+                                        borderRadius: BorderRadius.circular(
+                                          AppButtonMetrics.secondaryRadius,
+                                        ),
                                       ),
                                     ),
                                     child: const Text(
                                       'Cancel',
                                       style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w700,
+                                        fontSize:
+                                            AppButtonMetrics.secondaryLabelSize,
+                                        fontWeight: AppButtonMetrics.labelWeight,
                                       ),
                                     ),
                                   ),
@@ -2865,9 +2900,11 @@ class _ProfileScreenState extends State<ProfileScreen>
                                   duration: const Duration(milliseconds: 200),
                                   opacity: saveEnabled || isSaving ? 1 : 0.5,
                                   child: Container(
-                                  height: 52,
+                                  height: AppButtonMetrics.sheetPrimaryHeight,
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
+                                    borderRadius: BorderRadius.circular(
+                                      AppButtonMetrics.primaryRadius,
+                                    ),
                                     gradient: LinearGradient(
                                       colors: [
                                         AppColors.navy,
@@ -2875,15 +2912,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                                         AppColors.teal,
                                       ],
                                     ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: AppColors.teal.withValues(
-                                          alpha: 0.24,
-                                        ),
-                                        blurRadius: 18,
-                                        offset: const Offset(0, 8),
-                                      ),
-                                    ],
+                                    boxShadow: AppShadows.buttonGlow,
                                   ),
                                   child: ElevatedButton(
                                     onPressed:
@@ -2895,8 +2924,17 @@ class _ProfileScreenState extends State<ProfileScreen>
                                       shadowColor: Colors.transparent,
                                       foregroundColor: AppColors.onBrand,
                                       disabledForegroundColor: AppColors.onBrand,
+                                      // The theme's 16 dp top and bottom
+                                      // padding left only 20 dp for the label
+                                      // in the 52 dp box, so large text was
+                                      // cut. The label now gets all 52 dp.
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(20),
+                                        borderRadius: BorderRadius.circular(
+                                          AppButtonMetrics.primaryRadius,
+                                        ),
                                       ),
                                     ),
                                     child: isSaving
@@ -2911,8 +2949,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                                         : const Text(
                                             'Save',
                                             style: TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w700,
+                                              fontSize:
+                                                  AppButtonMetrics.sheetPrimaryLabelSize,
+                                              fontWeight: AppButtonMetrics.labelWeight,
                                             ),
                                           ),
                                   ),
@@ -2924,6 +2963,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                         ],
                       ),
                     ),
+                  ),
                   ),
                 ),
               ),
@@ -2990,54 +3030,66 @@ class _ProfileScreenState extends State<ProfileScreen>
       buildField: (_, setSheetState) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextFormField(
-            autofocus: true,
-            keyboardType: TextInputType.emailAddress,
-            autocorrect: false,
-            forceErrorText: emailError,
-            // Live: error updates on every keystroke once typing starts
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            onChanged: (value) {
-              // Rebuild so the Save button follows the field
-              setSheetState(() {
-                newEmail = value;
-                emailError = null;
-              });
-            },
-            validator: validateNewEmail,
-            style: TextStyle(color: AppColors.navyText, fontSize: 14),
-            decoration: _inputDecoration(
-              hint: Validators.emailHint,
-              icon: Icons.email_outlined,
+          LabeledField(
+            label: 'New Email Address',
+            child: TextFormField(
+              autofocus: true,
+              keyboardType: TextInputType.emailAddress,
+              autocorrect: false,
+              forceErrorText: emailError,
+              // Live: error updates on every keystroke once typing starts
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              onChanged: (value) {
+                // Rebuild so the Save button follows the field
+                setSheetState(() {
+                  newEmail = value;
+                  emailError = null;
+                });
+              },
+              validator: validateNewEmail,
+              style: TextStyle(
+                color: AppColors.navyText,
+                fontSize: AppFontSize.bodyLarge,
+              ),
+              decoration: _inputDecoration(
+                hint: Validators.emailHint,
+                icon: Icons.email_outlined,
+              ),
             ),
           ),
           const SizedBox(height: 14),
-          TextFormField(
-            obscureText: hidePassword,
-            forceErrorText: passwordError,
-            // "Password is required" only after the user has typed here
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            onChanged: (value) {
-              setSheetState(() {
-                password = value;
-                passwordError = null;
-              });
-            },
-            validator: Validators.enteredPassword,
-            style: TextStyle(color: AppColors.navyText, fontSize: 14),
-            decoration: _inputDecoration(
-              hint: 'Enter your current password',
-              icon: Icons.lock_outline_rounded,
-              suffixIcon: IconButton(
-                tooltip: 'Show or hide password',
-                onPressed: () =>
-                    setSheetState(() => hidePassword = !hidePassword),
-                icon: Icon(
-                  hidePassword
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility_outlined,
-                  color: AppColors.secondaryText,
-                  size: 21,
+          LabeledField(
+            label: 'Current Password',
+            child: TextFormField(
+              obscureText: hidePassword,
+              forceErrorText: passwordError,
+              // "Password is required" only after the user has typed here
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              onChanged: (value) {
+                setSheetState(() {
+                  password = value;
+                  passwordError = null;
+                });
+              },
+              validator: Validators.enteredPassword,
+              style: TextStyle(
+                color: AppColors.navyText,
+                fontSize: AppFontSize.bodyLarge,
+              ),
+              decoration: _inputDecoration(
+                hint: 'Enter your current password',
+                icon: Icons.lock_outline_rounded,
+                suffixIcon: IconButton(
+                  tooltip: 'Show or hide password',
+                  onPressed: () =>
+                      setSheetState(() => hidePassword = !hidePassword),
+                  icon: Icon(
+                    hidePassword
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                    color: AppColors.secondaryText,
+                    size: 21,
+                  ),
                 ),
               ),
             ),
@@ -3113,18 +3165,24 @@ class _ProfileScreenState extends State<ProfileScreen>
     await _showEditSheet(
       label: 'Name',
       canSave: () => Validators.fullName(name) == null,
-      buildField: (_, setSheetState) => TextFormField(
-        initialValue: name,
-        autofocus: true,
-        textCapitalization: TextCapitalization.words,
-        // Live: "required" shows as soon as the name is cleared
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        onChanged: (value) => setSheetState(() => name = value),
-        validator: Validators.fullName,
-        style: TextStyle(color: AppColors.navyText, fontSize: 14),
-        decoration: _inputDecoration(
-          hint: 'Enter your name',
-          icon: Icons.person_outline_rounded,
+      buildField: (_, setSheetState) => LabeledField(
+        label: 'Name',
+        child: TextFormField(
+          initialValue: name,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          // Live: "required" shows as soon as the name is cleared
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          onChanged: (value) => setSheetState(() => name = value),
+          validator: Validators.fullName,
+          style: TextStyle(
+            color: AppColors.navyText,
+            fontSize: AppFontSize.bodyLarge,
+          ),
+          decoration: _inputDecoration(
+            hint: 'Enter your name',
+            icon: Icons.person_outline_rounded,
+          ),
         ),
       ),
       buildUpdate: () => {'fullName': name.trim()},
@@ -3146,12 +3204,15 @@ class _ProfileScreenState extends State<ProfileScreen>
     await _showEditSheet(
       label: label,
       canSave: () => selected != null,
-      buildField: (_, setSheetState) => _dropdownField(
-        hint: hint,
-        icon: icon,
-        value: selected,
-        options: options,
-        onChanged: (value) => setSheetState(() => selected = value),
+      buildField: (_, setSheetState) => LabeledField(
+        label: label,
+        child: _dropdownField(
+          hint: hint,
+          icon: icon,
+          value: selected,
+          options: options,
+          onChanged: (value) => setSheetState(() => selected = value),
+        ),
       ),
       buildUpdate: () => {fieldKey: selected},
     );
@@ -3178,20 +3239,25 @@ class _ProfileScreenState extends State<ProfileScreen>
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _dropdownField(
-            hint: 'Select your status',
-            icon: Icons.workspace_premium_outlined,
-            value: status,
-            options: {for (final s in ProfileOptions.graduationStatuses) s: s},
-            onChanged: (value) {
-              setSheetState(() {
-                status = value;
-                final range = _graduationDateRange(value);
-                needsDate = range != null &&
-                    (savedDate == null || !_isDateInRange(savedDate, range));
-                date = needsDate ? null : savedDate;
-              });
-            },
+          LabeledField(
+            label: 'Academic Status',
+            child: _dropdownField(
+              hint: 'Select your status',
+              icon: Icons.workspace_premium_outlined,
+              value: status,
+              options: {
+                for (final s in ProfileOptions.graduationStatuses) s: s,
+              },
+              onChanged: (value) {
+                setSheetState(() {
+                  status = value;
+                  final range = _graduationDateRange(value);
+                  needsDate = range != null &&
+                      (savedDate == null || !_isDateInRange(savedDate, range));
+                  date = needsDate ? null : savedDate;
+                });
+              },
+            ),
           ),
           if (needsDate) ...[
             const SizedBox(height: 14),
@@ -3200,16 +3266,19 @@ class _ProfileScreenState extends State<ProfileScreen>
               'Please select a new one.',
               style: TextStyle(
                 color: AppColors.secondaryText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 height: 1.4,
               ),
             ),
             const SizedBox(height: 10),
-            _graduationDateField(
-              sheetContext: sheetContext,
-              date: date,
-              range: _graduationDateRange(status),
-              onPicked: (picked) => setSheetState(() => date = picked),
+            LabeledField(
+              label: 'Graduation Date',
+              child: _graduationDateField(
+                sheetContext: sheetContext,
+                date: date,
+                range: _graduationDateRange(status),
+                onPicked: (picked) => setSheetState(() => date = picked),
+              ),
             ),
           ],
         ],
@@ -3247,11 +3316,14 @@ class _ProfileScreenState extends State<ProfileScreen>
     await _showEditSheet(
       label: 'Graduation Date',
       canSave: () => date != null,
-      buildField: (sheetContext, setSheetState) => _graduationDateField(
-        sheetContext: sheetContext,
-        date: date,
-        range: range,
-        onPicked: (picked) => setSheetState(() => date = picked),
+      buildField: (sheetContext, setSheetState) => LabeledField(
+        label: 'Graduation Date',
+        child: _graduationDateField(
+          sheetContext: sheetContext,
+          date: date,
+          range: range,
+          onPicked: (picked) => setSheetState(() => date = picked),
+        ),
       ),
       buildUpdate: () {
         final newDate = date!;
@@ -3280,7 +3352,9 @@ class _ProfileScreenState extends State<ProfileScreen>
       context: pickerContext,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.large),
+        ),
       ),
       builder: (sheetContext) {
         return SafeArea(
@@ -3299,7 +3373,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                           'Cancel',
                           style: TextStyle(
                             color: AppColors.secondaryText,
-                            fontSize: 15,
+                            fontSize: AppButtonMetrics.pickerLabelSize,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -3311,8 +3385,8 @@ class _ProfileScreenState extends State<ProfileScreen>
                           'Done',
                           style: TextStyle(
                             color: AppColors.tealText,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            fontSize: AppButtonMetrics.pickerLabelSize,
+                            fontWeight: AppButtonMetrics.labelWeight,
                           ),
                         ),
                       ),
@@ -3379,7 +3453,10 @@ class _ProfileScreenState extends State<ProfileScreen>
               date == null
                   ? ''
                   : '${_monthNames[date.month - 1]} ${date.year}',
-              style: TextStyle(color: AppColors.navyText, fontSize: 14),
+              style: TextStyle(
+                color: AppColors.navyText,
+                fontSize: AppFontSize.bodyLarge,
+              ),
             ),
           ),
         );
@@ -3397,6 +3474,16 @@ class _ProfileScreenState extends State<ProfileScreen>
     return DropdownButtonFormField<String>(
       initialValue: value,
       isExpanded: true,
+      // The dropdown draws its hint itself and ignores the decoration's
+      // hintStyle, so the hint's colour and size are set here.
+      hint: Text(
+        hint,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          color: AppColors.hintText,
+          fontSize: AppFontSize.body,
+        ),
+      ),
       items: options.entries
           .map(
             (entry) => DropdownMenuItem<String>(
@@ -3412,7 +3499,10 @@ class _ProfileScreenState extends State<ProfileScreen>
         }
         return null;
       },
-      style: TextStyle(color: AppColors.navyText, fontSize: 14),
+      style: TextStyle(
+        color: AppColors.navyText,
+        fontSize: AppFontSize.bodyLarge,
+      ),
       dropdownColor: AppColors.softBackground,
       icon: Icon(
         Icons.keyboard_arrow_down_rounded,
@@ -3431,15 +3521,20 @@ class _ProfileScreenState extends State<ProfileScreen>
   }) {
     OutlineInputBorder border(Color color, [double width = 1]) {
       return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(AppRadii.field),
         borderSide: BorderSide(color: color, width: width),
       );
     }
 
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: AppColors.onBrandMuted, fontSize: 13),
+      hintStyle: TextStyle(
+        color: AppColors.hintText,
+        fontSize: AppFontSize.body,
+      ),
       errorText: errorText,
+      // At large text sizes a message needs more than one line
+      errorMaxLines: 3,
       prefixIcon: Icon(icon, color: AppColors.secondaryText, size: 21),
       suffixIcon: suffixIcon,
       filled: true,
@@ -3474,7 +3569,9 @@ class _ProfileScreenState extends State<ProfileScreen>
         elevation: 8,
         margin: const EdgeInsets.fromLTRB(20, 0, 20, 22),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.row),
+        ),
         duration: duration ?? Duration(seconds: isError ? 3 : 1),
         content: Row(
           children: [
@@ -3487,7 +3584,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     : isInfo
                         ? AppColors.teal.withValues(alpha: 0.12)
                         : const Color(0xFFE4F6EF),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 isError
@@ -3509,7 +3606,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 title,
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 14,
+                  fontSize: AppFontSize.bodyLarge,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -3532,15 +3629,33 @@ class _ProfileScreenState extends State<ProfileScreen>
 
 
 
+  // The Home tab, and the back button when this page is the only one.
+
+  // Home is underneath only when Profile was opened from Home's avatar (or
+
+  // this tab replaced a page that was). Then going Home shows that Home
+
+  // again instead of stacking a second one. Otherwise this tab replaced
+
+  // Home, so a new Home takes its place (it loads fresh data).
+
   void _goHome() {
 
-    Navigator.pushReplacement(
+    final navigator = Navigator.of(context);
 
-      context,
+    if (navigator.canPop()) {
 
-      MaterialPageRoute(builder: (_) => const HomeScreen()),
+      navigator.popUntil((route) => route.isFirst);
 
-    );
+    } else {
+
+      navigator.pushReplacement(
+
+        MaterialPageRoute(builder: (_) => const HomeScreen()),
+
+      );
+
+    }
 
   }
 
@@ -3586,107 +3701,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Future<void> _confirmLogout() async {
 
-    final confirmed = await showDialog<bool>(
-
-      context: context,
-
-      builder: (dialogContext) {
-
-        return AlertDialog(
-
-          backgroundColor: AppColors.softBackground,
-
-          shape: RoundedRectangleBorder(
-
-            borderRadius: BorderRadius.circular(24),
-
-          ),
-
-          title: Text(
-
-            'Log Out',
-
-            style: TextStyle(
-
-              color: AppColors.navyText,
-
-              fontSize: 19,
-
-              fontWeight: FontWeight.w800,
-
-            ),
-
-          ),
-
-          content: Text(
-
-            'Are you sure you want to log out?',
-
-            style: TextStyle(
-
-              color: AppColors.secondaryText,
-
-              fontSize: 13,
-
-              height: 1.45,
-
-            ),
-
-          ),
-
-          actions: [
-
-            TextButton(
-
-              onPressed: () => Navigator.pop(dialogContext, false),
-
-              child: Text(
-
-                'Cancel',
-
-                style: TextStyle(
-
-                  color: AppColors.secondaryText,
-
-                  fontWeight: FontWeight.w700,
-
-                ),
-
-              ),
-
-            ),
-
-            TextButton(
-
-              onPressed: () => Navigator.pop(dialogContext, true),
-
-              child: const Text(
-
-                'Confirm',
-
-                style: TextStyle(
-
-                  color: _logoutRed,
-
-                  fontWeight: FontWeight.w700,
-
-                ),
-
-              ),
-
-            ),
-
-          ],
-
-        );
-
-      },
-
-    );
-
-
-
-    if (confirmed != true) return;
+    if (!await confirmLogOut(context)) return;
 
 
 
@@ -3738,7 +3753,11 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         margin: const EdgeInsets.fromLTRB(20, 0, 20, 22),
 
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(
+
+          borderRadius: BorderRadius.circular(AppRadii.row),
+
+        ),
 
         content: Row(
 
@@ -3766,7 +3785,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                   color: AppColors.navyText,
 
-                  fontSize: 13,
+                  fontSize: AppFontSize.body,
 
                   fontWeight: FontWeight.w600,
 

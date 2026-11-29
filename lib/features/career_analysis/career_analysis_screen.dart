@@ -11,6 +11,11 @@ import '../../services/claude_service.dart';
 import '../../services/job_market_service.dart';
 import '../../services/user_service.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_button_metrics.dart';
+import '../../theme/app_radii.dart';
+import '../../theme/app_shadows.dart';
+import '../../theme/app_text_styles.dart';
+import '../../widgets/soon_badge.dart';
 import '../learning_roadmap/learning_roadmap_screen.dart';
 
 class CareerAnalysisScreen extends StatefulWidget {
@@ -297,9 +302,16 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                 ),
               )
             : SingleChildScrollView(
+                // The back button's 48 dp touch area is taller than the
+                // title (29), so the top space and the gap under the
+                // header are 9.5 less than before ((48 - 29) / 2). It is
+                // also wider than the arrow, so the page starts 13.5
+                // further left and the content under the header gets it
+                // back. The arrow, the title and the page stay where they
+                // were.
                 padding: const EdgeInsets.fromLTRB(
-                  20,
-                  16,
+                  6.5,
+                  6.5,
                   20,
                   30,
                 ),
@@ -307,24 +319,27 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildHeader(),
-                    const SizedBox(height: 28),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 480),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeInCubic,
-                      transitionBuilder: (child, animation) {
-                        return FadeTransition(
-                          opacity: animation,
-                          child: SlideTransition(
-                            position: Tween<Offset>(
-                              begin: const Offset(0.03, 0.05),
-                              end: Offset.zero,
-                            ).animate(animation),
-                            child: child,
-                          ),
-                        );
-                      },
-                      child: _buildCurrentContent(),
+                    const SizedBox(height: 18.5),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 13.5),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 480),
+                        switchInCurve: Curves.easeOutCubic,
+                        switchOutCurve: Curves.easeInCubic,
+                        transitionBuilder: (child, animation) {
+                          return FadeTransition(
+                            opacity: animation,
+                            child: SlideTransition(
+                              position: Tween<Offset>(
+                                begin: const Offset(0.03, 0.05),
+                                end: Offset.zero,
+                              ).animate(animation),
+                              child: child,
+                            ),
+                          );
+                        },
+                        child: _buildCurrentContent(),
+                      ),
                     ),
                   ],
                 ),
@@ -357,20 +372,25 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
   Widget _buildHeader() {
     return Row(
       children: [
-        GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: Icon(
+        // A 48 dp touch area with a "Back" label for screen readers. The
+        // row starts 13.5 left of the page ((48 - 21) / 2), so the arrow
+        // lines up with the cards below and the whole area takes taps. The
+        // title stays where it was, 13.5 after the area.
+        IconButton(
+          onPressed: () => Navigator.pop(context),
+          tooltip: 'Back',
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
             color: AppColors.navyText,
             size: 21,
           ),
         ),
-        const SizedBox(width: 26),
+        const SizedBox(width: 13.5),
         Text(
           'AI Career Analysis',
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 20,
+            fontSize: AppFontSize.sectionTitle,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -428,7 +448,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
             'Your analysis will focus on',
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 16,
+              fontSize: AppFontSize.listTitle,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -483,7 +503,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(AppRadii.extraLarge),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -535,7 +555,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                         'Understand your CV with AI',
                         style: TextStyle(
                           color: AppColors.navyText,
-                          fontSize: 23,
+                          fontSize: AppFontSize.heroTitle,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.4,
                           height: 1.16,
@@ -546,7 +566,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                         'Discover what stands out in your CV and which skills can bring you closer to your career goal.',
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 13,
+                          fontSize: AppFontSize.body,
                           height: 1.55,
                         ),
                       ),
@@ -582,18 +602,11 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                     height: 61,
                     decoration: BoxDecoration(
                       color: AppColors.softBackground,
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color:
-                              AppColors.teal.withValues(alpha: 0.08),
-                          blurRadius: 16,
-                          offset: const Offset(0, 7),
-                        ),
-                      ],
+                      borderRadius: BorderRadius.circular(AppRadii.card),
+                      boxShadow: AppShadows.iconTile,
                     ),
                     child: Icon(
-                      Icons.auto_awesome_rounded,
+                      Icons.document_scanner_outlined,
                       color: AppColors.tealText,
                       size: 30,
                     ),
@@ -632,17 +645,11 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(
           color: AppColors.lightGray,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.035),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        boxShadow: AppShadows.card,
       ),
       child: Row(
         children: [
@@ -651,7 +658,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
             height: 54,
             decoration: BoxDecoration(
               color: AppColors.lightTeal,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(AppRadii.medium),
             ),
             child: Icon(
               Icons.description_rounded,
@@ -672,7 +679,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 15,
+                    fontSize: AppFontSize.label,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -683,7 +690,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                       : 'Upload your CV before starting.',
                   style: TextStyle(
                     color: AppColors.secondaryText,
-                    fontSize: 12.5,
+                    fontSize: AppFontSize.caption,
                   ),
                 ),
               ],
@@ -695,7 +702,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
               height: 32,
               decoration: BoxDecoration(
                 color: AppColors.lightTeal,
-                borderRadius: BorderRadius.circular(11),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 Icons.check_rounded,
@@ -720,7 +727,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
           'Analyzing your CV',
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 24,
+            fontSize: AppFontSize.heroTitle,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.3,
           ),
@@ -730,7 +737,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
           'Masra is comparing your CV with relevant Saudi job-market data.',
           style: TextStyle(
             color: AppColors.secondaryText,
-            fontSize: 14,
+            fontSize: AppFontSize.bodyLarge,
             height: 1.5,
           ),
         ),
@@ -740,15 +747,9 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             color: AppColors.softBackground,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(AppRadii.large),
             border: Border.all(color: AppColors.lightGray),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.035),
-                blurRadius: 16,
-                offset: const Offset(0, 7),
-              ),
-            ],
+            boxShadow: AppShadows.card,
           ),
           child: Column(
             children: [
@@ -758,7 +759,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                 'Building your insights',
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 17,
+                  fontSize: AppFontSize.cardTitle,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -767,7 +768,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                 'This may take a few moments.',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 12.5,
+                  fontSize: AppFontSize.caption,
                 ),
               ),
               const SizedBox(height: 24),
@@ -808,10 +809,10 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
         height: 74,
         decoration: BoxDecoration(
           color: AppColors.lightTeal,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(AppRadii.large),
         ),
         child: Icon(
-          Icons.auto_awesome_rounded,
+          Icons.document_scanner_outlined,
           color: AppColors.tealText,
           size: 34,
         ),
@@ -837,7 +838,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
         color: isCurrent
             ? AppColors.lightTeal.withValues(alpha: 0.45)
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         children: [
@@ -875,7 +876,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                 color: isCompleted || isCurrent
                     ? AppColors.navyText
                     : AppColors.secondaryText,
-                fontSize: 14,
+                fontSize: AppFontSize.bodyLarge,
                 fontWeight: isCurrent
                     ? FontWeight.w700
                     : FontWeight.w500,
@@ -904,7 +905,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                 'Your Career Insights',
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 26,
+                  fontSize: AppFontSize.featureTitle,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.5,
                 ),
@@ -914,7 +915,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                 'See what stands out in your CV and what to develop next.',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 13.5,
+                  fontSize: AppFontSize.body,
                   height: 1.5,
                 ),
               ),
@@ -969,7 +970,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
         color: AppColors.softBackground,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(AppRadii.card),
           side: BorderSide(
             color: AppColors.lightGray,
           ),
@@ -993,7 +994,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
             height: 43,
             decoration: BoxDecoration(
               color: AppColors.lightTeal,
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(AppRadii.field),
             ),
             child: AnimatedBuilder(
               animation: _iconController,
@@ -1034,7 +1035,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
             title,
             style: TextStyle(
               color: AppColors.navyText,
-              fontSize: 17,
+              fontSize: AppFontSize.cardTitle,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -1048,7 +1049,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                         'No items found.',
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 13,
+                          fontSize: AppFontSize.body,
                         ),
                       ),
                     ),
@@ -1080,7 +1081,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                               style: TextStyle(
                                 color:
                                     AppColors.secondaryNavyText,
-                                fontSize: 13,
+                                fontSize: AppFontSize.body,
                                 height: 1.45,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -1096,13 +1097,18 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
     );
   }
 
+  // The learning roadmap is not built yet. When it leaves comingSoonScreens
+  // (lib/widgets/soon_badge.dart), the badge and the spoken "Coming soon"
+  // go away by themselves.
+  bool get _roadmapSoon => isComingSoon(const LearningRoadmapScreen());
+
   Widget _buildNextStepCard() {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.lightTeal.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1112,7 +1118,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
             height: 42,
             decoration: BoxDecoration(
               color: AppColors.softBackground,
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(AppRadii.small),
             ),
             child: Icon(
               Icons.account_tree_outlined,
@@ -1129,7 +1135,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                   'Ready for your next step?',
                   style: TextStyle(
                     color: AppColors.navyText,
-                    fontSize: 16,
+                    fontSize: AppFontSize.listTitle,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -1138,10 +1144,18 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                   'Turn your skill gaps into a personalized learning roadmap built around your career goal.',
                   style: TextStyle(
                     color: AppColors.secondaryText,
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     height: 1.5,
                   ),
                 ),
+
+                // A "Soon" badge, as on Home's "Your Next Step" card. The
+                // card isn't tapped as a whole, so screen readers hear
+                // "Coming soon" on the button instead of on the badge.
+                if (_roadmapSoon) ...[
+                  const SizedBox(height: 8),
+                  const ExcludeSemantics(child: SoonBadge()),
+                ],
               ],
             ),
           ),
@@ -1159,9 +1173,13 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
 
     return Container(
       width: double.infinity,
-      height: 60,
+      // At least 60 dp tall, and taller with a large system font, so the
+      // label is never cut off.
+      constraints: const BoxConstraints(
+        minHeight: AppButtonMetrics.primaryMinHeight,
+      ),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: isDisabled
               ? [
@@ -1174,16 +1192,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
                   AppColors.teal,
                 ],
         ),
-        boxShadow: isDisabled
-            ? []
-            : [
-                BoxShadow(
-                  color:
-                      AppColors.teal.withValues(alpha: 0.24),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
-                ),
-              ],
+        boxShadow: isDisabled ? [] : AppShadows.buttonGlow,
       ),
       child: ElevatedButton(
         onPressed: isDisabled ? null : _analyzeCv,
@@ -1193,15 +1202,18 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
           shadowColor: Colors.transparent,
           foregroundColor: AppColors.onBrand,
           disabledForegroundColor: AppColors.onBrand,
+          // Less than the theme's 16 dp above and below the label, so the
+          // button stays 60 tall up to a larger text size.
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
         child: const Text(
           'Analyze CV',
           style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
+            fontSize: AppButtonMetrics.primaryLabelSize,
+            fontWeight: AppButtonMetrics.labelWeight,
           ),
         ),
       ),
@@ -1211,9 +1223,13 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
   Widget _buildRoadmapButton() {
     return Container(
       width: double.infinity,
-      height: 60,
+      // At least 60 dp tall, and taller with a large system font, so the
+      // label is never cut off.
+      constraints: const BoxConstraints(
+        minHeight: AppButtonMetrics.primaryMinHeight,
+      ),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: [
             AppColors.navy,
@@ -1221,25 +1237,27 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
             AppColors.teal,
           ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.teal.withValues(alpha: 0.24),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        boxShadow: AppShadows.buttonGlow,
       ),
       child: ElevatedButton(
-        onPressed: _showRoadmapConfirmation,
+        // Opens the roadmap page straight away. It is not built yet, so
+        // there is nothing to confirm or create.
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const LearningRoadmapScreen()),
+        ),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
           foregroundColor: AppColors.onBrand,
+          // Less than the theme's 16 dp above and below the label, so the
+          // button stays 60 tall up to a larger text size.
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
-        child: const Row(
+        child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // Flexible: with a large system font the label wraps instead
@@ -1247,15 +1265,17 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
             Flexible(
               child: Text(
                 'Create My Roadmap',
+                semanticsLabel:
+                    _roadmapSoon ? 'Create My Roadmap, Coming soon' : null,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                style: const TextStyle(
+                  fontSize: AppButtonMetrics.primaryLabelSize,
+                  fontWeight: AppButtonMetrics.labelWeight,
                 ),
               ),
             ),
-            SizedBox(width: 10),
-            Icon(
+            const SizedBox(width: 10),
+            const Icon(
               Icons.arrow_forward_rounded,
               size: 22,
             ),
@@ -1265,172 +1285,13 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
     );
   }
 
-  // =========================================================
-  // ROADMAP CONFIRMATION
-  // =========================================================
-
-  void _showRoadmapConfirmation() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (bottomSheetContext) {
-        return Container(
-          padding: const EdgeInsets.fromLTRB(
-            24,
-            12,
-            24,
-            28,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.softBackground,
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(30),
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 42,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: AppColors.lightGray,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 22),
-              Row(
-                children: [
-                  Container(
-                    width: 46,
-                    height: 46,
-                    decoration: BoxDecoration(
-                      color: AppColors.lightTeal,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    child: Icon(
-                      Icons.account_tree_outlined,
-                      color: AppColors.tealText,
-                      size: 24,
-                    ),
-                  ),
-                  const SizedBox(width: 13),
-                  Expanded(
-                    child: Text(
-                      'Create your learning roadmap?',
-                      style: TextStyle(
-                        color: AppColors.navyText,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Text(
-                'Masra will use your latest skill gaps and career goal to create a personalized learning roadmap.',
-                style: TextStyle(
-                  color: AppColors.secondaryText,
-                  fontSize: 14,
-                  height: 1.5,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: SizedBox(
-                      height: 54,
-                      child: OutlinedButton(
-                        onPressed: () {
-                          Navigator.pop(bottomSheetContext);
-                        },
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.navyText,
-                          side: BorderSide(
-                            color: AppColors.lightGray,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(18),
-                          ),
-                        ),
-                        child: const Text(
-                          'Cancel',
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Container(
-                      height: 54,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(18),
-                        gradient: LinearGradient(
-                          colors: [
-                            AppColors.navy,
-                            AppColors.secondaryNavy,
-                            AppColors.teal,
-                          ],
-                        ),
-                      ),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.pop(bottomSheetContext);
-
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  const LearningRoadmapScreen(),
-                            ),
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.transparent,
-                          shadowColor: Colors.transparent,
-                          foregroundColor: AppColors.onBrand,
-                          shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(18),
-                          ),
-                        ),
-                        child: const Text(
-                          'Create',
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
   Widget _buildErrorMessage() {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: const Color(0xFFFFEEEE),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1446,7 +1307,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
               _errorMessage!,
               style: const TextStyle(
                 color: Color(0xFFB84545),
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -1473,7 +1334,7 @@ class _CareerGoalBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1488,7 +1349,7 @@ class _CareerGoalBadge extends StatelessWidget {
             'Based on your career goal',
             style: TextStyle(
               color: AppColors.tealText,
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -1547,7 +1408,7 @@ class _PressableInsightCardState
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppColors.softBackground,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppRadii.card),
             border: Border.all(
               color: AppColors.lightGray,
             ),
@@ -1560,7 +1421,7 @@ class _PressableInsightCardState
                 height: 42,
                 decoration: BoxDecoration(
                   color: AppColors.lightTeal,
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: BorderRadius.circular(AppRadii.small),
                 ),
                 child: AnimatedBuilder(
                   animation: widget.controller,
@@ -1608,7 +1469,7 @@ class _PressableInsightCardState
                 widget.title,
                 style: TextStyle(
                   color: AppColors.navyText,
-                  fontSize: 14,
+                  fontSize: AppFontSize.bodyLarge,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -1617,7 +1478,7 @@ class _PressableInsightCardState
                 widget.subtitle,
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
                   height: 1.4,
                 ),
               ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_text_styles.dart';
 
 class FeaturePlaceholder extends StatelessWidget {
   final String title;
@@ -33,7 +35,7 @@ class FeaturePlaceholder extends StatelessWidget {
           style: TextStyle(
             color: AppColors.navyText,
             fontWeight: FontWeight.w700,
-            fontSize: 20,
+            fontSize: AppFontSize.sectionTitle,
           ),
         ),
       ),
@@ -89,7 +91,7 @@ class ComingSoonMessage extends StatelessWidget {
                     height: 100,
                     decoration: BoxDecoration(
                       color: AppColors.lightTeal,
-                      borderRadius: BorderRadius.circular(28),
+                      borderRadius: BorderRadius.circular(AppRadii.extraLarge),
                     ),
                     child: Icon(
                       icon,
@@ -104,7 +106,7 @@ class ComingSoonMessage extends StatelessWidget {
                     title,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 26,
+                      fontSize: AppFontSize.featureTitle,
                       fontWeight: FontWeight.w700,
                       color: AppColors.navyText,
                     ),
@@ -116,7 +118,7 @@ class ComingSoonMessage extends StatelessWidget {
                     description,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: AppFontSize.listTitle,
                       color: AppColors.secondaryText,
                       height: 1.5,
                     ),
@@ -131,12 +133,12 @@ class ComingSoonMessage extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.gold.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadii.field),
                     ),
                     child: Text(
                       'Coming soon',
                       style: TextStyle(
-                        color: AppColors.gold,
+                        color: AppColors.goldText,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
