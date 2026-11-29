@@ -5,6 +5,10 @@ import '../../constants/profile_options.dart';
 import '../../models/certification.dart';
 import '../../services/content_based_recommender.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_button_metrics.dart';
+import '../../theme/app_radii.dart';
+import '../../theme/app_shadows.dart';
+import '../../theme/app_text_styles.dart';
 import '../../utils/skill_matcher.dart';
 
 /// Details of one recommended certification, with a link to the official
@@ -140,7 +144,7 @@ class _CertificationDetailsScreenState
           'Certification Details',
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 20,
+            fontSize: AppFontSize.sectionTitle,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -153,7 +157,7 @@ class _CertificationDetailsScreenState
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(AppRadii.extraLarge),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -205,7 +209,7 @@ class _CertificationDetailsScreenState
                         _cert.issuer,
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 13,
+                          fontSize: AppFontSize.body,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -214,6 +218,8 @@ class _CertificationDetailsScreenState
                         _cert.name,
                         style: TextStyle(
                           color: AppColors.navyText,
+                          // Kept at 22, not AppFontSize.heroTitle (23), so
+                          // a long title does not take an extra line.
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.3,
@@ -240,14 +246,8 @@ class _CertificationDetailsScreenState
                   height: 61,
                   decoration: BoxDecoration(
                     color: AppColors.softBackground,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.teal.withValues(alpha: 0.08),
-                        blurRadius: 16,
-                        offset: const Offset(0, 7),
-                      ),
-                    ],
+                    borderRadius: BorderRadius.circular(AppRadii.card),
+                    boxShadow: AppShadows.iconTile,
                   ),
                   child: Icon(
                     Icons.workspace_premium_outlined,
@@ -268,12 +268,14 @@ class _CertificationDetailsScreenState
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadii.card),
       ),
       child: Text(
         text,
         style: TextStyle(
           color: AppColors.tealText,
+          // Kept at 11.2, not AppFontSize.caption (12), so the pills do
+          // not wrap to an extra row.
           fontSize: 11.2,
           fontWeight: FontWeight.w700,
         ),
@@ -287,7 +289,7 @@ class _CertificationDetailsScreenState
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.gold.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadii.field),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -303,7 +305,7 @@ class _CertificationDetailsScreenState
               'These details have not been verified on the official page yet. Check the official source before you decide.',
               style: TextStyle(
                 color: AppColors.navyText,
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w500,
                 height: 1.45,
               ),
@@ -324,7 +326,7 @@ class _CertificationDetailsScreenState
           _cert.description,
           style: TextStyle(
             color: AppColors.secondaryNavyText,
-            fontSize: 13.5,
+            fontSize: AppFontSize.body,
             fontWeight: FontWeight.w500,
             height: 1.6,
           ),
@@ -376,7 +378,7 @@ class _CertificationDetailsScreenState
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: covers ? AppColors.teal : AppColors.softBackground,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.medium),
         border: Border.all(
           color: covers ? AppColors.teal : AppColors.lightGray,
         ),
@@ -397,7 +399,7 @@ class _CertificationDetailsScreenState
               skill,
               style: TextStyle(
                 color: covers ? AppColors.onBrand : AppColors.navyText,
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -451,7 +453,7 @@ class _CertificationDetailsScreenState
                       reason,
                       style: TextStyle(
                         color: AppColors.secondaryNavyText,
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: FontWeight.w500,
                         height: 1.45,
                       ),
@@ -490,7 +492,7 @@ class _CertificationDetailsScreenState
                       fact.key,
                       style: TextStyle(
                         color: AppColors.secondaryText,
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                       ),
                     ),
                   ),
@@ -499,7 +501,7 @@ class _CertificationDetailsScreenState
                       fact.value,
                       style: TextStyle(
                         color: AppColors.navyText,
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -516,9 +518,9 @@ class _CertificationDetailsScreenState
     final available = _cert.officialUrl.trim().isNotEmpty;
     return Container(
       width: double.infinity,
-      height: 60,
+      height: AppButtonMetrics.primaryHeight,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
         gradient: LinearGradient(
           colors: available
               ? [
@@ -531,15 +533,7 @@ class _CertificationDetailsScreenState
                   AppColors.mediumGray,
                 ],
         ),
-        boxShadow: available
-            ? [
-                BoxShadow(
-                  color: AppColors.teal.withValues(alpha: 0.24),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
-                ),
-              ]
-            : [],
+        boxShadow: available ? AppShadows.buttonGlow : [],
       ),
       child: ElevatedButton(
         onPressed: available ? _openOfficialSource : null,
@@ -550,7 +544,7 @@ class _CertificationDetailsScreenState
           foregroundColor: AppColors.onBrand,
           disabledForegroundColor: AppColors.onBrand,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
           ),
         ),
         child: Row(
@@ -559,8 +553,8 @@ class _CertificationDetailsScreenState
             Text(
               available ? 'View Official Source' : 'Link Not Available',
               style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
+                fontSize: AppButtonMetrics.primaryLabelSize,
+                fontWeight: AppButtonMetrics.labelWeight,
               ),
             ),
             if (available) ...[
@@ -588,15 +582,9 @@ class _CertificationDetailsScreenState
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.softBackground,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadii.card),
         border: Border.all(color: AppColors.lightGray),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.035),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        boxShadow: AppShadows.card,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -608,7 +596,7 @@ class _CertificationDetailsScreenState
                 height: 43,
                 decoration: BoxDecoration(
                   color: AppColors.lightTeal,
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: BorderRadius.circular(AppRadii.field),
                 ),
                 child: Icon(icon, color: AppColors.tealText, size: 23),
               ),
@@ -621,7 +609,7 @@ class _CertificationDetailsScreenState
                       title,
                       style: TextStyle(
                         color: AppColors.navyText,
-                        fontSize: 17,
+                        fontSize: AppFontSize.cardTitle,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -631,7 +619,7 @@ class _CertificationDetailsScreenState
                         subtitle,
                         style: TextStyle(
                           color: AppColors.secondaryText,
-                          fontSize: 12,
+                          fontSize: AppFontSize.caption,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
