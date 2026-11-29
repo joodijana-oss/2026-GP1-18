@@ -22,9 +22,15 @@ void main() {
     test('$name has a minimum height instead of a fixed one', () {
       final button = _method(name);
       expect(button, isNot(contains('height: 60')));
+      expect(button, isNot(contains('height: AppButtonMetrics.primaryHeight')));
       expect(
         button,
-        contains('constraints: const BoxConstraints(minHeight: 60)'),
+        matches(
+          RegExp(
+            r'constraints: const BoxConstraints\(\s*'
+            r'minHeight: AppButtonMetrics\.primaryMinHeight,?\s*\)',
+          ),
+        ),
       );
       expect(
         button,
