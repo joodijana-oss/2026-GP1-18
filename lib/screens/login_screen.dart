@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:masra/services/user_service.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_button_metrics.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 import '../utils/validators.dart';
 import 'forgot_password_screen.dart';
 import 'home_screen.dart';
@@ -159,7 +163,7 @@ class _LoginScreenState extends State<LoginScreen>
         elevation: 8,
         margin: const EdgeInsets.fromLTRB(20, 0, 20, 22),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadii.row)),
         duration: Duration(seconds: isError ? 3 : 1),
         content: Row(
           children: [
@@ -170,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen>
                 color: isError
                     ? const Color(0xFFFDECEC)
                     : const Color(0xFFE4F6EF),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 isError ? Icons.error_outline_rounded : Icons.check_rounded,
@@ -190,7 +194,7 @@ class _LoginScreenState extends State<LoginScreen>
                     title,
                     style: TextStyle(
                       color: AppColors.navyText,
-                      fontSize: 14,
+                      fontSize: AppFontSize.bodyLarge,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -200,7 +204,7 @@ class _LoginScreenState extends State<LoginScreen>
                       subtitle,
                       style: TextStyle(
                         color: AppColors.secondaryText,
-                        fontSize: 12,
+                        fontSize: AppFontSize.caption,
                       ),
                     ),
                   ],
@@ -354,7 +358,7 @@ class _LoginScreenState extends State<LoginScreen>
                               color: AppColors.onBrand.withValues(
                                 alpha: 0.13,
                               ),
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(AppRadii.field),
                               border: Border.all(
                                 color: AppColors.onBrand.withValues(
                                   alpha: 0.20,
@@ -387,8 +391,8 @@ class _LoginScreenState extends State<LoginScreen>
                     decoration: BoxDecoration(
                       color: AppColors.background,
                       borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(38),
-                        topRight: Radius.circular(38),
+                        topLeft: Radius.circular(AppRadii.headerCurve),
+                        topRight: Radius.circular(AppRadii.headerCurve),
                       ),
                     ),
                     child: Form(
@@ -401,7 +405,7 @@ class _LoginScreenState extends State<LoginScreen>
                             height: 5,
                             decoration: BoxDecoration(
                               color: AppColors.teal,
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(AppRadii.card),
                             ),
                           ),
 
@@ -411,7 +415,7 @@ class _LoginScreenState extends State<LoginScreen>
                             'Log In',
                             style: TextStyle(
                               color: AppColors.navyText,
-                              fontSize: 29,
+                              fontSize: AppFontSize.pageTitle,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.7,
                             ),
@@ -423,7 +427,7 @@ class _LoginScreenState extends State<LoginScreen>
                             'Log in to continue your career journey with Masra.',
                             style: TextStyle(
                               color: AppColors.secondaryText,
-                              fontSize: 14,
+                              fontSize: AppFontSize.bodyLarge,
                               height: 1.45,
                             ),
                           ),
@@ -492,8 +496,8 @@ class _LoginScreenState extends State<LoginScreen>
                                 'Forgot Password?',
                                 style: TextStyle(
                                   color: AppColors.tealText,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w700,
+                                  fontSize: AppButtonMetrics.textLabelSize,
+                                  fontWeight: AppButtonMetrics.labelWeight,
                                 ),
                               ),
                             ),
@@ -511,9 +515,9 @@ class _LoginScreenState extends State<LoginScreen>
                             opacity: 1,
                             child: Container(
                             width: double.infinity,
-                            height: 60,
+                            height: AppButtonMetrics.primaryHeight,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
                               gradient: LinearGradient(
                                 colors: [
                                   AppColors.navy,
@@ -521,15 +525,7 @@ class _LoginScreenState extends State<LoginScreen>
                                   AppColors.teal,
                                 ],
                               ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.teal.withValues(
-                                    alpha: 0.24,
-                                  ),
-                                  blurRadius: 18,
-                                  offset: const Offset(0, 8),
-                                ),
-                              ],
+                              boxShadow: AppShadows.buttonGlow,
                             ),
                             child: ElevatedButton(
                               onPressed: _loading ? null : login,
@@ -540,7 +536,7 @@ class _LoginScreenState extends State<LoginScreen>
                                 foregroundColor: AppColors.onBrand,
                                 disabledForegroundColor: AppColors.onBrand,
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(20),
+                                  borderRadius: BorderRadius.circular(AppButtonMetrics.primaryRadius),
                                 ),
                               ),
                               child: _loading
@@ -559,8 +555,8 @@ class _LoginScreenState extends State<LoginScreen>
                                         Text(
                                           'Log In',
                                           style: TextStyle(
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w700,
+                                            fontSize: AppButtonMetrics.primaryLabelSize,
+                                            fontWeight: AppButtonMetrics.labelWeight,
                                           ),
                                         ),
                                         SizedBox(width: 10),
@@ -593,7 +589,7 @@ class _LoginScreenState extends State<LoginScreen>
                                   "Don't have an account?",
                                   style: TextStyle(
                                     color: AppColors.secondaryText,
-                                    fontSize: 12,
+                                    fontSize: AppFontSize.caption,
                                   ),
                                 ),
                               ),
@@ -613,7 +609,7 @@ class _LoginScreenState extends State<LoginScreen>
                           // =================================================
                           SizedBox(
                             width: double.infinity,
-                            height: 55,
+                            height: AppButtonMetrics.secondaryHeight,
                             child: OutlinedButton(
                               onPressed: () => _leave(const SignupScreen()),
                               style: OutlinedButton.styleFrom(
@@ -624,14 +620,14 @@ class _LoginScreenState extends State<LoginScreen>
                                   ),
                                 ),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(18),
+                                  borderRadius: BorderRadius.circular(AppButtonMetrics.secondaryRadius),
                                 ),
                               ),
                               child: const Text(
                                 'Sign Up',
                                 style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
+                                  fontSize: AppButtonMetrics.secondaryLabelSize,
+                                  fontWeight: AppButtonMetrics.labelWeight,
                                 ),
                               ),
                             ),
@@ -671,7 +667,7 @@ class _LoginScreenState extends State<LoginScreen>
           label,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 13,
+            fontSize: AppFontSize.body,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -686,14 +682,14 @@ class _LoginScreenState extends State<LoginScreen>
           autovalidateMode: AutovalidateMode.onUserInteraction,
           style: TextStyle(
             color: AppColors.navyText,
-            fontSize: 14.5,
+            fontSize: AppFontSize.bodyLarge,
             fontWeight: FontWeight.w500,
           ),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
               color: AppColors.secondaryText,
-              fontSize: 14,
+              fontSize: AppFontSize.bodyLarge,
             ),
             prefixIcon: Container(
               margin: const EdgeInsets.all(9),
@@ -701,7 +697,7 @@ class _LoginScreenState extends State<LoginScreen>
               height: 38,
               decoration: BoxDecoration(
                 color: AppColors.teal.withValues(alpha: 0.09),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadii.small),
               ),
               child: Icon(
                 icon,
@@ -717,26 +713,26 @@ class _LoginScreenState extends State<LoginScreen>
               horizontal: 15,
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: BorderSide(
                 color: AppColors.lightGray,
               ),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: BorderSide(
                 color: AppColors.tealText,
                 width: 1.5,
               ),
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: const BorderSide(
                 color: Colors.redAccent,
               ),
             ),
             focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(AppRadii.row),
               borderSide: const BorderSide(
                 color: Colors.redAccent,
               ),
