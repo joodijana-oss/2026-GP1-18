@@ -6,6 +6,9 @@ import 'home_screen.dart';
 import 'profile_screen.dart';
 import '../features/community/community_screen.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_shadows.dart';
+import '../theme/app_text_styles.dart';
 import '../widgets/soon_badge.dart';
 
 // Feature screens
@@ -253,7 +256,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 'All career development tools',
                 style: TextStyle(
                   color: AppColors.secondaryText,
-                  fontSize: 16,
+                  fontSize: AppFontSize.listTitle,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -282,7 +285,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               height: 58,
               decoration: BoxDecoration(
                 color: AppColors.white,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(AppRadii.row),
                 border: Border.all(
                   color: AppColors.lightGray,
                 ),
@@ -295,7 +298,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 },
                 style: TextStyle(
                   color: navy,
-                  fontSize: 16,
+                  fontSize: AppFontSize.listTitle,
                 ),
                 decoration: InputDecoration(
                   border: InputBorder.none,
@@ -307,7 +310,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   hintText: 'Search features...',
                   hintStyle: TextStyle(
                     color: AppColors.secondaryText,
-                    fontSize: 17,
+                    fontSize: AppFontSize.cardTitle,
                   ),
                   contentPadding: const EdgeInsets.symmetric(
                     vertical: 17,
@@ -406,7 +409,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           height: 28,
           decoration: BoxDecoration(
             color: gold,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppRadii.small),
           ),
         ),
 
@@ -417,7 +420,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             title,
             style: TextStyle(
               color: greyText,
-              fontSize: 19,
+              fontSize: AppFontSize.sectionTitle,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.2,
             ),
@@ -438,9 +441,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
     return Material(
       color: AppColors.white,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(AppRadii.large),
       child: InkWell(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadii.large),
         onTap: () => _openFeature(feature.page),
         child: Container(
           constraints: const BoxConstraints(
@@ -451,7 +454,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             vertical: 17,
           ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(AppRadii.large),
             border: Border.all(
               color: AppColors.lightGray,
             ),
@@ -472,7 +475,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 height: 64,
                 decoration: BoxDecoration(
                   color: lightTeal,
-                  borderRadius: BorderRadius.circular(19),
+                  borderRadius: BorderRadius.circular(AppRadii.card),
                 ),
                 child: Icon(
                   feature.icon,
@@ -496,7 +499,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: AppColors.darkText,
-                        fontSize: 17,
+                        fontSize: AppFontSize.cardTitle,
                         fontWeight: FontWeight.w700,
                         height: 1.25,
                       ),
@@ -510,7 +513,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: greyText,
-                        fontSize: 14.5,
+                        fontSize: AppFontSize.bodyLarge,
                         fontWeight: FontWeight.w500,
                         height: 1.25,
                       ),
@@ -556,7 +559,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               height: 90,
               decoration: BoxDecoration(
                 color: lightTeal,
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: BorderRadius.circular(AppRadii.extraLarge),
               ),
               child: Icon(
                 Icons.search_off_rounded,
@@ -571,7 +574,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               'No features found',
               style: TextStyle(
                 color: navy,
-                fontSize: 21,
+                fontSize: AppFontSize.sectionTitle,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -583,7 +586,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: greyText,
-                fontSize: 15,
+                fontSize: AppFontSize.label,
               ),
             ),
           ],
@@ -605,13 +608,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
             color: AppColors.lightGray.withValues(alpha: 0.8),
           ),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.055),
-            blurRadius: 18,
-            offset: const Offset(0, -5),
-          ),
-        ],
+        boxShadow: AppShadows.bottomBar,
       ),
       child: SafeArea(
         top: false,
@@ -680,7 +677,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             alpha: 0.58,
                           )
                         : Colors.transparent,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppRadii.card),
                   ),
                   child: Icon(
                     icon,
@@ -715,7 +712,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 color: selected
                     ? AppColors.tealText
                     : AppColors.secondaryText,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
                 fontWeight: selected
                     ? FontWeight.w700
                     : FontWeight.w500,
