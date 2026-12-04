@@ -1,0 +1,5 @@
+S = Strengthen as shipped (the opportunity ranking with the current skills as targets, equal weights, today's level rule, no links).
+S0 = strengthen_baseline.dart (the Certification Recommender's counting method). Held-out verdict: if S's nDCG@10 minus S0's is above +0.02 and S's
+ReasonPrec@10 is not below S0's by more than 0.02: 'confirmed on the held-out set'. If the difference is within 0.02: 'no difference shown'.
+Otherwise: 'not confirmed'. If S0's mean Unlabelled@10 is 2 or more above S's: 'inconclusive (label pool)'. Whatever the verdict, nothing in the
+app changes tonight; the verdict goes to the owner.

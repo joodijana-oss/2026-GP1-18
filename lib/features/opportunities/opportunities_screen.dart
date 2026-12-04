@@ -1,10 +1,13 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../constants/profile_options.dart';
 import '../../models/opportunity.dart';
+import '../../services/content_based_recommender.dart';
 import '../../services/opportunity_recommender.dart';
 import '../../services/opportunity_service.dart';
 import '../../services/user_service.dart';
@@ -13,29 +16,60 @@ import '../../theme/app_button_metrics.dart';
 import '../../theme/app_radii.dart';
 import '../../theme/app_shadows.dart';
 import '../../theme/app_text_styles.dart';
+import '../../widgets/recommender_choices.dart';
 import '../career_analysis/career_analysis_screen.dart';
+import '../certifications/certification_setup_memory.dart';
 import 'opportunity_details_screen.dart';
 import 'opportunity_labels.dart';
+import 'opportunity_setup_memory.dart';
 
 /// Opportunity Radar: training programs, bootcamps, hackathons, meetups,
-/// webinars and courses that match the user's career goal and skill gaps.
+/// webinars and courses that match the user's career goal and skills.
 ///
-/// Flow:
-///  - no valid AI Career Analysis -> ask the user to complete it first
-///  - analysis found              -> every matching open opportunity, with
-///                                   type and source filters
-///  - nothing open right now      -> friendly "check back soon" message
+/// Flow (the same as the Certification Recommender's):
+///  - no valid AI Career Analysis  -> ask the user to complete it first
+///  - analysis found, and it is the first time, a new analysis or the
+///    career goal changed          -> the setup page: the user chooses what
+///                                    they want (close skill gaps /
+///                                    strengthen skills)
+///  - analysis found, nothing changed since the last time
+///                                 -> the results open straight away with
+///                                    the last choice
+///  - "Change" on the results      -> back to the setup page; the back arrow
+///                                    returns to the same results
+///  - results                      -> the open opportunities that work on
+///                                    the chosen skills, with type and
+///                                    source filters
+///  - nothing works on them        -> a short message, with no list
 ///
 /// Matching runs on the phone, so changing a filter updates the list
-/// instantly. The chosen filters are remembered on this device.
+/// instantly. The choice is remembered on this device for each signed-in
+/// user when Find Opportunities is tapped, and the filters are remembered
+/// on this device; nothing is saved in Firestore.
 class OpportunitiesScreen extends StatefulWidget {
-  const OpportunitiesScreen({super.key});
+  const OpportunitiesScreen({
+    super.key,
+    this.userService,
+    this.opportunityService,
+    this.currentUserId,
+    this.asksHowMany = OpportunitySetupMemory.asksHowMany,
+  });
+
+  /// Only tests pass these. The app uses the real services and the signed-in
+  /// Firebase user.
+  final UserService? userService;
+  final OpportunityService? opportunityService;
+  final String? Function()? currentUserId;
+
+  /// "How many?" (Top 5 / Top 10 / All) on the setup page. The app uses
+  /// [OpportunitySetupMemory.asksHowMany]; only a test passes another value.
+  final bool asksHowMany;
 
   @override
   State<OpportunitiesScreen> createState() => _OpportunitiesScreenState();
 }
 
-enum _ScreenState { loading, noAnalysis, error, empty, ready }
+enum _ScreenState { loading, noAnalysis, start, matching, error, ready }
 
 /// Joins names for a sentence: "A", "A and B", "A, B, and C".
 ///
@@ -48,22 +82,76 @@ String joinWithAnd(List<String> items) {
   return '$allButLast, and ${items.last}';
 }
 
+/// [joinWithAnd] with at most the names [OpportunityLabels.shortList]
+/// shows; the rest are counted: "A, B, C, and 5 more".
+@visibleForTesting
+String joinShortWithAnd(List<String> items) {
+  final list = OpportunityLabels.shortList(items);
+  if (list.more == 0) return joinWithAnd(items);
+  return joinWithAnd([
+    ...items.take(items.length - list.more),
+    '${list.more} more',
+  ]);
+}
+
 class _OpportunitiesScreenState extends State<OpportunitiesScreen>
     with SingleTickerProviderStateMixin {
   static const String _typeKey = 'opportunity_filter_type';
   static const String _sourceKey = 'opportunity_filter_source';
 
-  final UserService _userService = UserService();
-  final OpportunityService _opportunityService = OpportunityService();
-  final OpportunityRecommender _recommender = const OpportunityRecommender();
+  /// Opportunities that only fit the career goal, and work on none of the
+  /// chosen skills, are not listed (as in the Certification Recommender).
+  /// Set to true to list them again at the end of the list.
+  static const bool _listGoalOnly = false;
+
+  // Created only when first used, so a test can pass its own services and
+  // Firebase is never touched.
+  late final UserService _userService = widget.userService ?? UserService();
+  late final OpportunityService _opportunityService =
+      widget.opportunityService ?? OpportunityService();
+  final OpportunitySetupMemory _memory = const OpportunitySetupMemory();
 
   late final AnimationController _iconController;
 
+  // The same scroll view stays on screen when switching between the results
+  // and the setup page, so it is moved back to the top by hand.
+  final ScrollController _scrollController = ScrollController();
+
   _ScreenState _state = _ScreenState.loading;
+  Map<String, dynamic>? _analysis;
   OpportunityRecommendations? _recs;
+
+  /// What the results list ([_listOf] without filters), and what the
+  /// filters and "How many?" leave of it.
+  List<OpportunityMatch> _listed = const [];
   List<OpportunityMatch> _shown = const [];
+  int _filteredCount = 0;
+
+  /// True when nothing is listed and the other choice would list nothing
+  /// either, so the message does not tell the user to switch.
+  bool _otherChoiceEmpty = false;
+
+  /// The opportunities, read once per visit (and again on pull to refresh),
+  /// so Find Opportunities after "Change" works offline.
+  List<Opportunity>? _catalog;
   String _careerName = '';
   DateTime _now = DateTime.now();
+
+  OpportunityGoal _goal = OpportunityGoal.closeGaps;
+  int? _limit = CertificationSetupMemory.defaultLimit;
+
+  // Who is signed in, and which analysis and career goal are on screen.
+  // Saved with the choice so the next visit can tell if anything changed.
+  String? _uid;
+  String? _analysisKey;
+  String? _careerGoalId;
+
+  // True while the user is on the setup page after tapping "Change". The
+  // choice the results were made with is kept, so going back restores it
+  // without changing anything.
+  bool _changingChoices = false;
+  OpportunityGoal _goalBeforeChange = OpportunityGoal.closeGaps;
+  int? _limitBeforeChange;
 
   /// Selected filters (null means "All").
   String? _type;
@@ -76,8 +164,36 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   bool _levelLoaded = false;
   static const Duration _levelTimeout = Duration(seconds: 4);
 
-  /// Ignores the result of an older load when a newer one started.
+  /// Ignores the result of an older load, search or refresh when a newer
+  /// one started, or when the user moved on ("Change", AI Career Analysis).
   int _loadId = 0;
+
+  /// Ends the spinner of a pull to refresh that is still running when the
+  /// setup page or the matching view opens ([_endRefreshSpinner]). The
+  /// refresh's result is dropped through [_loadId].
+  Completer<void>? _refreshSpinner;
+
+  /// True after Find Opportunities failed: its choice is not saved yet. A
+  /// pull to refresh that then shows the results saves it, as Try Again
+  /// does.
+  bool _choiceNotSaved = false;
+
+  /// In "Strengthen my skills": for each opportunity id, the gaps that
+  /// "Close my skill gaps" names for it ([_gapsNamedFor]).
+  Map<String, Set<String>> _gapsNamedById = const {};
+
+  bool get _forGaps => _goal == OpportunityGoal.closeGaps;
+
+  /// True when back should return to the results instead of leaving.
+  bool get _canReturnToResults =>
+      _changingChoices && _recs != null && _state == _ScreenState.start;
+
+  /// Pull to refresh works on these pages. Not on the setup page or while
+  /// matching: there is nothing to refresh, and it must not skip the choice.
+  bool get _canRefresh =>
+      _state == _ScreenState.noAnalysis ||
+      _state == _ScreenState.error ||
+      _state == _ScreenState.ready;
 
   @override
   void initState() {
@@ -92,7 +208,74 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   @override
   void dispose() {
     _iconController.dispose();
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  /// The signed-in user's id (a test can pass its own).
+  String? _currentUid() {
+    final fromTest = widget.currentUserId;
+    return fromTest != null
+        ? fromTest()
+        : FirebaseAuth.instance.currentUser?.uid;
+  }
+
+  // ---------------------------------------------------------
+  // CHOICES (saved only when Find Opportunities is tapped)
+  // ---------------------------------------------------------
+  void _chooseGoal(OpportunityGoal goal) {
+    if (goal == _goal) return;
+    setState(() => _goal = goal);
+  }
+
+  void _chooseLimit(int? limit) {
+    if (limit == _limit) return;
+    setState(() => _limit = limit);
+  }
+
+  /// "Change" on the results: open the setup page with the current choice.
+  void _openChangeChoices() {
+    // A pull to refresh that is still running must not take the user off
+    // the setup page when it finishes, and its spinner goes away.
+    _loadId++;
+    _endRefreshSpinner();
+    setState(() {
+      _goalBeforeChange = _goal;
+      _limitBeforeChange = _limit;
+      _changingChoices = true;
+      _state = _ScreenState.start;
+    });
+    _scrollToTop();
+  }
+
+  /// Back from the setup page after "Change": the same results as before,
+  /// with any choice picked on the setup page dropped.
+  void _backToResults() {
+    setState(() {
+      _goal = _goalBeforeChange;
+      _limit = _limitBeforeChange;
+      _changingChoices = false;
+      _state = _ScreenState.ready;
+    });
+    _scrollToTop();
+  }
+
+  void _handleBack() {
+    if (_canReturnToResults) {
+      _backToResults();
+    } else {
+      Navigator.pop(context);
+    }
+  }
+
+  void _scrollToTop() {
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+  }
+
+  void _endRefreshSpinner() {
+    final spinner = _refreshSpinner;
+    _refreshSpinner = null;
+    if (spinner != null && !spinner.isCompleted) spinner.complete();
   }
 
   // ---------------------------------------------------------
@@ -135,8 +318,43 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
     }
   }
 
+  /// The opportunities the results list, best first. Everything on the
+  /// results reads the list from here (the cards, the chips, "Showing X of
+  /// Y", the summary count and the empty checks), so [_listGoalOnly] changes
+  /// all of them at once.
+  List<OpportunityMatch> _listOf(
+    OpportunityRecommendations recs, {
+    String? type,
+    String? source,
+  }) {
+    return _listGoalOnly
+        ? recs.filter(type: type, source: source)
+        : recs.filterListed(type: type, source: source);
+  }
+
+  /// The types in the list, in the recommender's order.
+  List<String> _typesOf(OpportunityRecommendations recs) => [
+        for (final type in recs.types)
+          if (_listed.any((m) => m.opportunity.type == type)) type,
+      ];
+
+  /// The platforms in the list, in the recommender's order.
+  List<String> _sourcesOf(OpportunityRecommendations recs) => [
+        for (final source in recs.sources)
+          if (_listed.any((m) => m.opportunity.sourceLabel == source)) source,
+      ];
+
   void _applyFilters() {
-    _shown = _recs?.filter(type: _type, source: _source) ?? const [];
+    final recs = _recs;
+    final all = recs == null
+        ? const <OpportunityMatch>[]
+        : _listOf(recs, type: _type, source: _source);
+    final limit = _limit;
+    _filteredCount = all.length;
+    // "How many?" (when it is on) counts after the Type and Source filters.
+    _shown = widget.asksHowMany && limit != null
+        ? all.take(limit).toList()
+        : all;
   }
 
   void _chooseType(String? type) {
@@ -169,67 +387,316 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   // ---------------------------------------------------------
   // LOAD
   // ---------------------------------------------------------
-  /// Loads the analysis and the opportunities, then matches them.
-  /// [quiet] keeps the current list on screen (pull to refresh).
-  Future<void> _load({bool forceRefresh = false, bool quiet = false}) async {
+  /// Step 1: is there an AI Career Analysis for the current CV? Then show
+  /// the setup page, or the results straight away if nothing changed.
+  Future<void> _load() async {
     final loadId = ++_loadId;
-    if (!quiet && mounted) setState(() => _state = _ScreenState.loading);
+    if (mounted) {
+      setState(() {
+        _state = _ScreenState.loading;
+        _changingChoices = false;
+      });
+    }
     try {
       await _loadSavedFilters();
+      _uid = _currentUid();
+      final saved = _uid == null ? null : await _memory.load(_uid!);
+
       // Only an analysis that belongs to the current CV (and career goal)
-      // counts.
+      // counts. The part kept after a goal change has no career goal, and
+      // must never reach the ranking.
       final analysis = await _userService.getValidLatestAnalysis();
       if (!mounted || loadId != _loadId) return;
-      if (analysis == null) {
-        setState(() {
-          _recs = null;
-          _shown = const [];
-          _state = _ScreenState.noAnalysis;
-        });
+      if (analysis == null ||
+          CertificationSetupMemory.careerGoalIdOf(analysis) == null) {
+        setState(_showNoAnalysis);
         return;
       }
+      await _openWith(analysis, saved);
+    } catch (e) {
+      debugPrint('OpportunitiesScreen: $e');
+      if (!mounted || loadId != _loadId) return;
+      setState(() {
+        _analysis = null;
+        _state = _ScreenState.error;
+      });
+    }
+  }
 
+  void _showNoAnalysis() {
+    _analysis = null;
+    _recs = null;
+    _listed = const [];
+    _shown = const [];
+    _state = _ScreenState.noAnalysis;
+  }
+
+  /// The setup page for this analysis, or the results with the saved
+  /// choice when nothing changed since the last search.
+  Future<void> _openWith(
+    Map<String, dynamic> analysis,
+    SavedOpportunityRun? saved,
+  ) async {
+    _analysis = analysis;
+    _careerName = _careerNameOf(analysis);
+    _analysisKey = CertificationSetupMemory.analysisKeyOf(analysis);
+    _careerGoalId = CertificationSetupMemory.careerGoalIdOf(analysis);
+    _recs = null;
+    _changingChoices = false;
+    _choiceNotSaved = false;
+    // The last choice, or the default the first time.
+    _goal = saved?.goal ?? OpportunityGoal.closeGaps;
+    _limit =
+        saved == null ? CertificationSetupMemory.defaultLimit : saved.limit;
+
+    final showSetup = OpportunitySetupMemory.shouldShowSetup(
+      saved: saved,
+      analysisKey: _analysisKey,
+      careerGoalId: _careerGoalId,
+    );
+    if (showSetup) {
+      setState(() => _state = _ScreenState.start);
+      _scrollToTop();
+      return;
+    }
+
+    // Nothing changed: go straight to the results. The matching view is
+    // set in the same frame, so the setup page never shows.
+    await _findOpportunities(remember: false);
+  }
+
+  /// The ranking for [goal]. "Strengthen my skills" is the same ranking
+  /// with the current skills in place of the skill gaps
+  /// ([OpportunityRecommender.strengthenInput]).
+  OpportunityRecommender _recommenderFor(OpportunityGoal goal) =>
+      goal == OpportunityGoal.closeGaps
+          ? const OpportunityRecommender()
+          : const OpportunityRecommender(
+              weights: OpportunityRecommender.strengthenWeights,
+            );
+
+  Map<String, dynamic> _inputFor(
+    OpportunityGoal goal,
+    Map<String, dynamic> analysis,
+  ) =>
+      goal == OpportunityGoal.closeGaps
+          ? analysis
+          : OpportunityRecommender.strengthenInput(analysis);
+
+  /// For a new list (first open, or after a refresh) the search index is
+  /// built and the list ranked on a background isolate, so the spinner (or
+  /// the pull to refresh animation) keeps moving. Later calls on the same
+  /// list reuse that index and rank right away.
+  Future<OpportunityRecommendations> _rank(
+    List<Opportunity> catalog, {
+    required DateTime now,
+    required String? level,
+  }) {
+    return _recommenderFor(_goal).recommendInBackground(
+      analysis: _inputFor(_goal, _analysis!),
+      opportunities: catalog,
+      now: now,
+      experienceLevel: level,
+    );
+  }
+
+  /// True when the other choice would list nothing either, with the same
+  /// list, date and level. Only asked when nothing is listed; the index is
+  /// already built, so it is quick.
+  bool _otherIsEmpty(
+    List<Opportunity> catalog, {
+    required DateTime now,
+    required String? level,
+  }) {
+    final other = _forGaps
+        ? OpportunityGoal.strengthenSkills
+        : OpportunityGoal.closeGaps;
+    final recs = _recommenderFor(other).recommend(
+      analysis: _inputFor(other, _analysis!),
+      opportunities: catalog,
+      now: now,
+      experienceLevel: level,
+    );
+    return _listOf(recs).isEmpty;
+  }
+
+  /// For each opportunity id, the gaps "Close my skill gaps" names for it,
+  /// with the same list, date and level. A "Strengthen my skills" result
+  /// finds the gaps without the rule that names only the gaps a course
+  /// names itself, so its gap line keeps only these.
+  Map<String, Set<String>> _gapsNamedFor(
+    List<Opportunity> catalog, {
+    required DateTime now,
+    required String? level,
+  }) {
+    const goal = OpportunityGoal.closeGaps;
+    final recs = _recommenderFor(goal).recommend(
+      analysis: _inputFor(goal, _analysis!),
+      opportunities: catalog,
+      now: now,
+      experienceLevel: level,
+    );
+    return {
+      for (final match in recs.matched)
+        match.opportunity.id: match.gapSkills.toSet(),
+    };
+  }
+
+  /// Puts a new ranking on screen (call inside setState).
+  void _showRanking(
+    OpportunityRecommendations recs, {
+    required DateTime now,
+    required bool otherEmpty,
+    Map<String, Set<String>> gapsNamed = const {},
+  }) {
+    _recs = recs;
+    _now = now;
+    _listed = _listOf(recs);
+    _otherChoiceEmpty = otherEmpty;
+    _gapsNamedById = gapsNamed;
+    // A selected filter that the new list does not have is ignored for
+    // this visit; storage changes only when a chip is tapped.
+    if (_type != null && !_typesOf(recs).contains(_type)) _type = null;
+    if (_source != null && !_sourcesOf(recs).contains(_source)) {
+      _source = null;
+    }
+    _applyFilters();
+  }
+
+  /// Step 2: the user taps "Find Opportunities" (or the results open
+  /// straight away). [remember] saves the choice for the next visit.
+  Future<void> _findOpportunities({bool remember = true}) async {
+    if (_analysis == null) return;
+    final loadId = ++_loadId;
+    _choiceNotSaved = false;
+    // The matching view has its own spinner.
+    _endRefreshSpinner();
+
+    setState(() => _state = _ScreenState.matching);
+    try {
+      final startedAt = DateTime.now();
       // The level is read at the same time as the opportunities, not after
       // them. It never throws (see _loadExperienceLevel), so leaving it
       // unawaited when getAll fails cannot cause an unhandled error.
-      final levelFuture = _loadExperienceLevel(refresh: forceRefresh);
-      final opportunities =
-          await _opportunityService.getAll(forceRefresh: forceRefresh);
+      final levelFuture = _loadExperienceLevel(refresh: false);
+      final catalog = _catalog ?? await _opportunityService.getAll();
       final level = await levelFuture;
       if (!mounted || loadId != _loadId) return;
+      _catalog = catalog;
 
-      // For a new list (first open, or after a refresh) the search index is
-      // built and the list ranked on a background isolate, so the spinner
-      // (or the pull to refresh animation) keeps moving. Later calls on the
-      // same list reuse that index and rank right away.
       final now = DateTime.now();
-      final recs = await _recommender.recommendInBackground(
-        analysis: analysis,
-        opportunities: opportunities,
-        now: now,
-        experienceLevel: level,
-      );
-      if (!mounted || loadId != _loadId) return;
+      final recs = await _rank(catalog, now: now, level: level);
+      final otherEmpty = _listOf(recs).isEmpty &&
+          _otherIsEmpty(catalog, now: now, level: level);
+      final gapsNamed = _forGaps
+          ? const <String, Set<String>>{}
+          : _gapsNamedFor(catalog, now: now, level: level);
 
+      // Keep the "matching" screen visible for a moment so it does not flash.
+      const minimum = Duration(milliseconds: 900);
+      final elapsed = DateTime.now().difference(startedAt);
+      if (elapsed < minimum) await Future.delayed(minimum - elapsed);
+
+      if (!mounted || loadId != _loadId) return;
       setState(() {
-        _careerName = _careerNameOf(analysis);
-        _recs = recs;
-        _now = now;
-        // A saved filter that is not available now is ignored.
-        if (_type != null && !recs.types.contains(_type)) _type = null;
-        if (_source != null && !recs.sources.contains(_source)) {
-          _source = null;
-        }
-        _applyFilters();
-        _state = recs.isEmpty ? _ScreenState.empty : _ScreenState.ready;
+        _showRanking(recs,
+            now: now, otherEmpty: otherEmpty, gapsNamed: gapsNamed);
+        _state = _ScreenState.ready;
+        _changingChoices = false;
       });
+      if (remember) _saveChoice();
+    } catch (e) {
+      debugPrint('OpportunitiesScreen: $e');
+      if (!mounted || loadId != _loadId) return;
+      _choiceNotSaved = remember;
+      setState(() => _state = _ScreenState.error);
+    }
+  }
+
+  /// Saves the choice on screen for the next visit. Not awaited: it
+  /// catches its own errors.
+  void _saveChoice() {
+    if (_uid == null) return;
+    _memory.saveRun(
+      _uid!,
+      goal: _goal,
+      limit: _limit,
+      analysisKey: _analysisKey,
+      careerGoalId: _careerGoalId,
+      howMany: widget.asksHowMany,
+    );
+  }
+
+  /// Pull to refresh: reads the analysis and the opportunities again and
+  /// ranks them with the same choice, keeping the list on screen meanwhile.
+  /// A new analysis asks again, as when the screen opens. The spinner ends
+  /// with the refresh, or earlier when the setup page or the matching view
+  /// opens.
+  Future<void> _refresh() {
+    final spinner = Completer<void>();
+    _refreshSpinner = spinner;
+    return Future.any([_refreshNow(), spinner.future]);
+  }
+
+  Future<void> _refreshNow() async {
+    final loadId = ++_loadId;
+    try {
+      // Only an analysis that belongs to the current CV (and career goal)
+      // counts. The part kept after a goal change has no career goal, and
+      // must never reach the ranking.
+      final analysis = await _userService.getValidLatestAnalysis();
+      if (!mounted || loadId != _loadId) return;
+      if (analysis == null ||
+          CertificationSetupMemory.careerGoalIdOf(analysis) == null) {
+        setState(_showNoAnalysis);
+        return;
+      }
+      final sameAnalysis = _analysis != null &&
+          CertificationSetupMemory.analysisKeyOf(analysis) == _analysisKey &&
+          CertificationSetupMemory.careerGoalIdOf(analysis) == _careerGoalId;
+      if (!sameAnalysis) {
+        _catalog = null;
+        _uid = _currentUid();
+        final saved = _uid == null ? null : await _memory.load(_uid!);
+        if (!mounted || loadId != _loadId) return;
+        await _openWith(analysis, saved);
+        return;
+      }
+
+      // Read at the same time, as in _findOpportunities.
+      final levelFuture = _loadExperienceLevel(refresh: true);
+      final catalog = await _opportunityService.getAll(forceRefresh: true);
+      final level = await levelFuture;
+      if (!mounted || loadId != _loadId) return;
+      _analysis = analysis;
+      _careerName = _careerNameOf(analysis);
+      _catalog = catalog;
+
+      final now = DateTime.now();
+      final recs = await _rank(catalog, now: now, level: level);
+      if (!mounted || loadId != _loadId) return;
+      final otherEmpty = _listOf(recs).isEmpty &&
+          _otherIsEmpty(catalog, now: now, level: level);
+      final gapsNamed = _forGaps
+          ? const <String, Set<String>>{}
+          : _gapsNamedFor(catalog, now: now, level: level);
+      final save = _choiceNotSaved;
+      setState(() {
+        _showRanking(recs,
+            now: now, otherEmpty: otherEmpty, gapsNamed: gapsNamed);
+        _state = _ScreenState.ready;
+        _changingChoices = false;
+      });
+      // The results of a Find that failed: saved now, as Try Again would.
+      if (save) {
+        _choiceNotSaved = false;
+        _saveChoice();
+      }
     } catch (e) {
       debugPrint('OpportunitiesScreen: $e');
       if (!mounted || loadId != _loadId) return;
       // Keep the current list when only the refresh failed.
-      final hasList =
-          _state == _ScreenState.ready || _state == _ScreenState.empty;
-      if (quiet && hasList) {
+      if (_state == _ScreenState.ready) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
@@ -242,8 +709,6 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       setState(() => _state = _ScreenState.error);
     }
   }
-
-  Future<void> _refresh() => _load(forceRefresh: true, quiet: true);
 
   /// The profile experience level, as the certifications screen reads it.
   /// It only fine-tunes the order (opportunities above the user's level
@@ -271,11 +736,15 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   }
 
   Future<void> _openCareerAnalysis() async {
+    // A pull to refresh that is still running is dropped: the screen loads
+    // again on return.
+    _loadId++;
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const CareerAnalysisScreen()),
     );
     if (!mounted) return;
+    _recs = null;
     _load();
   }
 
@@ -286,49 +755,105 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
         builder: (_) => OpportunityDetailsScreen(
           match: match,
           careerGoalName: _careerName,
+          goal: _goal,
+          otherSkills: _otherSkills(match),
         ),
       ),
     );
   }
+
+  // In a "Strengthen my skills" result the recommender's gap fields hold
+  // the current skills (OpportunityRecommender.strengthenInput). These read
+  // them as "the chosen skills", so no line calls current skills gaps.
+
+  /// The chosen skills a match works on, best covered first.
+  List<String> _chosenSkills(OpportunityMatch match) =>
+      match.gapSkillsByCoverage;
+
+  /// The skills of the other list it also names: the current skills for
+  /// the gaps, the gaps for the current skills. A gap is named only when
+  /// "Close my skill gaps" names it for the same opportunity.
+  List<String> _otherSkills(OpportunityMatch match) {
+    if (_forGaps) return match.currentSkills;
+    final named = _gapsNamedById[match.opportunity.id] ?? const <String>{};
+    return [
+      for (final gap in match.currentSkills)
+        if (named.contains(gap)) gap,
+    ];
+  }
+
+  /// The chosen skills the ranking considered.
+  List<String> _chosenConsidered(OpportunityRecommendations recs) =>
+      recs.skillGaps;
+
+  /// The chosen skills no open opportunity works on.
+  List<String> _chosenUncovered(OpportunityRecommendations recs) =>
+      recs.uncoveredGaps;
+
+  String get _chosenLabel => _forGaps
+      ? OpportunityLabels.coversGapsLabel
+      : OpportunityLabels.buildsOnLabel;
+
+  String get _otherLabel => _forGaps
+      ? OpportunityLabels.buildsOnLabel
+      : OpportunityLabels.coversGapsLabel;
 
   // ---------------------------------------------------------
   // BUILD
   // ---------------------------------------------------------
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: _state == _ScreenState.loading
-            ? Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.tealText,
-                ),
-              )
-            : RefreshIndicator(
-                color: AppColors.teal,
-                backgroundColor: AppColors.softBackground,
-                onRefresh: _refresh,
-                child: CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(
-                    parent: BouncingScrollPhysics(),
+    // After "Change", the system back gesture returns to the results instead
+    // of closing the screen.
+    return PopScope(
+      canPop: !_canReturnToResults,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _canReturnToResults) _backToResults();
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        body: SafeArea(
+          child: _state == _ScreenState.loading
+              ? Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.tealText,
                   ),
-                  slivers: [
-                    _padded(
-                      _buildHeader(),
-                      // The back button's 48 dp touch area is taller than the
-                      // title (29), so the top space and the gap under the
-                      // header are 9.5 less than before ((48 - 29) / 2). It
-                      // is also wider than the arrow, so the header starts
-                      // 13.5 further left than the page. The arrow, the
-                      // title and the page stay where they were.
-                      padding: const EdgeInsets.fromLTRB(6.5, 6.5, 20, 18.5),
-                    ),
-                    ..._buildContent(),
-                    const SliverToBoxAdapter(child: SizedBox(height: 30)),
-                  ],
+                )
+              : RefreshIndicator(
+                  color: AppColors.teal,
+                  backgroundColor: AppColors.softBackground,
+                  onRefresh: _refresh,
+                  notificationPredicate: (notification) =>
+                      _canRefresh &&
+                      defaultScrollNotificationPredicate(notification),
+                  child: CustomScrollView(
+                    controller: _scrollController,
+                    // The bounce is for pull to refresh. The setup page and
+                    // the matching view scroll like the Certification
+                    // Recommender's.
+                    physics: _canRefresh
+                        ? const AlwaysScrollableScrollPhysics(
+                            parent: BouncingScrollPhysics(),
+                          )
+                        : null,
+                    slivers: [
+                      _padded(
+                        _buildHeader(),
+                        // The back button's 48 dp touch area is taller than
+                        // the title (29), so the top space and the gap under
+                        // the header are 9.5 less than before
+                        // ((48 - 29) / 2). It is also wider than the arrow,
+                        // so the header starts 13.5 further left than the
+                        // page. The arrow, the title and the page stay where
+                        // they were.
+                        padding: const EdgeInsets.fromLTRB(6.5, 6.5, 20, 18.5),
+                      ),
+                      ..._buildContent(),
+                      const SliverToBoxAdapter(child: SizedBox(height: 30)),
+                    ],
+                  ),
                 ),
-              ),
+        ),
       ),
     );
   }
@@ -354,7 +879,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
         // lines up with the cards below and the whole area takes taps. The
         // title stays where it was, 13.5 after the area.
         IconButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: _handleBack,
           tooltip: 'Back',
           icon: Icon(
             Icons.arrow_back_ios_new_rounded,
@@ -383,15 +908,175 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
     switch (_state) {
       case _ScreenState.noAnalysis:
         return [_padded(_buildNoAnalysis())];
+      case _ScreenState.start:
+        return [_padded(_buildStart())];
+      case _ScreenState.matching:
+        return [_padded(_buildMatching())];
       case _ScreenState.error:
         return [_padded(_buildError())];
-      case _ScreenState.empty:
-        return [_padded(_buildEmpty())];
       case _ScreenState.ready:
         return _buildReady();
       case _ScreenState.loading:
         return const [];
     }
+  }
+
+  // ---------------------------------------------------------
+  // STATE: START (the Certification Recommender's setup page)
+  // ---------------------------------------------------------
+  Widget _buildStart() {
+    final targets = _forGaps
+        ? ContentBasedRecommender.skillGapsOf(_analysis!)
+        : ContentBasedRecommender.currentSkillsOf(_analysis!);
+    final n = targets.length;
+    final what = _forGaps ? 'skill gap' : 'current skill';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _entrance(
+          delay: 0,
+          child: _buildHero(
+            title: 'Find Opportunities That Fit You',
+            text:
+                'Masra compares your analysis and career goal with a catalog of open opportunities and shows how each one helps you.',
+            badge: 'Based on your career goal',
+            icon: Icons.track_changes_rounded,
+          ),
+        ),
+        const SizedBox(height: 22),
+        _entrance(
+          delay: 80,
+          child: _buildAnalysisCard(
+            title: _careerName.isEmpty ? 'Your career goal' : _careerName,
+            subtitle: n == 1
+                ? '1 $what from your latest analysis'
+                : '$n ${what}s from your latest analysis',
+          ),
+        ),
+        const SizedBox(height: 26),
+        _entrance(
+          delay: 140,
+          child: RecommenderChoices(
+            goal: _goal,
+            onGoal: _chooseGoal,
+            gapsSubtitle: 'Learn what your career goal needs',
+            skillsSubtitle: 'Prove and deepen what you know',
+            limits: widget.asksHowMany ? CertificationSetupMemory.limits : null,
+            limit: _limit,
+            onLimit: _chooseLimit,
+          ),
+        ),
+        const SizedBox(height: 26),
+        _entrance(
+          delay: 250,
+          child: _buildPrimaryButton(
+            label: 'Find Opportunities',
+            onPressed: () => _findOpportunities(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAnalysisCard({
+    required String title,
+    required String subtitle,
+  }) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: _cardDecoration(radius: AppRadii.card),
+      child: Row(
+        children: [
+          _iconTile(Icons.document_scanner_outlined, size: 54, radius: AppRadii.medium, iconSize: 28),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppColors.navyText,
+                    fontSize: AppFontSize.label,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    color: AppColors.secondaryText,
+                    fontSize: AppFontSize.caption,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: AppColors.lightTeal,
+              borderRadius: BorderRadius.circular(AppRadii.small),
+            ),
+            child: Icon(
+              Icons.check_rounded,
+              color: AppColors.tealText,
+              size: 18,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------
+  // STATE: MATCHING (short loading view after the button, or when the
+  // results open straight away)
+  // ---------------------------------------------------------
+  Widget _buildMatching() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 90),
+      child: Center(
+        child: Column(
+          children: [
+            SizedBox(
+              width: 44,
+              height: 44,
+              child: CircularProgressIndicator(
+                color: AppColors.tealText,
+                strokeWidth: 3.5,
+              ),
+            ),
+            const SizedBox(height: 22),
+            Text(
+              _forGaps
+                  ? 'Matching opportunities to your skill gaps'
+                  : 'Matching opportunities to your skills',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.navyText,
+                fontSize: AppFontSize.listTitle,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'This only takes a moment.',
+              style: TextStyle(
+                color: AppColors.secondaryText,
+                fontSize: AppFontSize.body,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   // ---------------------------------------------------------
@@ -451,38 +1136,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
           delay: 60,
           child: _buildPrimaryButton(
             label: 'Try Again',
-            onPressed: _load,
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ---------------------------------------------------------
-  // STATE: EMPTY (nothing open right now)
-  // ---------------------------------------------------------
-  Widget _buildEmpty() {
-    final recs = _recs!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _entrance(delay: 0, child: _buildSummaryCard(recs)),
-        const SizedBox(height: 22),
-        _entrance(
-          delay: 80,
-          child: _buildInfoCard(
-            icon: Icons.event_busy_rounded,
-            title: 'No open opportunities right now',
-            subtitle:
-                'Nothing matches your career goal and skill gaps at the moment. New programs, bootcamps, and hackathons are added often, so pull down to refresh or check back soon.',
-          ),
-        ),
-        const SizedBox(height: 26),
-        _entrance(
-          delay: 140,
-          child: _buildPrimaryButton(
-            label: 'Refresh',
-            onPressed: () => _load(forceRefresh: true),
+            onPressed: _analysis == null ? _load : () => _findOpportunities(),
           ),
         ),
       ],
@@ -495,6 +1149,8 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
   List<Widget> _buildReady() {
     final recs = _recs!;
     final shown = _shown;
+    // With "How many?" on, "Showing X of Y" counts after the filters.
+    final total = widget.asksHowMany ? _filteredCount : _listed.length;
 
     return [
       _padded(
@@ -514,7 +1170,9 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
               ),
               const SizedBox(height: 8),
               Text(
-                'Training programs, bootcamps, hackathons and more that match your career goal and skill gaps.',
+                _forGaps
+                    ? 'Opportunities that close your skill gaps for your career goal.'
+                    : OpportunityLabels.strengthenSubtitle,
                 style: TextStyle(
                   color: AppColors.secondaryText,
                   fontSize: AppFontSize.body,
@@ -525,37 +1183,94 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
           ),
         ),
       ),
-      _gap(22),
-      _padded(_entrance(delay: 60, child: _buildSummaryCard(recs))),
       _gap(24),
-      SliverToBoxAdapter(
-        child: _entrance(delay: 100, child: _buildFilters(recs)),
-      ),
-      _padded(_buildShowingRow(shown.length, recs.matched.length)),
-      if (shown.isEmpty)
-        _padded(
-          _buildInfoCard(
-            icon: Icons.filter_alt_off_rounded,
-            title: 'Nothing matches these filters',
-            subtitle: 'Try another type or source, or clear the filters.',
-          ),
-        )
-      else
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          // Built lazily: only the cards on screen are created.
-          sliver: SliverList.builder(
-            itemCount: shown.length,
-            itemBuilder: (context, index) =>
-                _buildCard(shown[index], animate: index < 4),
+      _padded(
+        _entrance(
+          delay: 40,
+          child: YourChoicesRow(
+            summary: OpportunitySetupMemory.choicesSummary(
+              _goal,
+              _limit,
+              howMany: widget.asksHowMany,
+            ),
+            onChange: _openChangeChoices,
+            // One choice is shown while "How many?" is off.
+            label: widget.asksHowMany
+                ? YourChoicesRow.twoChoicesLabel
+                : YourChoicesRow.oneChoiceLabel,
           ),
         ),
+      ),
+      _gap(22),
+      _padded(_entrance(delay: 80, child: _buildSummaryCard(recs))),
+      // Nothing works on the chosen skills: a short message, no filters.
+      // Pull to refresh still works here.
+      if (_listed.isEmpty) ...[
+        _gap(22),
+        _padded(_buildNothingListed(recs)),
+      ] else ...[
+        _gap(24),
+        SliverToBoxAdapter(
+          child: _entrance(delay: 100, child: _buildFilters(recs)),
+        ),
+        _padded(_buildShowingRow(shown.length, total)),
+        if (shown.isEmpty)
+          _padded(
+            _buildInfoCard(
+              icon: Icons.filter_alt_off_rounded,
+              title: 'Nothing matches these filters',
+              subtitle: 'Try another type or source, or clear the filters.',
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            // Built lazily: only the cards on screen are created.
+            sliver: SliverList.builder(
+              itemCount: shown.length,
+              itemBuilder: (context, index) =>
+                  _buildCard(shown[index], animate: index < 4),
+            ),
+          ),
+      ],
     ];
   }
 
+  /// The message when nothing works on the chosen skills: the Certification
+  /// Recommender's card. It suggests the other choice only when that one
+  /// has results.
+  Widget _buildNothingListed(OpportunityRecommendations recs) {
+    final noSkills = _chosenConsidered(recs).isEmpty;
+    final String title;
+    final String subtitle;
+    if (noSkills) {
+      title = _forGaps ? 'No skill gaps found' : 'No skills found';
+      subtitle = _otherChoiceEmpty
+          ? 'Replace your CV or change your career goal and run a new analysis to get updated opportunity matches.'
+          : (_forGaps
+              ? OpportunityLabels.tryStrengthenText
+              : 'Tap Change and choose Close my skill gaps to learn what your career goal needs.');
+    } else {
+      title = _forGaps
+          ? 'No opportunity covers your gaps yet'
+          : OpportunityLabels.strengthenNothingTitle;
+      subtitle = _otherChoiceEmpty
+          ? 'We keep adding new ones.'
+          : (_forGaps
+              ? OpportunityLabels.strengthenInsteadText
+              : 'We keep adding new ones. For now, tap Change and choose Close my skill gaps to learn what your career goal needs.');
+    }
+    return _buildInfoCard(
+      icon: Icons.info_outline_rounded,
+      title: title,
+      subtitle: subtitle,
+    );
+  }
+
   Widget _buildSummaryCard(OpportunityRecommendations recs) {
-    final count = recs.matched.length;
-    final gaps = recs.skillGaps.length;
+    final count = _listed.length;
+    final considered = _chosenConsidered(recs).length;
+    final uncovered = _chosenUncovered(recs);
 
     return Container(
       width: double.infinity,
@@ -611,21 +1326,31 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                 const SizedBox(width: 12),
                 Expanded(
                   child: _stat(
-                    '$gaps',
-                    gaps == 1
-                        ? 'skill gap considered'
-                        : 'skill gaps considered',
+                    '$considered',
+                    _forGaps
+                        ? (considered == 1
+                            ? 'skill gap considered'
+                            : 'skill gaps considered')
+                        : (considered == 1
+                            ? 'current skill considered'
+                            : 'current skills considered'),
                   ),
                 ),
               ],
             ),
           ),
-          // A gap with nothing in the catalogue is named, so it does not
-          // silently disappear from the list.
-          if (recs.uncoveredGaps.isNotEmpty) ...[
+          // A skill with nothing in the catalogue is named, so it does not
+          // silently disappear from the list. When nothing is listed, the
+          // message under this card says it instead.
+          if (uncovered.isNotEmpty && _listed.isNotEmpty) ...[
             const SizedBox(height: 14),
             _summaryNote(
-              'No opportunity in our catalog covers ${joinWithAnd(recs.uncoveredGaps)} yet.',
+              _forGaps
+                  ? 'No opportunity in our catalog covers ${joinWithAnd(uncovered)} yet.'
+                  // Current-skill lists are long: three names, then "N more".
+                  : OpportunityLabels.strengthenNoteText(
+                      joinShortWithAnd(uncovered),
+                    ),
             ),
           ],
         ],
@@ -714,7 +1439,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             selected: _type == null,
             onTap: () => _chooseType(null),
           ),
-          for (final type in recs.types)
+          for (final type in _typesOf(recs))
             _filterChip(
               label: type,
               icon: OpportunityLabels.typeIcon(type),
@@ -734,7 +1459,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
             selected: _source == null,
             onTap: () => _chooseSource(null),
           ),
-          for (final source in recs.sources)
+          for (final source in _sourcesOf(recs))
             _filterChip(
               label: source,
               selected: _source == source,
@@ -1107,10 +1832,11 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
       );
     }
 
+    final chosen = _chosenSkills(match);
+    final other = _otherSkills(match);
     final lines = <Widget>[
       // Best covered first, so a passing mention falls into "+N more".
-      if (match.gapSkills.isNotEmpty)
-        reason('Covers your skill gaps: ', match.gapSkillsByCoverage),
+      if (chosen.isNotEmpty) reason(_chosenLabel, chosen),
       if (match.goalRelated)
         _careerName.isEmpty
             ? Text('Related to your career goal.', style: baseStyle)
@@ -1123,8 +1849,7 @@ class _OpportunitiesScreenState extends State<OpportunitiesScreen>
                   ],
                 ),
               ),
-      if (match.currentSkills.isNotEmpty)
-        reason('Builds on: ', match.currentSkills),
+      if (other.isNotEmpty) reason(_otherLabel, other),
     ];
     if (lines.isEmpty) {
       lines.add(Text('Matches your career goal.', style: baseStyle));

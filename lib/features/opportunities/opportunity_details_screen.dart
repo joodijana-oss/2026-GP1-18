@@ -19,10 +19,22 @@ class OpportunityDetailsScreen extends StatefulWidget {
   /// The user's career goal name (can be empty).
   final String careerGoalName;
 
+  /// What the user chose on Opportunity Radar. With Strengthen my skills,
+  /// the match's `gapSkills` are the current skills the opportunity works
+  /// on and its `currentSkills` the gaps it also covers
+  /// ([OpportunityRecommender.strengthenInput]).
+  final OpportunityGoal goal;
+
+  /// The skills of the other list, as the card names them. Null: the
+  /// match's own `currentSkills`.
+  final List<String>? otherSkills;
+
   const OpportunityDetailsScreen({
     super.key,
     required this.match,
     required this.careerGoalName,
+    this.goal = OpportunityGoal.closeGaps,
+    this.otherSkills,
   });
 
   @override
@@ -359,12 +371,18 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
   Widget _buildWhyCard() {
     final match = widget.match;
     final career = widget.careerGoalName.trim();
+    final forGaps = widget.goal == OpportunityGoal.closeGaps;
+    final other = widget.otherSkills ?? match.currentSkills;
 
     final reasons = <List<InlineSpan>>[
-      // Best covered first, as on the card.
+      // The chosen skills, best covered first, as on the card.
       if (match.gapSkills.isNotEmpty)
         [
-          const TextSpan(text: 'Covers your skill gaps: '),
+          TextSpan(
+            text: forGaps
+                ? OpportunityLabels.coversGapsLabel
+                : OpportunityLabels.buildsOnLabel,
+          ),
           _boldSpan(match.gapSkillsByCoverage.join(', ')),
           const TextSpan(text: '.'),
         ],
@@ -376,10 +394,15 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
                 _boldSpan(career),
                 const TextSpan(text: '.'),
               ],
-      if (match.currentSkills.isNotEmpty)
+      // The other list: current skills for the gaps, gaps for the skills.
+      if (other.isNotEmpty)
         [
-          const TextSpan(text: 'Builds on your skills: '),
-          _boldSpan(match.currentSkills.join(', ')),
+          TextSpan(
+            text: forGaps
+                ? OpportunityLabels.buildsOnLabel
+                : OpportunityLabels.coversGapsLabel,
+          ),
+          _boldSpan(other.join(', ')),
           const TextSpan(text: '.'),
         ],
     ];
@@ -590,17 +613,22 @@ class _OpportunityDetailsScreenState extends State<OpportunityDetailsScreen> {
   // SKILLS
   // ---------------------------------------------------------
   Widget _buildSkillsCard(List<String> skills) {
-    final gaps = widget.match.gapSkills;
+    // The chosen skills: the gaps, or the current skills with Strengthen
+    // my skills.
+    final chosen = widget.match.gapSkills;
     // The same tag rule as the ranking: a broad tag ("UI Design") does not
     // stand for a specific tool ("Figma").
     bool covers(String skill) =>
-        gaps.any((gap) => SkillMatcher.tagCovers(gap, skill));
+        chosen.any((gap) => SkillMatcher.tagCovers(gap, skill));
     final anyCovered = skills.any(covers);
+    final note = widget.goal == OpportunityGoal.closeGaps
+        ? 'Highlighted skills cover your gaps'
+        : OpportunityLabels.strengthenSkillsNote;
 
     return _sectionCard(
       icon: Icons.trending_up_rounded,
       title: 'Skills',
-      subtitle: anyCovered ? 'Highlighted skills cover your gaps' : null,
+      subtitle: anyCovered ? note : null,
       child: Wrap(
         spacing: 8,
         runSpacing: 8,

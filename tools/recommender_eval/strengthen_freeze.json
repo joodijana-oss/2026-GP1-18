@@ -1,0 +1,41 @@
+{
+  "what": "Opportunity Radar, Strengthen my skills: E1 role swap, S against S0. Frozen before any held-out run.",
+  "frozenOn": "2026-12-03",
+  "decisionRule": "tools/recommender_eval/strengthen_decision_rule.txt",
+  "files": {
+    "lib/services/opportunity_recommender.dart": "38de48a19248bff551b3804ca342502e66b20e946051bd4153f280182e42d616",
+    "lib/services/opportunity_index.dart": "2cb8dbab603b36bfca3c4a4e4f48a06815247e9cc9469e223040ec28377568dd",
+    "lib/services/content_based_recommender.dart": "252abb759de3b2a6c400675c9a6988a68392a898ca33ba5f78b87f9d56a26b78",
+    "lib/utils/skill_matcher.dart": "b4c99b95bc3a124bd115b0c2823c3f3f77966a5ba12e9bfcc6d4a331f0d5965f",
+    "lib/models/opportunity.dart": "d0448cfb19195a9c1109a6a83c696d570aa288f5cfd90f6fc6809b29df9691d0",
+    "lib/models/gap_link.dart": "5331d5e8520bf4c668ae35f979aeb5139dbe5df144293335b3c59eba2422f689",
+    "lib/assets/data/Masra_Opportunities.json": "776c7ae00d816fca2762b1b92c37786e7f6c046f7cb2931a0357c6b1f5f83f12",
+    "tools/recommender_eval/ranking_metrics.dart": "fc6b64ab20df89a0c50f157a28cf3e3cd42b109d26c757c80d64d154f4fc9e3b",
+    "tools/recommender_eval/strengthen_baseline.dart": "c114db8d8f0c90a38ce4185ebf07ab2687e0c78e71ea33b2f3daf3e5e809ae49",
+    "tools/recommender_eval/evaluate_strengthen.dart": "01e606b33a400e9ffd59452ede41d56e7c6915c1957ac689acaaa4d06759e562",
+    "tools/recommender_eval/strengthen_decision_rule.txt": "c4e173876d564abe5cf1ff1a06b7b1e8b969a3e693da0ebffda3e98d13cf6dd7",
+    "test/fixtures/opportunity_eval_personas.json": "d941236f0f9b4a102ccca2a61e90b98bf665eb484ef55009029099ffb98a53e1"
+  },
+  "development": {
+    "personas": "test/fixtures/opportunity_eval_personas.json",
+    "S": {
+      "nDCG@10": 0.89,
+      "SkillCov@10": 0.933,
+      "P@10": 0.988,
+      "ReasonPrec@10": 0.835,
+      "Unlabelled@10": 0.125,
+      "listLength": 32.5,
+      "emptyLists": 0
+    },
+    "S0": {
+      "nDCG@10": 0.722,
+      "SkillCov@10": 0.817,
+      "P@10": 0.938,
+      "ReasonPrec@10": 0.68,
+      "Unlabelled@10": 0.625,
+      "listLength": 32.375,
+      "emptyLists": 0
+    }
+  },
+  "heldOutRun": "QA only, once: dart run tools/recommender_eval/evaluate_strengthen.dart --personas test/fixtures/opportunity_eval_personas_heldout.json --out evaluation/recommender/strengthen_heldout_2026-12-03.txt"
+}

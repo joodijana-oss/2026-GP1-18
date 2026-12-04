@@ -1,0 +1,102 @@
+STRENGTHEN MY SKILLS EVALUATION (E1, role swap)
+Evaluation date : 2026-11-19 (fixed)
+Catalogue       : 430 opportunities, 420 open on that date
+Personas        : 8 (test/fixtures/opportunity_eval_personas_heldout.json)
+Set             : not the development set; frozen run (tools/recommender_eval/strengthen_freeze.json, every hash matches).
+Method          : each persona's skill gaps are ranked as its current skills (role swap), at its level.
+                  S  = the app (strengthenInput + strengthenWeights, listed items only)
+                  S0 = strengthen_baseline.dart (the Certification Recommender's counting method)
+Disclosures about the held-out set (printed in every output):
+  (a) This set was used for the gap-mode evaluation on 22 Nov; its equal-weights ablation (0.816) is close to S's role swap.
+  (b) Before the freeze, the planner saw this set's inputs (ids, goals, levels, skills, gaps, label counts), not its labels and no ranking.
+  (c) The labels are gap labels: they show that an item works on a skill, not that it goes beyond it.
+Note            : differences of about 0.02 are noise at this sample size.
+
+heldout_web_developer  (No Experience, 8 skills, 14 labels)
+                             S        S0    S - S0
+  nDCG@10                0.929     0.751    +0.178
+  SkillCov@10            0.625     0.375    +0.250
+  P@10                   1.000     0.700    +0.300
+  ReasonPrec@10          0.917     0.667    +0.250
+  Unlabelled@10              0         3        -3
+  List length               21        21        +0
+
+heldout_mobile_developer  (Beginner, 8 skills, 15 labels)
+                             S        S0    S - S0
+  nDCG@10                0.930     0.835    +0.095
+  SkillCov@10            0.875     0.750    +0.125
+  P@10                   0.900     0.900    +0.000
+  ReasonPrec@10          0.688     0.647    +0.040
+  Unlabelled@10              1         1        +0
+  List length               23        23        +0
+
+heldout_data_scientist  (Intermediate, 8 skills, 31 labels)
+                             S        S0    S - S0
+  nDCG@10                1.000     0.785    +0.215
+  SkillCov@10            0.875     0.750    +0.125
+  P@10                   1.000     0.800    +0.200
+  ReasonPrec@10          0.815     0.633    +0.181
+  Unlabelled@10              0         2        -2
+  List length               60        60        +0
+
+heldout_data_engineer  (Advanced, 8 skills, 14 labels)
+                             S        S0    S - S0
+  nDCG@10                0.883     0.852    +0.032
+  SkillCov@10            0.875     0.750    +0.125
+  P@10                   0.900     0.800    +0.100
+  ReasonPrec@10          0.929     0.857    +0.071
+  Unlabelled@10              1         2        -1
+  List length               22        22        +0
+
+heldout_qa_test_engineer  (Intermediate, 8 skills, 13 labels)
+                             S        S0    S - S0
+  nDCG@10                0.966     0.870    +0.097
+  SkillCov@10            0.625     0.625    +0.000
+  P@10                   0.900     0.800    +0.100
+  ReasonPrec@10          0.909     0.727    +0.182
+  Unlabelled@10              1         2        -1
+  List length               14        14        +0
+
+heldout_systems_administrator  (Advanced, 8 skills, 33 labels)
+                             S        S0    S - S0
+  nDCG@10                0.561     0.492    +0.069
+  SkillCov@10            0.750     0.750    +0.000
+  P@10                   0.800     0.800    +0.000
+  ReasonPrec@10          0.857     0.857    +0.000
+  Unlabelled@10              2         2        +0
+  List length              101       101        +0
+
+heldout_business_analyst  (Beginner, 8 skills, 36 labels)
+                             S        S0    S - S0
+  nDCG@10                0.786     0.708    +0.078
+  SkillCov@10            0.875     0.750    +0.125
+  P@10                   0.900     0.800    +0.100
+  ReasonPrec@10          0.765     0.650    +0.115
+  Unlabelled@10              1         2        -1
+  List length               78        78        +0
+
+heldout_it_project_manager  (Advanced, 8 skills, 33 labels)
+                             S        S0    S - S0
+  nDCG@10                0.469     0.326    +0.143
+  SkillCov@10            0.500     0.375    +0.125
+  P@10                   0.700     0.400    +0.300
+  ReasonPrec@10          0.632     0.381    +0.251
+  Unlabelled@10              3         6        -3
+  List length               99        99        +0
+
+MEAN OVER 8 PERSONAS
+                             S        S0    S - S0
+  nDCG@10                0.816     0.702    +0.113
+  SkillCov@10            0.750     0.641    +0.109
+  P@10                   0.888     0.750    +0.138
+  ReasonPrec@10          0.814     0.677    +0.136
+  Unlabelled@10           1.13      2.50     -1.38
+  List length             52.3      52.3      +0.0
+  Empty lists                0         0        +0
+  (ReasonPrec@10 over the personas with a result: 8 for S, 8 for S0.)
+
+VERDICT (tools/recommender_eval/strengthen_decision_rule.txt): confirmed on the held-out set
+  nDCG@10 S - S0 = +0.113, ReasonPrec@10 S - S0 = +0.136, Unlabelled@10 S0 - S = +1.38
+
+TIMING (report only; this computer, JIT, index built, median of 30, TIMING profile with 25 current skills)
+  strengthen recommend(): 2.02 ms, gap mode recommend(): 1.11 ms (1.81 x)

@@ -103,6 +103,30 @@ is `logs/rerun_2026-11-22.txt`: 9 checks the same, 0 different, 1 skipped
   block changes between runs.
 - **Rerun:** both outputs are the same apart from the timing.
 
+### "Strengthen my skills" in the Opportunity Radar (3 December 2026)
+
+- **Compared:** S, the ranking the app uses for "Strengthen my skills" (the
+  same ranking with the current skills as targets and equal weights), with
+  S0, the counting method of the Certification Recommender (frozen in
+  `tools/recommender_eval/strengthen_baseline.dart`).
+- **Rule:** `tools/recommender_eval/strengthen_decision_rule.txt`, pinned by
+  `tools/recommender_eval/strengthen_freeze.json`. The tool is
+  `tools/recommender_eval/evaluate_strengthen.dart`.
+- **Data:** the same 16 test users. No test user has labels for this
+  choice, so each one's skill gaps are ranked as its current skills.
+- **Saved output:** `recommender/strengthen_development_2026-12-03.txt` and
+  `recommender/strengthen_heldout_2026-12-03.txt`. Held-out means: nDCG@10
+  0.816 for S and 0.702 for S0; ReasonPrec@10 0.814 and 0.677. Verdict:
+  "confirmed on the held-out set".
+- **Limits:** this is a confirmation, not a fresh proof. The held-out set
+  was already used on 22 November, and the planner saw its inputs (not its
+  labels) before the freeze. The labels show that an item works on a skill,
+  not that it goes beyond what the user already knows, so the app says
+  "Related to your skills", not "Builds on". Items nobody labelled count as
+  not relevant, which favours S a little.
+- **Not in the rerun tool:** `tools/rerun_evaluations.dart` does not run
+  this evaluation yet.
+
 ## 3. Matching by meaning: not adopted
 
 - **Compared:** A0 (word matching) with B and B-opp (typed skill links from

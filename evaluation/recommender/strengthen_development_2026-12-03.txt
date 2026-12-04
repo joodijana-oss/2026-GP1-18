@@ -1,0 +1,101 @@
+STRENGTHEN MY SKILLS EVALUATION (E1, role swap)
+Evaluation date : 2026-11-19 (fixed)
+Catalogue       : 430 opportunities, 420 open on that date
+Personas        : 8 (test/fixtures/opportunity_eval_personas.json)
+Set             : development. Seen while the method was chosen, so the numbers are optimistic.
+Method          : each persona's skill gaps are ranked as its current skills (role swap), at its level.
+                  S  = the app (strengthenInput + strengthenWeights, listed items only)
+                  S0 = strengthen_baseline.dart (the Certification Recommender's counting method)
+Disclosures about the held-out set (printed in every output):
+  (a) This set was used for the gap-mode evaluation on 22 Nov; its equal-weights ablation (0.816) is close to S's role swap.
+  (b) Before the freeze, the planner saw this set's inputs (ids, goals, levels, skills, gaps, label counts), not its labels and no ranking.
+  (c) The labels are gap labels: they show that an item works on a skill, not that it goes beyond it.
+Note            : differences of about 0.02 are noise at this sample size.
+
+persona_data_analyst  (Beginner, 7 skills, 43 labels)
+                             S        S0    S - S0
+  nDCG@10                0.954     0.956    -0.002
+  SkillCov@10            1.000     1.000    +0.000
+  P@10                   1.000     1.000    +0.000
+  ReasonPrec@10          0.950     0.950    +0.000
+  Unlabelled@10              0         0        +0
+  List length               74        74        +0
+
+persona_cybersecurity_analyst  (Intermediate, 7 skills, 23 labels)
+                             S        S0    S - S0
+  nDCG@10                0.873     0.746    +0.127
+  SkillCov@10            0.857     0.857    +0.000
+  P@10                   1.000     1.000    +0.000
+  ReasonPrec@10          0.577     0.517    +0.060
+  Unlabelled@10              0         0        +0
+  List length               25        25        +0
+
+persona_software_engineer  (Beginner, 8 skills, 39 labels)
+                             S        S0    S - S0
+  nDCG@10                0.865     0.543    +0.322
+  SkillCov@10            1.000     0.500    +0.500
+  P@10                   1.000     0.900    +0.100
+  ReasonPrec@10          0.786     0.647    +0.139
+  Unlabelled@10              0         1        -1
+  List length               50        50        +0
+
+persona_cloud_devops_engineer  (Advanced, 7 skills, 14 labels)
+                             S        S0    S - S0
+  nDCG@10                0.845     0.790    +0.055
+  SkillCov@10            1.000     1.000    +0.000
+  P@10                   0.900     1.000    -0.100
+  ReasonPrec@10          0.824     0.813    +0.011
+  Unlabelled@10              1         0        +1
+  List length               20        19        +1
+
+persona_ui_ux_designer  (No Experience, 7 skills, 15 labels)
+                             S        S0    S - S0
+  nDCG@10                0.830     0.829    +0.000
+  SkillCov@10            1.000     1.000    +0.000
+  P@10                   1.000     1.000    +0.000
+  ReasonPrec@10          0.774     0.571    +0.203
+  Unlabelled@10              0         0        +0
+  List length               17        17        +0
+
+persona_network_engineer  (Intermediate, 7 skills, 22 labels)
+                             S        S0    S - S0
+  nDCG@10                0.965     0.419    +0.546
+  SkillCov@10            0.857     0.429    +0.429
+  P@10                   1.000     0.700    +0.300
+  ReasonPrec@10          0.846     0.387    +0.459
+  Unlabelled@10              0         3        -3
+  List length               38        38        +0
+
+persona_ai_ml_engineer  (Advanced, 7 skills, 16 labels)
+                             S        S0    S - S0
+  nDCG@10                0.874     0.750    +0.124
+  SkillCov@10            1.000     1.000    +0.000
+  P@10                   1.000     0.900    +0.100
+  ReasonPrec@10          0.926     0.815    +0.111
+  Unlabelled@10              0         1        -1
+  List length               20        20        +0
+
+persona_database_administrator  (Beginner, 8 skills, 14 labels)
+                             S        S0    S - S0
+  nDCG@10                0.915     0.745    +0.170
+  SkillCov@10            0.750     0.750    +0.000
+  P@10                   1.000     1.000    +0.000
+  ReasonPrec@10          1.000     0.737    +0.263
+  Unlabelled@10              0         0        +0
+  List length               16        16        +0
+
+MEAN OVER 8 PERSONAS
+                             S        S0    S - S0
+  nDCG@10                0.890     0.722    +0.168
+  SkillCov@10            0.933     0.817    +0.116
+  P@10                   0.988     0.938    +0.050
+  ReasonPrec@10          0.835     0.680    +0.156
+  Unlabelled@10           0.13      0.63     -0.50
+  List length             32.5      32.4      +0.1
+  Empty lists                0         0        +0
+  (ReasonPrec@10 over the personas with a result: 8 for S, 8 for S0.)
+
+DEVELOPMENT CHECK: S nDCG@10 0.890 >= S0 0.722: passed, the method may be frozen.
+
+TIMING (report only; this computer, JIT, index built, median of 30, TIMING profile with 25 current skills)
+  strengthen recommend(): 2.01 ms, gap mode recommend(): 1.25 ms (1.61 x)

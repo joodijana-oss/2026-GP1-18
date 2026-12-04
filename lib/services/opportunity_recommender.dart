@@ -7,6 +7,12 @@ import '../utils/skill_matcher.dart';
 import 'content_based_recommender.dart';
 import 'opportunity_index.dart';
 
+/// What the user wants from Opportunity Radar: close skill gaps or
+/// strengthen skills. The same choice as the Certification Recommender's,
+/// one enum, so the labels and the saving rule are shared. The stored names
+/// stay 'closeGaps' / 'strengthenSkills'.
+typedef OpportunityGoal = CertificationGoal;
+
 /// One recommended opportunity and why it was recommended.
 class OpportunityMatch {
   final Opportunity opportunity;
@@ -170,6 +176,39 @@ class OpportunityRecommendations {
         if (keep(m.opportunity)) m,
     ];
   }
+
+  /// The matches the screen lists: those that cover a skill gap, best
+  /// first. [matched] without the opportunities that only fit the career
+  /// goal.
+  List<OpportunityMatch> get listed {
+    final ranking = _ranking;
+    return ranking == null
+        ? matched.where((m) => m.gapSkills.isNotEmpty).toList()
+        : matched.take(ranking.teaching.length).toList();
+  }
+
+  /// [filter] without the opportunities that only fit the career goal (the
+  /// tail of its result).
+  List<OpportunityMatch> filterListed({String? type, String? source}) {
+    final ranking = _ranking;
+    final all = filter(type: type, source: source);
+    if (ranking == null) {
+      return all.where((m) => m.gapSkills.isNotEmpty).toList();
+    }
+    bool keep(Opportunity o) =>
+        (type == null || o.type == type) &&
+        (source == null || o.sourceLabel == source);
+    final kept = ranking.teaching.where((c) => keep(c.opportunity)).length;
+    return all.take(kept).toList();
+  }
+
+  /// [types], found in [listed] only.
+  List<String> get listedTypes =>
+      _ordered(listed.map((m) => m.opportunity.type), _typeOrder);
+
+  /// [sources], found in [listed] only.
+  List<String> get listedSources =>
+      _ordered(listed.map((m) => m.opportunity.sourceLabel), _sourceOrder);
 
   /// Distinct non-empty [values]: those in [order] first, in that order,
   /// then the rest by name.
@@ -453,6 +492,29 @@ class OpportunityRecommender {
   const OpportunityRecommender({this.weights = const RankingWeights()});
 
   final RankingWeights weights;
+
+  /// "Strengthen my skills" ranks with [recommend] unchanged, on this input:
+  /// the current skills take the place of the skill gaps, and the gaps take
+  /// the place of the current skills. Every step above then works on the
+  /// current skills (evidence, synonym table, aspects, prior, re-ranking,
+  /// reason line), and the gaps give the second reason line. No market
+  /// skills and no meaning links are passed: a current skill has no market
+  /// rank (its order is the CV's) and links are for gaps only. With
+  /// [strengthenWeights] every current skill weighs the same. In such a
+  /// result `gapSkills` are the current skills an opportunity works on,
+  /// `currentSkills` the gaps it also covers, `skillGaps` the current
+  /// skills considered and `uncoveredGaps` the current skills nothing
+  /// works on.
+  static Map<String, dynamic> strengthenInput(Map<String, dynamic> analysis) =>
+      {
+        'careerGoalId': analysis['careerGoalId']?.toString().trim() ?? '',
+        'skillGaps': ContentBasedRecommender.currentSkillsOf(analysis),
+        'currentSkills': ContentBasedRecommender.skillGapsOf(analysis),
+      };
+
+  /// The weights for [strengthenInput]: equal weights for every skill.
+  static const RankingWeights strengthenWeights =
+      RankingWeights(demandDecay: 1);
 
   /// [experienceLevel] is the level from the user's profile ("No
   /// Experience", "Beginner", "Intermediate", "Advanced"). Null or any

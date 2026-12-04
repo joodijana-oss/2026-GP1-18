@@ -7,6 +7,53 @@ import '../../theme/app_colors.dart';
 class OpportunityLabels {
   OpportunityLabels._();
 
+  /// True only once a check on held-out labels shows that "Strengthen my
+  /// skills" returns opportunities that build on a skill the user has (not
+  /// only ones that teach it again). Until then the neutral wording below
+  /// shows. Not proven yet: the check needs graded "builds on" labels.
+  static const bool buildsOnProven = false;
+
+  /// Reason line for the user's skill gaps, on the cards and the details
+  /// page.
+  static const String coversGapsLabel = 'Covers your skill gaps: ';
+
+  /// Reason line for the user's current skills, on the cards and the
+  /// details page.
+  static String get buildsOnLabel =>
+      buildsOnProven ? 'Builds on your skills: ' : 'Related to your skills: ';
+
+  /// Results subtitle for "Strengthen my skills".
+  static String get strengthenSubtitle => buildsOnProven
+      ? 'Opportunities that build on the skills you already have.'
+      : 'Opportunities related to the skills you already have.';
+
+  /// The note on the details page's Skills card for "Strengthen my skills".
+  static String get strengthenSkillsNote => buildsOnProven
+      ? 'Highlighted skills build on what you know'
+      : 'Highlighted skills match what you know';
+
+  /// Empty results for "Close my skill gaps" when "Strengthen my skills"
+  /// has some.
+  static String get strengthenInsteadText => buildsOnProven
+      ? 'We keep adding new ones. For now, tap Change and choose Strengthen my skills to build on what you know.'
+      : 'We keep adding new ones. For now, tap Change and choose Strengthen my skills.';
+
+  /// No skill gaps in the analysis, and "Strengthen my skills" has some.
+  static String get tryStrengthenText => buildsOnProven
+      ? 'Tap Change and choose Strengthen my skills to build on what you know.'
+      : 'Tap Change and choose Strengthen my skills.';
+
+  /// Title of the empty results for "Strengthen my skills".
+  static String get strengthenNothingTitle => buildsOnProven
+      ? 'No opportunity builds on your skills yet'
+      : 'No opportunity is related to your skills yet';
+
+  /// The summary note for "Strengthen my skills": no opportunity works on
+  /// [names].
+  static String strengthenNoteText(String names) => buildsOnProven
+      ? 'No opportunity in our catalog builds on $names yet.'
+      : 'No opportunity in our catalog is related to $names yet.';
+
   static const List<String> _months = [
     'Jan',
     'Feb',

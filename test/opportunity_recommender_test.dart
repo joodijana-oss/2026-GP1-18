@@ -1142,4 +1142,195 @@ void main() {
       expect(watch.elapsedMilliseconds, lessThan(150));
     });
   });
+
+  // "Strengthen my skills" ranks with recommend() unchanged, with the two
+  // skill lists swapped and equal weights. The screen lists only the
+  // opportunities that work on the chosen skills.
+  group('strengthen my skills and listed items', () {
+    const strengthen = OpportunityRecommender(
+      weights: OpportunityRecommender.strengthenWeights,
+    );
+
+    OpportunityRecommendations recommendStrengthen(
+      List<Opportunity> list,
+      Map<String, dynamic> data,
+    ) =>
+        strengthen.recommend(
+          analysis: OpportunityRecommender.strengthenInput(data),
+          opportunities: list,
+          now: today,
+        );
+
+    // Python and Excel are the current skills, SQL and Power BI the gaps.
+    List<Opportunity> catalogue() => [
+          ...fillers(10),
+          opp('python',
+              title: 'Python for Data Analysis', paths: ['data_analyst']),
+          opp('excel_sql',
+              title: 'Excel and SQL Basics', type: 'Bootcamp',
+              source: 'tuwaiq'),
+          opp('sql', title: 'SQL Fundamentals', paths: ['data_analyst']),
+          opp('goal_only',
+              title: 'Career Day', type: 'Meetup', source: 'tuwaiq',
+              paths: ['data_analyst']),
+        ];
+
+    test('strengthenInput swaps the two lists and adds nothing else', () {
+      final input = OpportunityRecommender.strengthenInput({
+        'careerGoalId': ' data_analyst ',
+        'skillGaps': ['SQL', 'Power BI'],
+        'currentSkills': ['Python', ' Excel ', 'Python'],
+        'targetSkills': ['SQL'],
+        'gapLinks': const [],
+      });
+      expect(input, {
+        'careerGoalId': 'data_analyst',
+        'skillGaps': ['Python', 'Excel'],
+        'currentSkills': ['SQL', 'Power BI'],
+      });
+      expect(OpportunityRecommender.strengthenWeights.demandDecay, 1);
+    });
+
+    test('only opportunities that work on a current skill are listed, and '
+        'the reasons name current skills first and gaps second', () {
+      final recs = recommendStrengthen(catalogue(), analysis());
+      expect(ids(recs.listed), unorderedEquals(['python', 'excel_sql']));
+      for (final m in recs.listed) {
+        expect(m.gapSkills, isNotEmpty);
+        expect(['Python', 'Excel'], containsAll(m.gapSkills));
+        for (final other in m.currentSkills) {
+          expect(['SQL', 'Power BI'], contains(other));
+          expect(m.gapSkills, isNot(contains(other)));
+        }
+      }
+      final excel =
+          recs.listed.firstWhere((m) => m.opportunity.id == 'excel_sql');
+      expect(excel.gapSkills, ['Excel']);
+      expect(excel.currentSkills, ['SQL']);
+      // The skills considered and the skills nothing works on.
+      expect(recs.skillGaps, ['Python', 'Excel']);
+      expect(recs.uncoveredGaps, isEmpty);
+      final none = recommendStrengthen(
+          catalogue(), analysis(current: ['Python', 'Kafka']));
+      expect(none.uncoveredGaps, ['Kafka']);
+    });
+
+    test('every current skill weighs the same: their order does not change '
+        'what is listed', () {
+      final list = catalogue();
+      final forward = recommendStrengthen(list, analysis());
+      final reversed =
+          recommendStrengthen(list, analysis(current: ['Excel', 'Python']));
+      expect(ids(reversed.listed), unorderedEquals(ids(forward.listed)));
+    });
+
+    // Two courses that differ only in their skill. With equal weights they
+    // tie and keep the title order; with the gap mode's falling weights the
+    // first skill of the CV would come first.
+    test('every current skill weighs the same: the CV order does not change '
+        'the ranking order', () {
+      final list = [
+        ...fillers(30),
+        opp('kubernetes', title: 'Kubernetes Basics'),
+        opp('terraform', title: 'Terraform Basics'),
+      ];
+      OpportunityRecommendations rank(
+        List<String> current, {
+        required OpportunityRecommender using,
+      }) =>
+          using.recommend(
+            analysis: OpportunityRecommender.strengthenInput(
+                analysis(gaps: ['SQL'], current: current)),
+            opportunities: list,
+            now: today,
+            experienceLevel: 'Beginner',
+          );
+
+      final cvOrder = rank(['Terraform', 'Kubernetes'], using: strengthen);
+      expect(ids(cvOrder.listed), ['kubernetes', 'terraform']);
+      expect(cvOrder.listed[0].score, cvOrder.listed[1].score);
+      final reversed = rank(['Kubernetes', 'Terraform'], using: strengthen);
+      expect(ids(reversed.listed), ['kubernetes', 'terraform']);
+
+      // The same input with the gap mode's weights follows the CV order, so
+      // this case shows which weights were used.
+      final falling = rank(['Terraform', 'Kubernetes'],
+          using: const OpportunityRecommender());
+      expect(ids(falling.listed), ['terraform', 'kubernetes']);
+    });
+
+    test('recommendInBackground gives the same strengthen list', () async {
+      final list = catalogue();
+      final input = OpportunityRecommender.strengthenInput(analysis());
+      final background = await strengthen.recommendInBackground(
+          analysis: input, opportunities: list, now: today);
+      final direct = strengthen.recommend(
+          analysis: input, opportunities: List.of(list), now: today);
+      expect(ids(background.listed), ids(direct.listed));
+      expect(background.listed.map((m) => m.score),
+          direct.listed.map((m) => m.score));
+    });
+
+    for (final mode in ['close my skill gaps', 'strengthen my skills']) {
+      OpportunityRecommendations run() => mode == 'close my skill gaps'
+          ? recommend(catalogue())
+          : recommendStrengthen(catalogue(), analysis());
+
+      test('$mode: listed, then the goal-only items, is matched', () {
+        final recs = run();
+        final goalOnly =
+            recs.matched.where((m) => m.gapSkills.isEmpty).toList();
+        expect(goalOnly, isNotEmpty);
+        expect(ids([...recs.listed, ...goalOnly]), ids(recs.matched));
+        expect(recs.listed.every((m) => m.gapSkills.isNotEmpty), isTrue);
+      });
+
+      test('$mode: filterListed is filter without the goal-only tail', () {
+        final recs = run();
+        for (final (type, source) in [
+          (null, null),
+          ('Bootcamp', null),
+          ('Meetup', null),
+          (null, 'Tuwaiq Academy'),
+          (null, 'Coursera'),
+          ('Course', 'Coursera'),
+        ]) {
+          final all = recs.filter(type: type, source: source);
+          final listed = recs.filterListed(type: type, source: source);
+          expect(ids(listed),
+              ids(all.where((m) => m.gapSkills.isNotEmpty).toList()),
+              reason: '$type $source');
+          expect(ids(all).take(listed.length), ids(listed));
+        }
+      });
+
+      test('$mode: the chips come from the listed items only', () {
+        final recs = run();
+        expect(recs.types, contains('Meetup'));
+        expect(recs.listedTypes, isNot(contains('Meetup')));
+        bool listedType(String t) =>
+            recs.listed.any((m) => m.opportunity.type == t);
+        bool listedSource(String s) =>
+            recs.listed.any((m) => m.opportunity.sourceLabel == s);
+        expect(recs.listedTypes, recs.types.where(listedType).toList());
+        expect(recs.listedSources, recs.sources.where(listedSource).toList());
+      });
+    }
+
+    test('built with the public constructor, listed drops the goal-only '
+        'items too', () {
+      final recs = recommend(catalogue());
+      final plain = OpportunityRecommendations(
+        careerGoalId: recs.careerGoalId,
+        skillGaps: recs.skillGaps,
+        matched: recs.matched,
+        closedHidden: recs.closedHidden,
+      );
+      expect(ids(plain.listed), ids(recs.listed));
+      final coursera = recs.listed
+          .where((m) => m.opportunity.sourceLabel == 'Coursera')
+          .toList();
+      expect(ids(plain.filterListed(source: 'Coursera')), ids(coursera));
+    });
+  });
 }
