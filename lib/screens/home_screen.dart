@@ -1247,7 +1247,7 @@ class _HomeScreenState extends State<HomeScreen>
       ),
       QuickActionItem(
         title: 'Improve CV',
-        icon: Icons.edit_document,
+        icon: CVImprovementScreen.icon,
         destination: (_) => const CVImprovementScreen(),
       ),
       QuickActionItem(

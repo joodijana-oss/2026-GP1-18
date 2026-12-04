@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:masra/features/career_comparator/career_comparator_screen.dart';
+import 'package:masra/features/cv_improvement/cv_improvement_screen.dart';
 import 'package:masra/features/heatmap/heatmap_screen.dart';
 import 'package:masra/features/job_match/job_match_screen.dart';
 import 'package:masra/features/learning_roadmap/learning_roadmap_screen.dart';
@@ -16,10 +17,10 @@ import 'package:masra/widgets/feature_placeholder.dart';
 // Each feature has one icon everywhere it is shown: its Explore card, its
 // Coming soon page, the Home quick action, the Home journey stage and the
 // Saudi Market Insight card. AI Career Analysis also keeps its icon on its
-// own page and wherever another screen sends the user to it. Explore, Home,
-// the Coming soon pages and the Update Your Results dialog are pumped
-// without a Firebase app; the other screens need one, so their source is
-// checked.
+// own page and wherever another screen sends the user to it, and CV
+// Improvement Assistant keeps its icon on its own page. Explore, Home,
+// the Coming soon pages and the outdated-results dialog are pumped without
+// a Firebase app; the other screens need one, so their source is checked.
 
 /// The source of the method that starts with [signature] in [path], up to
 /// the first line that is only "  }".
@@ -31,6 +32,27 @@ String _method(String path, String signature) {
   return source.substring(start, end);
 }
 
+/// Checks that [source] has an Icon whose glyph is [glyph], in tealText at
+/// [size]. Only that Icon's own arguments count, in any order and spacing.
+void _expectTealIcon(
+  String source,
+  String glyph,
+  int size, {
+  required String reason,
+}) {
+  final icon = RegExp(
+    r'\bIcon\(\s*' +
+        RegExp.escape(glyph) +
+        r'\s*,((?:[^()]|\([^()]*\))*)\)',
+  ).firstMatch(source);
+  expect(icon, isNotNull, reason: '$reason: no Icon($glyph, ...)');
+  final arguments = icon![1]!;
+  expect(arguments, matches(RegExp(r'\bcolor:\s*AppColors\.tealText\b')),
+      reason: reason);
+  expect(arguments, matches(RegExp(r'\bsize:\s*' '$size' r'\b')),
+      reason: reason);
+}
+
 /// The icon each Explore card shows.
 const _exploreIcons = {
   'AI Career Analysis': Icons.document_scanner_outlined,
@@ -39,7 +61,7 @@ const _exploreIcons = {
   'Certification Recommender': Icons.workspace_premium_outlined,
   'Opportunity Radar': Icons.track_changes_rounded,
   'Smart Project Discovery': Icons.code_rounded,
-  'CV Improvement Assistant': Icons.edit_document,
+  'CV Improvement Assistant': CVImprovementScreen.icon,
   'Job Match': Icons.work_outline_rounded,
   'AI Mock Interview Simulator': Icons.chat_bubble_outline_rounded,
   'Job Demand Heatmap': Icons.map_outlined,
@@ -138,7 +160,7 @@ void main() {
     );
   });
 
-  testWidgets('the Update Your Results dialog shows AI Career Analysis\'s '
+  testWidgets('the outdated-results dialog shows AI Career Analysis\'s '
       'icon', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -195,5 +217,58 @@ void main() {
         expect(source, isNot(contains(other)), reason: reason);
       }
     }
+  });
+
+  test('CV Improvement Assistant\'s icon is a page with a magnifying glass, '
+      'used by no other feature', () {
+    // The feature reviews the CV and never edits it, so no pencil
+    expect(CVImprovementScreen.icon, Icons.find_in_page_outlined);
+    expect(CVImprovementScreen.icon, isNot(Icons.edit_document));
+    expect(CVImprovementScreen.icon, isNot(Icons.document_scanner_outlined));
+    expect(
+      _exploreIcons.values.where((icon) => icon == CVImprovementScreen.icon),
+      hasLength(1),
+    );
+  });
+
+  test('CV Improvement Assistant\'s own page shows its icon, and the '
+      '"Your CV stays unchanged" note shows the info icon', () {
+    const cvImprovement =
+        'lib/features/cv_improvement/cv_improvement_screen.dart';
+
+    // The hero and the icon while the CV is reviewed: only the glyph
+    // changed, each keeps its size
+    for (final (method, size) in [
+      ('Widget _buildHeroSection(', 30),
+      ('Widget _buildReviewingIcon(', 34),
+    ]) {
+      final source = _method(cvImprovement, method);
+      expect(
+        'CVImprovementScreen.icon'.allMatches(source).length,
+        1,
+        reason: method,
+      );
+      _expectTealIcon(source, 'CVImprovementScreen.icon', size,
+          reason: method);
+    }
+
+    // No pencil icon is left anywhere in the app
+    final dartFiles = Directory('lib')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.dart'));
+    for (final file in dartFiles) {
+      expect(
+        file.readAsStringSync(),
+        isNot(contains('Icons.edit_document')),
+        reason: file.path,
+      );
+    }
+
+    // The app's note glyph, with the badge's colour and size unchanged
+    final badge = _method(cvImprovement, 'class _SuggestionsOnlyBadge');
+    expect(badge, isNot(contains('lock_outline_rounded')));
+    _expectTealIcon(badge, 'Icons.info_outline_rounded', 14,
+        reason: '_SuggestionsOnlyBadge');
   });
 }

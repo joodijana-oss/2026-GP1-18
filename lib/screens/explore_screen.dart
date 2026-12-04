@@ -98,7 +98,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       title: 'CV Improvement Assistant',
       description: 'Optimize your CV with AI',
       category: 'PREPARE FOR JOBS',
-      icon: Icons.edit_document,
+      icon: CVImprovementScreen.icon,
       page: CVImprovementScreen(),
     ),
     const ExploreFeature(

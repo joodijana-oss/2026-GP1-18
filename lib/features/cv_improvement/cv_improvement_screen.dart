@@ -17,11 +17,16 @@ import '../../theme/app_text_styles.dart';
 // ATS-related areas and shows suggestions only.
 // The saved CV is never changed. Like the career analysis,
 // the latest review is saved and shown again until the user
-// replaces the CV in the profile, so Claude is not called again.
+// replaces the CV or changes the career goal in the profile,
+// so the AI model is not called again.
 // =========================================================
  
 class CVImprovementScreen extends StatefulWidget {
   const CVImprovementScreen({super.key});
+
+  /// The feature's icon on Explore, Home and this page: a page with a
+  /// magnifying glass, because the feature reviews the CV and never edits it.
+  static const IconData icon = Icons.find_in_page_outlined;
  
   @override
   State<CVImprovementScreen> createState() => _CVImprovementScreenState();
@@ -181,7 +186,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
       if (!mounted) return;
       setState(() => _reviewStep = 1);
  
-      // 2) ATS review by Claude
+      // 2) ATS review by the AI model
       final results = await _claudeService.improveCv(
         cvText: _cvText!,
         careerName: careerName,
@@ -507,7 +512,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
                       boxShadow: AppShadows.iconTile,
                     ),
                     child: Icon(
-                      Icons.edit_document,
+                      CVImprovementScreen.icon,
                       color: AppColors.tealText,
                       size: 30,
                     ),
@@ -714,7 +719,7 @@ class _CVImprovementScreenState extends State<CVImprovementScreen>
           borderRadius: BorderRadius.circular(AppRadii.large),
         ),
         child: Icon(
-          Icons.edit_document,
+          CVImprovementScreen.icon,
           color: AppColors.tealText,
           size: 34,
         ),
@@ -1095,7 +1100,7 @@ class _SuggestionsOnlyBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            Icons.lock_outline_rounded,
+            Icons.info_outline_rounded,
             color: AppColors.tealText,
             size: 14,
           ),
