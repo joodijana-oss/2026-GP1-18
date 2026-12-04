@@ -159,13 +159,88 @@ class CvValidator {
         return _PdfContent(pageCount, '');
       }
 
-      final text = PdfTextExtractor(document).extractText().trim();
-      return _PdfContent(pageCount, text);
+      final plain = PdfTextExtractor(document).extractText().trim();
+      // Closed before the layout reading opens its own copy, so a large PDF
+      // is never held in memory twice.
+      document.dispose();
+      document = null;
+      return _PdfContent(pageCount, _withLayoutBreaks(plain, bytes));
     } catch (_) {
       return null;
     } finally {
       document?.dispose();
     }
+  }
+
+  // The plain reading keeps the PDF's own order and spaces, but starts a new
+  // line only where the PDF says "next line". Many PDFs place each line by
+  // its position instead, and then the lines run together ("SkillsHTML5"),
+  // so a skill written in the CV can't be found in the text. The layout
+  // reading sees those lines, but runs table cells together. So the plain
+  // text is kept and the layout reading only adds what it lacks. If the
+  // layout reading fails or holds different characters, the plain text is
+  // used as it is.
+  static String _withLayoutBreaks(String plain, Uint8List bytes) {
+    PdfDocument? document;
+    try {
+      document = PdfDocument(inputBytes: bytes);
+      final layout =
+          PdfTextExtractor(document).extractText(layoutText: true).trim();
+      return mergeWhitespace(plain, layout) ?? plain;
+    } catch (_) {
+      return plain;
+    } finally {
+      document?.dispose();
+    }
+  }
+
+  static final RegExp _whitespace = RegExp(r'\s');
+  static final RegExp _spaceInLine = RegExp(r'[^\S\r\n]');
+
+  // Walks both readings together and returns [plain] with a line break added
+  // wherever [layout] has one and [plain] has none. Only whitespace is ever
+  // added, so the text keeps exactly the characters of [plain]. Returns null
+  // when the two readings differ in anything but whitespace.
+  @visibleForTesting
+  static String? mergeWhitespace(String plain, String layout) {
+    // When the PDF writes space characters, the layout reading's extra spaces
+    // come from letter spacing or joined script, not from gaps between words,
+    // so only its line breaks are added. When the PDF writes none (as TeX
+    // output often does), the layout spaces are the only word breaks there.
+    final keepPlainSpaces = plain.contains(_spaceInLine);
+    final out = StringBuffer();
+    var i = 0;
+    var j = 0;
+    while (i < plain.length || j < layout.length) {
+      final plainGap = StringBuffer();
+      while (i < plain.length && _whitespace.hasMatch(plain[i])) {
+        plainGap.write(plain[i++]);
+      }
+      final layoutGap = StringBuffer();
+      while (j < layout.length && _whitespace.hasMatch(layout[j])) {
+        layoutGap.write(layout[j++]);
+      }
+      final a = plainGap.toString();
+      final b = layoutGap.toString();
+      if (a.contains('\n')) {
+        out.write(a);
+      } else if (b.contains('\n')) {
+        // Written the way the plain reading writes its own line breaks
+        out.write('\r\n');
+      } else if (a.isNotEmpty || keepPlainSpaces) {
+        out.write(a);
+      } else {
+        out.write(b);
+      }
+      if (i < plain.length && j < layout.length) {
+        if (plain[i] != layout[j]) return null;
+        out.write(plain[i++]);
+        j++;
+      } else if (i < plain.length || j < layout.length) {
+        return null;
+      }
+    }
+    return out.toString();
   }
 
   // e.g. "820 KB", "1.4 MB"
