@@ -20,6 +20,8 @@ import '../utils/cv_validator.dart';
 
 import '../utils/validators.dart';
 
+import '../services/saved_results.dart';
+
 import '../services/user_service.dart';
 
 import '../theme/app_colors.dart';
@@ -114,7 +116,7 @@ class _ProfileScreenState extends State<ProfileScreen>
 
 
 
-  // users/{uid}/analysis/latest (null = no analysis yet)
+  // users/{uid}/analysis/latest (null = no analysis of the current CV)
 
   Map<String, dynamic>? _analysis;
 
@@ -250,7 +252,10 @@ class _ProfileScreenState extends State<ProfileScreen>
 
         _user = user ?? {};
 
-        _analysis = analysis;
+        // Only an analysis made from the current CV is shown. One made from
+        // an older CV has that CV's skills, so the sections stay empty.
+        _analysis =
+            SavedResults.belongsToCurrentCv(analysis, user) ? analysis : null;
 
         _isLoading = false;
 
@@ -1189,13 +1194,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           _infoRow(Icons.auto_awesome_rounded, 'Career Goal',
 
               _careerGoalLabel,
-              onEdit: () => _editDropdownField(
-                    fieldKey: 'careerGoalId',
-                    label: 'Career Goal',
-                    hint: 'Select your career goal',
-                    icon: Icons.flag_outlined,
-                    options: ProfileOptions.careerGoals,
-                  )),
+              onEdit: _editCareerGoal),
 
           _infoRow(Icons.trending_up_rounded, 'Current Experience Level',
 
@@ -2050,9 +2049,11 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   // ============================================================
 
-  // REPLACE CV (backlog: PDF only, old CV stays if anything fails,
+  // REPLACE CV (backlog: PDF only, old CV stays if anything fails).
 
-  // analysis sections are NOT changed until a new analysis)
+  // The results made from the old CV are removed with it, so the
+
+  // analysis sections are empty until a new analysis.
 
   // ============================================================
 
@@ -2109,31 +2110,27 @@ class _ProfileScreenState extends State<ProfileScreen>
 
 
 
-      // Saves name + date + text together. If it fails, the old CV stays.
+      // Saves name + date + text and removes the old CV's results, all
+      // together. If it fails, the old CV and its results stay.
+      // cleared = a saved analysis or CV review was removed.
 
-      // Is there a saved analysis that is about to become outdated?
-      // (A failed check must not stop the CV from being replaced.)
-      var hadAnalysis = false;
-      try {
-        hadAnalysis = (await _userService.getLatestAnalysis()) != null;
-      } catch (e) {
-        debugPrint('CHECK ANALYSIS ERROR: $e');
-      }
-
-      await _userService.saveCv(fileName: file.name, text: result.text!);
-
+      final cleared = await _userService.replaceCv(
+        fileName: file.name,
+        text: result.text!,
+        // Saved after the time limit, when the user was already told it
+        // failed: show it now, if this page is still open.
+        whenLate: (removed) {
+          if (mounted) _showReplacedCv(removed);
+        },
+      );
 
 
-      await _loadProfile();
 
-      _showMessage('Your CV has been replaced successfully.');
+      // Left Profile while saving: the next visit shows the new CV
 
-      // The old analysis and CV review belong to the old CV: offer to run
-      // AI Career Analysis again.
-      if (hadAnalysis && mounted) {
-        await showAnalysisUpdatePrompt(context);
-        if (mounted) await _loadProfile();
-      }
+      if (!mounted) return;
+
+      await _showReplacedCv(cleared);
 
     } catch (e) {
 
@@ -2142,6 +2139,10 @@ class _ProfileScreenState extends State<ProfileScreen>
       _showMessage('Could not replace your CV. Please try again.',
 
           isError: true);
+
+      // The result of a save that timed out is not known: show what is
+      // saved now.
+      if (mounted) _loadProfile(silent: true);
 
     } finally {
 
@@ -2156,6 +2157,38 @@ class _ProfileScreenState extends State<ProfileScreen>
       }
 
     }
+
+  }
+
+
+
+  // The new CV is saved: show it in place, then say what was removed.
+
+  Future<void> _showReplacedCv(bool cleared) async {
+
+    await _loadProfile(silent: true);
+
+    if (!mounted) return;
+
+    // The analysis and CV review made from the old CV were removed: say
+    // so and offer to run AI Career Analysis.
+    var wentToAnalysis = false;
+
+    if (cleared) {
+      wentToAnalysis = await showAnalysisUpdatePrompt(
+        context,
+        reason: AnalysisUpdateReason.newCv,
+      );
+      if (!mounted) return;
+    }
+
+    // After the dialog, which would hide it. Not needed when the user
+    // went to AI Career Analysis.
+    if (!wentToAnalysis) {
+      _showMessage('Your CV has been replaced successfully.');
+    }
+
+    if (cleared) await _loadProfile(silent: true);
 
   }
 
@@ -2735,10 +2768,12 @@ class _ProfileScreenState extends State<ProfileScreen>
   // Bottom sheet with one field + Cancel / Save.
   // On success the page shows the new value; on error the old value stays.
   // buildUpdate = fields saved with updateUser (Firestore).
-  // customSave = any other save (Email). It returns the SnackBar to show
-  // after closing the sheet, or null to keep the sheet open (field error).
+  // customSave = any other save (Email, Career Goal). It returns the
+  // SnackBar to show after closing the sheet, or null to keep the sheet
+  // open (field error).
   // canSave = Save stays disabled while it returns false; fields call
   // setSheetState on change so it updates live.
+  // showResult = false: the caller shows the SnackBar itself (Career Goal).
   Future<void> _showEditSheet({
     required String label,
     required Widget Function(BuildContext sheetContext, StateSetter setSheetState)
@@ -2746,6 +2781,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     Map<String, dynamic> Function()? buildUpdate,
     Future<_EditResult?> Function(StateSetter setSheetState)? customSave,
     bool Function()? canSave,
+    bool showResult = true,
   }) async {
     final formKey = GlobalKey<FormState>();
     var isSaving = false;
@@ -2779,7 +2815,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 if (custom == null) {
                   setSheetState(() => isSaving = false);
                 } else {
-                  Navigator.pop(sheetContext, custom);
+                  closeEditSheet(sheetContext, custom);
                 }
                 return;
               }
@@ -2793,7 +2829,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                     .timeout(const Duration(seconds: 10));
                 savedUpdate = update;
                 if (sheetContext.mounted) {
-                  Navigator.pop(sheetContext, (
+                  closeEditSheet(sheetContext, (
                     message: '$label updated successfully.',
                     isError: false,
                     duration: null,
@@ -2805,7 +2841,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                 savedOffline = true;
                 savedUpdate = update;
                 if (sheetContext.mounted) {
-                  Navigator.pop(sheetContext, (
+                  closeEditSheet(sheetContext, (
                     message: "You're offline. Your change will be saved "
                         "when you're back online.",
                     isError: false,
@@ -2815,7 +2851,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               } catch (e) {
                 debugPrint('PROFILE FIELD UPDATE ERROR: $e');
                 if (sheetContext.mounted) {
-                  Navigator.pop(sheetContext, (
+                  closeEditSheet(sheetContext, (
                     message: 'Could not save your changes. Please try again.',
                     isError: true,
                     duration: null,
@@ -2980,6 +3016,8 @@ class _ProfileScreenState extends State<ProfileScreen>
       setState(() => _user = {..._user, ...update});
       _loadProfile(silent: true);
     }
+
+    if (!showResult) return;
 
     _showFieldMessage(
       result.message,
@@ -3191,12 +3229,15 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   // University, Degree, Major, Career Goal, Experience Level.
   // options: saved value -> shown label (Career Goal saves the ID).
+  // save = saves the selected value itself instead of updateUser (Career
+  // Goal). It returns the SnackBar, and its caller shows it.
   Future<void> _editDropdownField({
     required String fieldKey,
     required String label,
     required String hint,
     required IconData icon,
     required Map<String, String> options,
+    Future<_EditResult?> Function(String selected)? save,
   }) async {
     final current = _user[fieldKey]?.toString();
     String? selected = options.containsKey(current) ? current : null;
@@ -3214,8 +3255,116 @@ class _ProfileScreenState extends State<ProfileScreen>
           onChanged: (value) => setSheetState(() => selected = value),
         ),
       ),
-      buildUpdate: () => {fieldKey: selected},
+      buildUpdate: save == null ? () => {fieldKey: selected} : null,
+      customSave: save == null ? null : (_) => save(selected!),
+      showResult: save == null,
     );
+  }
+
+  // Career Goal: the results made for the old goal are removed in the same
+  // save (UserService.changeCareerGoal). The save needs the server, so
+  // offline it shows an error and the old goal stays.
+  Future<void> _editCareerGoal() async {
+    const label = 'Career Goal';
+    const savedMessage = '$label updated successfully.';
+
+    String? savedId;
+    var cleared = false;
+    var failed = false;
+
+    // The new goal is saved: show it, then say what was removed. Also runs
+    // for a save that was still made after the time limit.
+    Future<void> showSaved(String id, bool removed) async {
+      setState(() => _user = {..._user, 'careerGoalId': id});
+
+      // Results made for the old goal were removed: say so and offer to run
+      // AI Career Analysis.
+      var wentToAnalysis = false;
+      if (removed) {
+        wentToAnalysis = await showAnalysisUpdatePrompt(
+          context,
+          reason: AnalysisUpdateReason.newCareerGoal,
+        );
+        if (!mounted) return;
+      }
+
+      // After the dialog, which would hide it. Not needed when the user
+      // went to AI Career Analysis.
+      if (!wentToAnalysis) _showFieldMessage(savedMessage);
+
+      _loadProfile(silent: true);
+    }
+
+    Future<_EditResult> saveGoal(String selected) async {
+      try {
+        // The same goal again: nothing to save and nothing to remove
+        if (!SavedResults.sameCareerGoal(_user['careerGoalId'], selected)) {
+          cleared = await _userService.changeCareerGoal(
+            selected,
+            // Saved after the time limit, when the user was already told
+            // it failed: show it now, if this page is still open.
+            whenLate: (removed) {
+              if (mounted) showSaved(selected, removed);
+            },
+          );
+          savedId = selected;
+        }
+
+        return (message: savedMessage, isError: false, duration: null);
+      } catch (e) {
+        debugPrint('CHANGE CAREER GOAL ERROR: $e');
+        failed = true;
+
+        final offline = e is TimeoutException ||
+            (e is FirebaseException &&
+                (e.code == 'unavailable' || e.code == 'deadline-exceeded'));
+
+        return (
+          message: offline
+              ? 'No internet connection. Please try again.'
+              : 'Could not save your changes. Please try again.',
+          isError: true,
+          duration: null,
+        );
+      }
+    }
+
+    // The running save. The sheet can be swiped away while it runs, so its
+    // result is taken from here, not from how the sheet closed.
+    Future<_EditResult>? saving;
+
+    await _editDropdownField(
+      fieldKey: 'careerGoalId',
+      label: label,
+      hint: 'Select your career goal',
+      icon: Icons.flag_outlined,
+      options: ProfileOptions.careerGoals,
+      save: (selected) => saving = saveGoal(selected),
+    );
+
+    // Closed without saving
+    final running = saving;
+    if (running == null) return;
+
+    final result = await running;
+    if (!mounted) return;
+
+    final id = savedId;
+    if (id != null) {
+      await showSaved(id, cleared);
+      return;
+    }
+
+    // The same goal again, or the save failed
+    _showFieldMessage(
+      result.message,
+      isError: result.isError,
+      duration: result.duration,
+    );
+
+    // The result of a save that timed out is not known: show what is
+    // saved now.
+    if (failed) _loadProfile(silent: true);
   }
 
   Future<void> _editGraduationStatus() async {
@@ -3811,3 +3960,18 @@ class _ProfileScreenState extends State<ProfileScreen>
 
 // What an edit sheet shows after closing (SnackBar text, style, how long)
 typedef _EditResult = ({String message, bool isError, Duration? duration});
+
+// Closes the edit sheet of sheetContext with the save's result. A menu or
+// dialog opened over the sheet while it saved is closed first, so the
+// result goes to the sheet. A sheet already swiped away is left alone.
+@visibleForTesting
+void closeEditSheet(BuildContext sheetContext, Object? result) {
+  if (!sheetContext.mounted) return;
+
+  final sheetRoute = ModalRoute.of(sheetContext);
+  if (sheetRoute == null || !sheetRoute.isActive) return;
+
+  Navigator.of(sheetContext)
+    ..popUntil((route) => route == sheetRoute)
+    ..pop(result);
+}

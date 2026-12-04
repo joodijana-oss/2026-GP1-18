@@ -43,6 +43,10 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
   String? _cvFileName;
   String? _errorMessage;
 
+  // When the CV in _cvText was uploaded. Saved with the analysis, so an
+  // analysis of a CV that has been replaced since is not saved.
+  Object? _cvUploadedAt;
+
   late final AnimationController _iconController;
 
   List<String> _strengths = [];
@@ -89,6 +93,7 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
 
       setState(() {
         _cvText = cvText;
+        _cvUploadedAt = cvData is Map ? cvData['uploadedAt'] : null;
 
         if (cvData is Map && cvData['fileName'] != null) {
           _cvFileName = cvData['fileName'].toString();
@@ -244,12 +249,18 @@ class _CareerAnalysisScreenState extends State<CareerAnalysisScreen>
   /// when the database refuses them (its rules may list the allowed
   /// fields) the analysis is saved once more without them: the user keeps
   /// the result ([CareerAnalysisPipeline.saveWithFallback]).
+  ///
+  /// When the CV or the career goal changed while the analysis was running,
+  /// the save throws [OutdatedResultsException] and nothing is saved.
   Future<void> _saveAnalysis(
     Map<String, dynamic> analysis,
   ) {
     return CareerAnalysisPipeline.saveWithFallback(
       analysis,
-      save: _userService.saveLatestAnalysis,
+      save: (a) => _userService.saveLatestAnalysis(
+        a,
+        analyzedCvUploadedAt: _cvUploadedAt,
+      ),
       isRefusal: (error) =>
           error is FirebaseException && error.code == 'permission-denied',
     );

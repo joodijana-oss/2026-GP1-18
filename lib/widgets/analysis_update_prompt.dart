@@ -5,12 +5,38 @@ import '../theme/app_colors.dart';
 import '../theme/app_radii.dart';
 import '../theme/app_text_styles.dart';
 
-/// Shown after the user replaces the CV in the profile.
+/// Why the saved results were removed.
+enum AnalysisUpdateReason {
+  /// The CV was replaced in the profile.
+  newCv,
+
+  /// The career goal was changed in the profile.
+  newCareerGoal,
+}
+
+/// Shown after the user replaces the CV or changes the career goal in the
+/// profile, when saved results were removed because of it.
 ///
-/// The saved analysis, matches and CV review belong to the old CV. The main
+/// The analysis, matches and CV review belonged to the old CV or the old
+/// career goal, so they are gone. After a new CV the profile sections read
+/// from the CV are gone too; after a new career goal they are kept. The main
 /// button opens AI Career Analysis (the user starts the analysis there). The
 /// CV review is made again only from CV Improvement Assistant.
-Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
+///
+/// Returns true when the user went to AI Career Analysis, and false for
+/// Later (also Back or a tap outside the dialog).
+Future<bool> showAnalysisUpdatePrompt(
+  BuildContext context, {
+  AnalysisUpdateReason reason = AnalysisUpdateReason.newCv,
+}) async {
+  // One title for both cases; the message says what was removed and why.
+  final message = switch (reason) {
+    AnalysisUpdateReason.newCv =>
+      'Results and profile sections from the old CV were removed. Run AI Career Analysis. It fills them from your new CV. Then use CV Improvement Assistant.',
+    AnalysisUpdateReason.newCareerGoal =>
+      'Results based on the old career goal were removed. Profile sections from your CV are kept. Run AI Career Analysis. Then use CV Improvement Assistant.',
+  };
+
   final runNow = await showDialog<bool>(
     context: context,
     builder: (dialogContext) {
@@ -28,7 +54,7 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
           size: 32,
         ),
         title: Text(
-          'Update Your Results',
+          'Results Removed',
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.navyText,
@@ -37,7 +63,7 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
           ),
         ),
         content: Text(
-          'Your new CV is saved. Your results were based on your old CV, so run AI Career Analysis again. Then start a new review in CV Improvement Assistant.',
+          message,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.secondaryText,
@@ -81,5 +107,7 @@ Future<void> showAnalysisUpdatePrompt(BuildContext context) async {
       context,
       MaterialPageRoute(builder: (_) => const CareerAnalysisScreen()),
     );
+    return true;
   }
+  return false;
 }

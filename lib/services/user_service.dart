@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../constants/profile_options.dart';
+import 'saved_results.dart';
  
 class UserService {
   // Firestore writes never fail while offline: they wait for the server.
@@ -157,6 +159,8 @@ class UserService {
   // CV
   // ---------------------------------------------------------
  
+  // First CV, saved in Profile Setup: there are no results to remove yet.
+  // Replacing the CV in the profile goes through replaceCv.
   Future<void> saveCv({
     required String fileName,
     required String text,
@@ -185,12 +189,159 @@ class UserService {
     await batch.commit().timeout(_writeTimeout);
   }
  
+  /// Saves a new CV and, in the same transaction, removes the results made
+  /// from the old one (the analysis with the profile data read from the CV,
+  /// and the CV review). Returns true when something was removed.
+  ///
+  /// A transaction needs the server: offline it fails and nothing changes.
+  /// [whenLate] runs if it is saved after the time limit, when the caller
+  /// was already told it failed ([waitForTransaction]).
+  Future<bool> replaceCv({
+    required String fileName,
+    required String text,
+    void Function(bool cleared)? whenLate,
+  }) {
+    final transaction = _db.runTransaction<bool>(
+      (tx) async {
+        final analysis = await tx.get(_latestAnalysisDoc);
+        final review = await tx.get(_latestCvReviewDoc);
+
+        final writes = SavedResults.cvReplaceWrites(
+          hasAnalysis: analysis.exists,
+          hasReview: review.exists,
+        );
+
+        // The database accepts only an update of the user document.
+        tx.update(_userDoc, {
+          'cv': {
+            'fileName': fileName,
+            'uploadedAt': FieldValue.serverTimestamp(),
+          },
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+
+        tx.set(_cvDoc, {
+          'text': text,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+
+        _applyResultWrites(tx, writes);
+
+        return writes.clearsResults;
+      },
+      timeout: _writeTimeout,
+    );
+
+    return waitForTransaction(
+      transaction,
+      limit: _transactionTimeLimit,
+      whenLate: whenLate,
+    );
+  }
+
   Future<String?> getCvText() async {
     final snapshot = await _cvDoc.get();
  
     return snapshot.data()?['text'] as String?;
   }
  
+  // ---------------------------------------------------------
+  // CAREER GOAL
+  // ---------------------------------------------------------
+
+  /// Saves a new career goal and, in the same transaction, removes the
+  /// results made for the old goal: the goal-based part of the analysis and
+  /// the CV review. The profile data read from the CV is kept. Returns true
+  /// when something was removed, and false (nothing written) when the goal
+  /// is the one already saved.
+  ///
+  /// A transaction needs the server: offline it fails and nothing changes.
+  /// [whenLate] runs if it is saved after the time limit, when the caller
+  /// was already told it failed ([waitForTransaction]).
+  Future<bool> changeCareerGoal(
+    String careerGoalId, {
+    void Function(bool cleared)? whenLate,
+  }) {
+    final transaction = _db.runTransaction<bool>(
+      (tx) async {
+        final user = await tx.get(_userDoc);
+        final analysis = await tx.get(_latestAnalysisDoc);
+        final review = await tx.get(_latestCvReviewDoc);
+
+        final writes = SavedResults.goalChangeWrites(
+          careerGoalId: careerGoalId,
+          user: user.data(),
+          analysis: analysis.data(),
+          hasReview: review.exists,
+        );
+
+        // The goal already saved: nothing to write
+        if (writes == null) return false;
+
+        // The database accepts only an update of the user document.
+        tx.update(_userDoc, {
+          'careerGoalId': careerGoalId,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+
+        _applyResultWrites(tx, writes);
+
+        return writes.clearsResults;
+      },
+      timeout: _writeTimeout,
+    );
+
+    return waitForTransaction(
+      transaction,
+      limit: _transactionTimeLimit,
+      whenLate: whenLate,
+    );
+  }
+
+  // ---------------------------------------------------------
+  // REMOVING OUTDATED RESULTS
+  // ---------------------------------------------------------
+
+  // How long replaceCv and changeCareerGoal wait for the server.
+  static const Duration _transactionTimeLimit = Duration(seconds: 20);
+
+  /// Waits up to [limit] for [transaction], then throws
+  /// [TimeoutException]. A transaction cannot be cancelled, so it may still
+  /// be saved after that: then [whenLate] gets its result. One that fails
+  /// late changed nothing, so nothing is reported.
+  static Future<T> waitForTransaction<T>(
+    Future<T> transaction, {
+    required Duration limit,
+    void Function(T result)? whenLate,
+  }) async {
+    try {
+      return await transaction.timeout(limit);
+    } on TimeoutException {
+      if (whenLate != null) {
+        unawaited(transaction.then(whenLate, onError: (_) {}));
+      }
+      rethrow;
+    }
+  }
+
+  // The ONLY code that removes saved results or cuts the analysis down to
+  // its CV data. It makes exactly the writes SavedResults worked out,
+  // inside the save's transaction.
+  void _applyResultWrites(Transaction tx, ResultWrites writes) {
+    final kept = writes.keptAnalysis;
+
+    // It replaces the whole document, so every other field is gone.
+    if (kept != null) {
+      tx.set(_latestAnalysisDoc, {
+        ...kept,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    }
+
+    if (writes.removeAnalysis) tx.delete(_latestAnalysisDoc);
+    if (writes.removeReview) tx.delete(_latestCvReviewDoc);
+  }
+
   // ---------------------------------------------------------
   // CAREER ANALYSIS
   // ---------------------------------------------------------
@@ -201,27 +352,27 @@ class UserService {
     return snapshot.data();
   }
  
+  /// [analyzedCvUploadedAt] is the upload time of the CV that was analysed.
+  /// The analysis keeps running after the user leaves its screen, so the CV
+  /// or the career goal may have changed since: then nothing is saved and
+  /// [OutdatedResultsException] is thrown.
   Future<void> saveLatestAnalysis(
-    Map<String, dynamic> analysis,
-  ) async {
+    Map<String, dynamic> analysis, {
+    Object? analyzedCvUploadedAt,
+  }) async {
     final userSnapshot = await _userDoc.get();
-    final userData = userSnapshot.data();
  
-    final cvData = userData?['cv'];
- 
-    Timestamp? cvUploadedAt;
- 
-    if (cvData is Map &&
-        cvData['uploadedAt'] is Timestamp) {
-      cvUploadedAt =
-          cvData['uploadedAt'] as Timestamp;
-    }
+    // With the time of the CV it was made from; null = outdated
+    final toSave = SavedResults.analysisToSave(
+      analysis,
+      user: userSnapshot.data(),
+      analyzedCvUploadedAt: analyzedCvUploadedAt,
+    );
+
+    if (toSave == null) throw const OutdatedResultsException();
  
     await _latestAnalysisDoc.set({
-      ...analysis,
- 
-      // نربط هذا التحليل بالـCV الحالي
-      'cvUploadedAt': cvUploadedAt,
+      ...toSave,
  
       // وقت تنفيذ التحليل
       'analyzedAt':
@@ -243,51 +394,15 @@ class UserService {
     final analysisSnapshot =
         await _latestAnalysisDoc.get();
  
-    final userData = userSnapshot.data();
-    final analysisData =
-        analysisSnapshot.data();
- 
-    if (userData == null ||
-        analysisData == null) {
-      return false;
-    }
- 
-    final cvData = userData['cv'];
- 
-    if (cvData is! Map) {
-      return false;
-    }
- 
-    final currentCvUploadedAt =
-        cvData['uploadedAt'];
- 
-    final analyzedCvUploadedAt =
-        analysisData['cvUploadedAt'];
- 
-    if (currentCvUploadedAt is! Timestamp ||
-        analyzedCvUploadedAt
-            is! Timestamp) {
-      return false;
-    }
- 
-    if (currentCvUploadedAt != analyzedCvUploadedAt) {
-      return false;
-    }
-
-    // The analysis was made for one career goal. If the user changed the
-    // goal in the profile, this saved analysis belongs to the old goal.
-    return _sameCareerGoal(
-      userData['careerGoalId'],
-      analysisData['careerGoalId'],
+    return SavedResults.isValidAnalysis(
+      analysisSnapshot.data(),
+      userSnapshot.data(),
     );
   }
 
   /// True when both career goal ids are filled and equal.
-  bool _sameCareerGoal(dynamic current, dynamic saved) {
-    final a = current?.toString().trim() ?? '';
-    final b = saved?.toString().trim() ?? '';
-    return a.isNotEmpty && a == b;
-  }
+  bool _sameCareerGoal(dynamic current, dynamic saved) =>
+      SavedResults.sameCareerGoal(current, saved);
  
   // ---------------------------------------------------------
   // GET ANALYSIS ONLY IF IT BELONGS TO CURRENT CV
@@ -368,8 +483,9 @@ class UserService {
     }).timeout(_writeTimeout);
   }
  
-  // Returns the saved review only if it belongs to the current CV.
-  // If the user replaced the CV in the profile, it returns null.
+  // Returns the review only if it belongs to the current CV and goal.
+  // A CV replace or goal change removes it; this check covers reviews
+  // saved before that.
   Future<Map<String, List<Map<String, dynamic>>>?>
       getValidLatestCvReview() async {
     final userSnapshot = await _userDoc.get();
@@ -431,4 +547,14 @@ class UserService {
     return areas;
   }
 }
- 
+
+/// Thrown by [UserService.saveLatestAnalysis] when the CV or the career goal
+/// changed while the analysis was running. Never shown to the user.
+class OutdatedResultsException implements Exception {
+  const OutdatedResultsException();
+
+  @override
+  String toString() =>
+      'OutdatedResultsException: the CV or the career goal changed while '
+      'the analysis was running.';
+}
