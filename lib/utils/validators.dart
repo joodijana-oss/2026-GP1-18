@@ -2,8 +2,13 @@
 // SHARED FORM VALIDATORS
 // Same rules and messages on every form (Sign Up, Log In,
 // Forgot / Reset Password, Profile edit sheets).
+// A new email address (Sign Up, Change Email) is also checked for
+// a misspelt mail provider domain; the address of an existing
+// account (Log In, Forgot Password) is checked for format only.
 // Each returns the error message, or null when the value is valid.
 // ============================================================
+
+import 'email_domain_check.dart';
 
 export 'password_validator.dart';
 
@@ -11,6 +16,14 @@ class Validators {
   Validators._();
 
   static const String emailHint = 'name@example.com';
+
+  /// The error for an address that is not in email format.
+  static const String invalidEmailMessage = 'Enter a valid email address.';
+
+  /// The error for a domain that looks like a misspelt mail provider
+  /// domain. The same words as the format error and no suggestion, as the
+  /// owner chose; its own constant, so it can change on its own.
+  static const String emailDomainMessage = 'Enter a valid email address.';
 
   // No empty parts: rejects "a@b..com", ".a@b.com" and "a.@b.com"
   static final RegExp _emailRegex = RegExp(
@@ -25,12 +38,28 @@ class Validators {
   static String? fullName(String? value) =>
       required(value, 'Name is required.');
 
+  /// For a new address (Sign Up, Change Email): the format, then a
+  /// misspelt mail provider domain.
   static String? email(String? value) {
+    final formatError = existingEmail(value);
+    if (formatError != null) return formatError;
+
+    final address = value!.trim();
+    final domain = address.substring(address.lastIndexOf('@') + 1);
+    if (EmailDomainCheck.isProviderTypo(domain)) {
+      return emailDomainMessage;
+    }
+    return null;
+  }
+
+  /// For the address of an account that already exists (Log In, Forgot
+  /// Password): format only, so no account is ever locked out.
+  static String? existingEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Email address is required.';
     }
     if (!_emailRegex.hasMatch(value.trim())) {
-      return 'Enter a valid email address.';
+      return invalidEmailMessage;
     }
     return null;
   }

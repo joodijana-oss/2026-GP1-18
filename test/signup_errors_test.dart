@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:masra/screens/forgot_password_screen.dart';
 import 'package:masra/screens/login_screen.dart';
 import 'package:masra/screens/signup_screen.dart';
 import 'package:masra/theme/app_theme.dart';
@@ -91,6 +92,14 @@ Finder get _name => _fields.at(0);
 Finder get _email => _fields.at(1);
 Finder get _password => _fields.at(2);
 Finder get _confirm => _fields.at(3);
+
+/// The email field's own message and its green check.
+Finder get _emailMessage =>
+    find.descendant(of: _email, matching: find.text(_emailInvalid));
+Finder get _emailCheck => find.descendant(
+      of: _email,
+      matching: find.byIcon(Icons.check_circle_rounded),
+    );
 
 Finder get _createAccount =>
     find.widgetWithText(ElevatedButton, 'Create Account');
@@ -290,4 +299,76 @@ void main() {
     expect(find.text(_emailInvalid), findsNothing);
     expect(find.text(_passwordRequired), findsOneWidget);
   });
+
+  // A misspelt mail provider domain gets the same message, in the same
+  // place, as an address that is not in email format.
+  testWidgets('a misspelt provider domain shows the email message and no '
+      'check', (tester) async {
+    await _pumpSignup(tester, const Size(390, 2400));
+
+    // Typing in Full Name leaves the email field, so its message shows
+    await _type(tester, _email, 'sara@gmial');
+    await _type(tester, _name, 'Sara');
+    expect(_emailMessage, findsOneWidget);
+    final formatErrorHeight = tester.getSize(_email).height;
+
+    for (final typo in [
+      'sara@gmial.com',
+      'sara@gmail.con',
+      ' Sara@Gmial.Com ',
+    ]) {
+      await _type(tester, _email, typo);
+      expect(_emailMessage, findsOneWidget, reason: typo);
+      expect(_emailCheck, findsNothing, reason: typo);
+      expect(tester.getSize(_email).height, formatErrorHeight, reason: typo);
+    }
+
+    // Fixed: the message goes and the check comes back
+    await _type(tester, _email, 'sara@gmail.com');
+    expect(_emailMessage, findsNothing);
+    expect(_emailCheck, findsOneWidget);
+    expect(tester.getSize(_email).height, lessThan(formatErrorHeight));
+  });
+
+  testWidgets('Create Account stops at a misspelt provider domain',
+      (tester) async {
+    await _pumpSignup(tester, const Size(390, 2400));
+    await _type(tester, _name, 'Sara');
+    await _type(tester, _email, 'sara@hotmial.com');
+    await _type(tester, _password, _goodPassword);
+    await _type(tester, _confirm, _goodPassword);
+
+    // Every other field is valid. If the form went on, the test would fail
+    // here with "No Firebase App".
+    await _tapCreateAccount(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SignupScreen), findsOneWidget);
+    expect(_emailMessage, findsOneWidget);
+    for (final message in _allMessages) {
+      if (message == _emailInvalid) continue;
+      expect(find.text(message), findsNothing, reason: message);
+    }
+    expect(find.text(_match), findsOneWidget);
+  });
+
+  // An existing account is never checked for a misspelt domain, so it can
+  // always sign in or reset its password. "abc" shows the field is checked.
+  for (final (name, page) in const [
+    ('Log In', LoginScreen()),
+    ('Forgot Password', ForgotPasswordScreen()),
+  ]) {
+    testWidgets('$name says nothing about a misspelt provider domain',
+        (tester) async {
+      _setSurface(tester, const Size(390, 2400));
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.current, home: page));
+      await _settle(tester);
+      final email = _fields.first;
+
+      await _type(tester, email, 'abc');
+      expect(find.text(_emailInvalid), findsOneWidget);
+
+      await _type(tester, email, 'sara@gmial.com');
+      expect(find.text(_emailInvalid), findsNothing);
+    });
+  }
 }

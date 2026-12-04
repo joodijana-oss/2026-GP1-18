@@ -387,6 +387,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
 
                           // =========================
                           // EMAIL FIELD
+                          // Format only, so any existing account can
+                          // reset its password
                           // =========================
                           _buildField(
                             controller: emailController,
@@ -395,7 +397,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
                             icon: Icons.mail_outline_rounded,
                             keyboardType:
                                 TextInputType.emailAddress,
-                            validator: Validators.email,
+                            validator: Validators.existingEmail,
                           ),
 
                           const SizedBox(height: 28),

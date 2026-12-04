@@ -435,7 +435,7 @@ class _LoginScreenState extends State<LoginScreen>
                           const SizedBox(height: 27),
 
                           // =================================================
-                          // EMAIL
+                          // EMAIL (format only: the account already exists)
                           // =================================================
                           _buildField(
                             controller: emailController,
@@ -443,7 +443,7 @@ class _LoginScreenState extends State<LoginScreen>
                             hint: Validators.emailHint,
                             icon: Icons.mail_outline_rounded,
                             keyboardType: TextInputType.emailAddress,
-                            validator: Validators.email,
+                            validator: Validators.existingEmail,
                           ),
 
                           const SizedBox(height: 17),
