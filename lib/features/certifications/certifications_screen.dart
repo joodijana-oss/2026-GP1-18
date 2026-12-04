@@ -33,7 +33,9 @@ import 'held_certifications.dart';
 ///                                    the last choices
 ///  - "Change" on the results      -> back to the setup page; the back arrow
 ///                                    returns to the same results
-///  - nothing found                -> "no matching certifications" message
+///  - nothing found                -> "no matching certifications" message,
+///                                    or "no new certifications" when the
+///                                    CV already lists every one
 ///  - no certification covers a gap
 ///    (or builds on a skill)       -> a short message, with no list
 ///
@@ -708,9 +710,14 @@ class _CertificationsScreenState extends State<CertificationsScreen>
             delay: 120,
             child: _buildInfoCard(
               icon: Icons.search_off_rounded,
-              title: 'No matching certifications yet',
-              subtitle:
-                  'We do not have certifications for this career goal yet. We keep adding new ones, so check back soon.',
+              // Also empty when the CV already lists every certification for
+              // the career goal: then it must not say there are none.
+              title: recs.hiddenOwned > 0
+                  ? 'No new certifications to recommend'
+                  : 'No matching certifications yet',
+              subtitle: recs.hiddenOwned > 0
+                  ? 'Your CV already lists every certification we have for this career goal. We keep adding new ones, so check back soon.'
+                  : 'We do not have certifications for this career goal yet. We keep adding new ones, so check back soon.',
             ),
           ),
         ] else ...[

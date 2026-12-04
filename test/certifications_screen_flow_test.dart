@@ -1069,5 +1069,69 @@ void main() {
       );
       expect(_cards, findsNothing);
     });
+
+    // Every certification for the career goal is in the CV: the list is
+    // empty for that reason, so the message must not say there are none.
+    for (final goal in ['closeGaps', 'strengthenSkills']) {
+      void expectAllInCv(String hiddenNote) {
+        expectResults(choices(goal, 5));
+        expect(find.text('No new certifications to recommend'), findsOneWidget);
+        expect(
+          find.text(
+            'Your CV already lists every certification we have for this career goal. We keep adding new ones, so check back soon.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.byIcon(Icons.search_off_rounded), findsOneWidget);
+        expect(find.text('No matching certifications yet'), findsNothing);
+        expect(
+          find.text(
+            'We do not have certifications for this career goal yet. We keep adding new ones, so check back soon.',
+          ),
+          findsNothing,
+        );
+        expect(find.text(hiddenNote), findsOneWidget);
+        expect(_cards, findsNothing);
+      }
+
+      testWidgets('the CV lists the only certification for the goal, $goal', (
+        tester,
+      ) async {
+        SharedPreferences.setMockInitialValues(savedRun(uid, goal: goal));
+        certs.catalog = [
+          _cert('sql_cert', 'SQL Certificate', ['Databases and SQL']),
+        ];
+        users.analysis = {
+          ...analysisMap(),
+          'certifications': [
+            {'name': 'SQL Certificate'},
+          ],
+        };
+
+        await start(tester);
+        await openScreen(tester);
+
+        expectAllInCv('1 certification already listed in your CV is hidden.');
+      });
+
+      testWidgets('the CV lists all 3 certifications for the goal, $goal', (
+        tester,
+      ) async {
+        SharedPreferences.setMockInitialValues(savedRun(uid, goal: goal));
+        users.analysis = {
+          ...analysisMap(),
+          'certifications': [
+            {'name': 'SQL Certificate'},
+            {'name': 'Power BI Certificate'},
+            {'name': 'Python Certificate'},
+          ],
+        };
+
+        await start(tester);
+        await openScreen(tester);
+
+        expectAllInCv('3 certifications already listed in your CV are hidden.');
+      });
+    }
   });
 }
