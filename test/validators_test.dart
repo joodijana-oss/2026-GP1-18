@@ -7,10 +7,10 @@ void main() {
   group('email', () {
     test('accepts normal addresses', () {
       for (final email in [
-        'name@domain.com',
+        'name@gmail.com',
         'sara.alharbi@ksu.edu.sa',
-        'first_last+tag@mail.example.org',
-        ' padded@example.com ',
+        'first_last+tag@outlook.com',
+        ' padded@hotmail.com ',
       ]) {
         expect(Validators.email(email), isNull, reason: email);
       }
@@ -55,19 +55,52 @@ void main() {
       }
     });
 
-    test('real provider, country, university and company addresses pass',
-        () {
+    test('the five providers and Saudi university and government addresses '
+        'pass', () {
       for (final email in [
         'sara@gmail.com',
-        'sara@outlook.sa',
-        'sara@hotmail.co.uk',
+        'sara@hotmail.com',
+        'sara@outlook.com',
+        'sara@yahoo.com',
+        'sara@icloud.com',
         'sara@ksu.edu.sa',
-        'sara@mail.com',
-        'sara@ymail.com',
-        'sara@proton.com',
+        'sara@student.ksu.edu.sa',
+        'sara@moe.gov.sa',
         'Sara@GMAIL.COM',
       ]) {
         expect(Validators.email(email), isNull, reason: email);
+      }
+    });
+
+    test('a domain outside the allowed list gets the domain error', () {
+      for (final email in [
+        'sara@outlook.sa',
+        'sara@hotmail.co.uk',
+        'sara@mail.com',
+        'sara@ymail.com',
+        'sara@proton.com',
+        '2@me.com',
+        'name@gam.co',
+        'sara@live.com',
+        'sara@msn.com',
+        'sara@yahoo.co.uk',
+        'sara@googlemail.com',
+        'sara@example.com',
+        'sara@stc.com.sa',
+        'sara@mit.edu',
+        'sara@gmail.com.sa',
+        'sara@mail.gmail.com',
+        'sara@xgmail.com',
+        'sara@gmail.co',
+        'sara@edu.sa',
+        'sara@gov.sa',
+        'sara@fakeedu.sa',
+        'sara@ksu.edu.sa.com',
+      ]) {
+        // In email format, so only the domain rule can refuse it
+        expect(Validators.existingEmail(email), isNull, reason: email);
+        expect(Validators.email(email), Validators.emailDomainMessage,
+            reason: email);
       }
     });
 
@@ -90,6 +123,19 @@ void main() {
       }
       expect(Validators.existingEmail('  '), 'Email address is required.');
       expect(Validators.existingEmail('abc'), Validators.invalidEmailMessage);
+    });
+
+    test('a domain outside the allowed list passes', () {
+      for (final value in [
+        'name@domain.com',
+        'first_last+tag@mail.example.org',
+        'sara@example.com',
+        'sara@stc.com.sa',
+        'sara@outlook.sa',
+        '2@me.com',
+      ]) {
+        expect(Validators.existingEmail(value), isNull, reason: value);
+      }
     });
   });
 
@@ -122,17 +168,22 @@ void main() {
     // A call's arguments, with at most one level of brackets inside
     const arguments = r'\((?:[^()]|\([^()]*\))*\)';
 
-    test('email returns the domain error only after the typo check', () {
+    test('email returns the domain error only after the domain check', () {
       final email = method('static String? email(');
       expect(email, isNot(contains('invalidEmailMessage')));
       expect('emailDomainMessage'.allMatches(email), hasLength(1));
-      expect(
-        email,
-        matches(ifReturns(
-          r'EmailDomainCheck\s*\.\s*isProviderTypo\s*' + arguments,
-          'emailDomainMessage',
-        )),
-      );
+      // The switch picks the allowed list when on, the misspelling check
+      // when off
+      final rejected = [
+        r'final\s+rejected\s*=\s*AllowedEmailDomains\s*\.\s*enabled\s*\?',
+        r'\s*!\s*AllowedEmailDomains\s*\.\s*isAllowed\s*',
+        arguments,
+        r'\s*:\s*EmailDomainCheck\s*\.\s*isProviderTypo\s*',
+        arguments,
+        r'\s*;',
+      ].join();
+      expect(email, matches(RegExp(rejected)));
+      expect(email, matches(ifReturns('rejected', 'emailDomainMessage')));
     });
 
     test('existingEmail returns the format error only after the format '
@@ -140,6 +191,7 @@ void main() {
       final existing = method('static String? existingEmail(');
       expect(existing, isNot(contains('emailDomainMessage')));
       expect(existing, isNot(contains('EmailDomainCheck')));
+      expect(existing, isNot(contains('AllowedEmailDomains')));
       expect('invalidEmailMessage'.allMatches(existing), hasLength(1));
       expect(
         existing,
@@ -150,7 +202,7 @@ void main() {
       );
     });
 
-    test('only Sign Up and Change Email check for a misspelt domain', () {
+    test('only Sign Up and Change Email check the domain', () {
       final email = RegExp(r'Validators\s*\.\s*email\b');
       final existingEmail = RegExp(r'Validators\s*\.\s*existingEmail\b');
       for (final path in [
@@ -166,6 +218,7 @@ void main() {
         final source = code(path);
         expect(source, matches(existingEmail), reason: path);
         expect(source, isNot(matches(email)), reason: path);
+        expect(source, isNot(contains('AllowedEmailDomains')), reason: path);
       }
     });
   });

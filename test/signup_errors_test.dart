@@ -156,7 +156,7 @@ void main() {
     expect(find.text(_match), findsNothing);
 
     // From then on the email message follows the text.
-    await _type(tester, _email, 'noura@example.com');
+    await _type(tester, _email, 'noura@gmail.com');
     expect(find.text(_emailInvalid), findsNothing);
     // Typing in the email field left Confirm Password.
     expect(find.text(_mismatch), findsOneWidget);
@@ -185,7 +185,7 @@ void main() {
 
     await _type(tester, _name, 'Noura');
     expect(find.text(_nameRequired), findsNothing);
-    await _type(tester, _email, 'noura@example.com');
+    await _type(tester, _email, 'noura@gmail.com');
     expect(find.text(_emailRequired), findsNothing);
     expect(find.text(_emailInvalid), findsNothing);
     // The two fields not fixed yet keep their messages.
@@ -222,7 +222,7 @@ void main() {
   Future<void> fillAndOpenLogIn(WidgetTester tester) async {
     await _tapCreateAccount(tester);
     await _type(tester, _name, 'Noura');
-    await _type(tester, _email, 'noura@example.com');
+    await _type(tester, _email, 'noura@gmail.com');
     await _type(tester, _password, _goodPassword);
     await _type(tester, _confirm, _goodPassword);
     expect(find.text(_match), findsOneWidget);
@@ -247,7 +247,7 @@ void main() {
     expect(_pagePosition(tester).pixels, 0);
     expect(find.widgetWithText(TextFormField, 'Noura'), findsOneWidget);
     expect(
-      find.widgetWithText(TextFormField, 'noura@example.com'),
+      find.widgetWithText(TextFormField, 'noura@gmail.com'),
       findsOneWidget,
     );
   }
@@ -368,6 +368,89 @@ void main() {
       expect(find.text(_emailInvalid), findsOneWidget);
 
       await _type(tester, email, 'sara@gmial.com');
+      expect(find.text(_emailInvalid), findsNothing);
+    });
+  }
+
+  // A new address must use an allowed domain. One outside the list gets
+  // the same message, in the same place, as an address that is not in
+  // email format, and the green check only comes for an allowed domain.
+  testWidgets('a domain outside the allowed list shows the email message '
+      'and no check', (tester) async {
+    await _pumpSignup(tester, const Size(390, 2400));
+
+    // Typing in Full Name leaves the email field, so its message shows
+    await _type(tester, _email, 'sara@gmial');
+    await _type(tester, _name, 'Sara');
+    expect(_emailMessage, findsOneWidget);
+    final formatErrorHeight = tester.getSize(_email).height;
+
+    for (final address in [
+      '2@me.com',
+      'name@gam.co',
+      'sara@outlook.sa',
+      'sara@stc.com.sa',
+      'sara@edu.sa',
+      ' Sara@Example.com ',
+    ]) {
+      await _type(tester, _email, address);
+      expect(_emailMessage, findsOneWidget, reason: address);
+      expect(_emailCheck, findsNothing, reason: address);
+      expect(tester.getSize(_email).height, formatErrorHeight,
+          reason: address);
+    }
+
+    for (final address in [
+      'Name@GMAIL.com',
+      'sara@student.ksu.edu.sa',
+      'sara@moe.gov.sa',
+    ]) {
+      await _type(tester, _email, address);
+      expect(_emailMessage, findsNothing, reason: address);
+      expect(_emailCheck, findsOneWidget, reason: address);
+      expect(tester.getSize(_email).height, lessThan(formatErrorHeight),
+          reason: address);
+    }
+  });
+
+  testWidgets('Create Account stops at a domain outside the allowed list',
+      (tester) async {
+    await _pumpSignup(tester, const Size(390, 2400));
+    await _type(tester, _name, 'Sara');
+    await _type(tester, _email, 'sara@me.com');
+    await _type(tester, _password, _goodPassword);
+    await _type(tester, _confirm, _goodPassword);
+
+    // Every other field is valid. If the form went on, the test would fail
+    // here with "No Firebase App".
+    await _tapCreateAccount(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(SignupScreen), findsOneWidget);
+    expect(_emailMessage, findsOneWidget);
+    for (final message in _allMessages) {
+      if (message == _emailInvalid) continue;
+      expect(find.text(message), findsNothing, reason: message);
+    }
+    expect(find.text(_match), findsOneWidget);
+  });
+
+  // An existing account may use any domain, so Log In and Forgot Password
+  // never ask for the allowed list: nobody is locked out.
+  for (final (name, page) in const [
+    ('Log In', LoginScreen()),
+    ('Forgot Password', ForgotPasswordScreen()),
+  ]) {
+    testWidgets('$name accepts a domain outside the allowed list',
+        (tester) async {
+      _setSurface(tester, const Size(390, 2400));
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.current, home: page));
+      await _settle(tester);
+      final email = _fields.first;
+
+      await _type(tester, email, 'abc');
+      expect(find.text(_emailInvalid), findsOneWidget);
+
+      await _type(tester, email, 'sara@stc.com.sa');
       expect(find.text(_emailInvalid), findsNothing);
     });
   }

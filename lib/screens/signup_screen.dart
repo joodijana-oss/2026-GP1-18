@@ -502,7 +502,7 @@ void _showMessage(String title, {String? subtitle, bool isError = false}) {
                           _buildField(
                             controller: emailController,
                             label: 'Email Address',
-                            hint: 'name@example.com',
+                            hint: Validators.emailHint,
                             icon: Icons.mail_outline_rounded,
                             keyboardType: TextInputType.emailAddress,
                             focusNode: _emailFocus,

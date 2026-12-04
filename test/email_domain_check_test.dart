@@ -294,7 +294,8 @@ void main() {
         expect(parts == null ? null : '${parts.name}.${parts.suffix}', domain,
             reason: 'splits back to itself: $domain');
         _expectVerdict(domain, false, DomainRule.knownDomain);
-        expect(Validators.email('name@$domain'), isNull, reason: domain);
+        expect(Validators.existingEmail('name@$domain'), isNull,
+            reason: domain);
       }
     });
 

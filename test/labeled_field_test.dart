@@ -28,7 +28,7 @@ Widget _sheetFields() {
               const LabeledField(
                 label: 'New Email Address',
                 child: TextField(
-                  decoration: InputDecoration(hintText: 'name@example.com'),
+                  decoration: InputDecoration(hintText: 'name@gmail.com'),
                 ),
               ),
               const SizedBox(height: 14),
