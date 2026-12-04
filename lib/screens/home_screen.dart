@@ -22,6 +22,7 @@ import '../features/cv_improvement/cv_improvement_screen.dart';
 import '../features/job_match/job_match_screen.dart';
 import '../features/certifications/certifications_screen.dart';
 import '../features/certifications/certification_details_screen.dart';
+import '../features/certifications/held_certifications.dart';
 import '../features/heatmap/heatmap_screen.dart';
 import '../widgets/soon_badge.dart';
 
@@ -110,7 +111,8 @@ class _HomeScreenState extends State<HomeScreen>
       final catalog = await CertificationService().getAll();
       final careerName = analysis['careerGoalName']?.toString() ?? '';
       final user = await userService.getUser();
-      final result = const ContentBasedRecommender().recommendCertifications(
+      final result = recommendCertificationsNotHeld(
+        const ContentBasedRecommender(),
         analysis: analysis,
         certifications: catalog,
         experienceLevel: user?['experienceLevel']?.toString(),

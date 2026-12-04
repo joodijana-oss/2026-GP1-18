@@ -17,6 +17,7 @@ import '../../widgets/recommender_choices.dart';
 import '../career_analysis/career_analysis_screen.dart';
 import 'certification_details_screen.dart';
 import 'certification_setup_memory.dart';
+import 'held_certifications.dart';
 
 /// Certification Recommender.
 ///
@@ -250,7 +251,8 @@ class _CertificationsScreenState extends State<CertificationsScreen>
   }
 
   CertificationRecommendations _compute() {
-    return _recommender.recommendCertifications(
+    return recommendCertificationsNotHeld(
+      _recommender,
       analysis: _analysis!,
       certifications: _catalog!,
       experienceLevel: _experienceLevel,

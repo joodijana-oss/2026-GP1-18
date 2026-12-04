@@ -1020,6 +1020,31 @@ void main() {
       );
     });
 
+    testWidgets('a certification the CV names a little differently is hidden', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues(savedRun(uid, limit: 0));
+      // The CV leaves out "Certificate" and gives the issuer apart
+      users.analysis = {
+        ...analysisMap(),
+        'certifications': [
+          {'name': 'SQL', 'issuer': 'Issuer'},
+        ],
+      };
+
+      await start(tester);
+      await openScreen(tester);
+
+      expectResults(choices('closeGaps', 0));
+      expect(_cards, findsOneWidget);
+      expect(find.text('Power BI Certificate'), findsOneWidget);
+      expect(find.text('SQL Certificate'), findsNothing);
+      expect(
+        find.text('1 certification already listed in your CV is hidden.'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('none found and one hidden: the message and the hidden note', (
       tester,
     ) async {

@@ -1,0 +1,2884 @@
+{
+  "about": "Development list for the held-certificate rule (lib/features/certifications/held_certifications.dart). Each entry is a certificate as a CV analysis could store it ({name, issuer}). \"same\": the CV holds catalogue certificate \"id\"; it must be hidden and nothing else. \"near\": the CV holds \"id\" (a catalogue id, or \"\" when it is not in the catalogue); \"notHide\" is the catalogue certificate it resembles. Only wrong hides count for \"near\". The targets are the development half of the catalogue: ids sorted in byte order, the 1st, 3rd, 5th and so on. The rule was tuned on this list only.",
+  "entries": [
+    {
+      "kind": "same",
+      "id": "adobe_certiport_acp_visual_design",
+      "name": "Adobe Certified Professional in Visual Design",
+      "issuer": "Adobe"
+    },
+    {
+      "kind": "same",
+      "id": "adobe_certiport_acp_visual_design",
+      "name": "Adobe Certified Professional - Visual Design using Photoshop and Illustrator",
+      "issuer": "Adobe"
+    },
+    {
+      "kind": "same",
+      "id": "adobe_certiport_acp_visual_design",
+      "name": "ACP Visual Design",
+      "issuer": "Certiport"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_cloud_practitioner",
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_cloud_practitioner",
+      "name": "Cloud Practitioner",
+      "issuer": "Amazon Web Services (AWS)"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_cloud_practitioner",
+      "name": "AWS Cloud Practitioner (CLF-C02)",
+      "issuer": "AWS"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_data_engineer_associate",
+      "name": "AWS Certified Data Engineer – Associate",
+      "issuer": "AWS"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_data_engineer_associate",
+      "name": "AWS Data Engineer Associate (DEA-C01)",
+      "issuer": "Amazon Web Services"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_data_engineer_associate",
+      "name": "Data Engineer Associate",
+      "issuer": "AWS"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_devops_engineer_professional",
+      "name": "AWS Certified DevOps Engineer Professional",
+      "issuer": "AWS"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_devops_engineer_professional",
+      "name": "AWS DevOps Engineer – Professional (DOP-C02)",
+      "issuer": "Amazon Web Services"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_ml_engineer_associate",
+      "name": "AWS Certified Machine Learning Engineer Associate",
+      "issuer": "AWS"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_ml_engineer_associate",
+      "name": "AWS ML Engineer Associate",
+      "issuer": "AWS"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_ml_engineer_associate",
+      "name": "Machine Learning Engineer - Associate",
+      "issuer": "Amazon Web Services (AWS)"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_solutions_architect_associate",
+      "name": "AWS Certified Solutions Architect – Associate",
+      "issuer": "Amazon Web Services"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_solutions_architect_associate",
+      "name": "AWS Solutions Architect Associate (SAA-C03)",
+      "issuer": "AWS"
+    },
+    {
+      "kind": "same",
+      "id": "aws_aws_solutions_architect_associate",
+      "name": "Solutions Architect Associate",
+      "issuer": "AWS"
+    },
+    {
+      "kind": "same",
+      "id": "c_institute_cla",
+      "name": "CLA – C Certified Associate Programmer",
+      "issuer": "C++ Institute"
+    },
+    {
+      "kind": "same",
+      "id": "c_institute_cla",
+      "name": "C Certified Associate Programmer",
+      "issuer": "C++ Institute"
+    },
+    {
+      "kind": "same",
+      "id": "c_institute_cla",
+      "name": "CLA",
+      "issuer": "OpenEDG C++ Institute"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccie_automation",
+      "name": "CCIE Automation",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccie_automation",
+      "name": "Cisco Certified Internetwork Expert Automation",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccie_automation",
+      "name": "Cisco CCIE Automation (350-901)",
+      "issuer": "Cisco Systems"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccie_enterprise_infrastructure",
+      "name": "CCIE Enterprise Infrastructure",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccie_enterprise_infrastructure",
+      "name": "Cisco Certified Internetwork Expert – Enterprise Infrastructure",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccie_security",
+      "name": "CCIE Security",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccie_security",
+      "name": "Cisco Certified Internetwork Expert Security",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccna",
+      "name": "CCNA",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccna",
+      "name": "Cisco Certified Network Associate (CCNA)",
+      "issuer": "Cisco Systems"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccna",
+      "name": "CCNA 200-301",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccna",
+      "name": "Cisco CCNA Certification",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccna_cybersecurity",
+      "name": "CCNA Cybersecurity",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccna_cybersecurity",
+      "name": "Cisco Certified Network Associate Cybersecurity",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccna_cybersecurity",
+      "name": "Cisco Certified CyberOps Associate (200-201)",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccnp_collaboration",
+      "name": "CCNP Collaboration",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccnp_collaboration",
+      "name": "Cisco Certified Network Professional Collaboration",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccnp_data_center",
+      "name": "CCNP Data Center",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccnp_data_center",
+      "name": "Cisco Certified Network Professional – Data Centre",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccnp_security",
+      "name": "CCNP Security",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccnp_security",
+      "name": "Cisco Certified Network Professional Security (CCNP Security)",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccst_cybersecurity",
+      "name": "Cisco Certified Support Technician Cybersecurity",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccst_cybersecurity",
+      "name": "CCST Cybersecurity",
+      "issuer": "Cisco Networking Academy"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccst_networking",
+      "name": "CCST Networking",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cisco_ccst_networking",
+      "name": "Cisco Certified Support Technician (CCST) – Networking",
+      "issuer": "Cisco"
+    },
+    {
+      "kind": "same",
+      "id": "cloud_security_alliance_ccsk",
+      "name": "Certificate of Cloud Security Knowledge (CCSK)",
+      "issuer": "Cloud Security Alliance"
+    },
+    {
+      "kind": "same",
+      "id": "cloud_security_alliance_ccsk",
+      "name": "CCSK v5",
+      "issuer": "CSA"
+    },
+    {
+      "kind": "same",
+      "id": "cloud_security_alliance_ccsk",
+      "name": "Certificate of Cloud Security Knowledge",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "comptia_cloud",
+      "name": "CompTIA Cloud+",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_cloud",
+      "name": "Cloud+",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_cloud",
+      "name": "CompTIA Cloud Plus (CV0-004)",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "comptia_data",
+      "name": "CompTIA Data+",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_data",
+      "name": "Data+ (DA0-002)",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_linux",
+      "name": "CompTIA Linux+",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_linux",
+      "name": "Linux+ Certification",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_pentest",
+      "name": "CompTIA PenTest+",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_pentest",
+      "name": "PenTest+",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_pentest",
+      "name": "CompTIA Pentest Plus",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "comptia_securityx",
+      "name": "CompTIA SecurityX",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_securityx",
+      "name": "SecurityX (CAS-005)",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_tech",
+      "name": "CompTIA Tech+",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "comptia_tech",
+      "name": "Tech+",
+      "issuer": "CompTIA"
+    },
+    {
+      "kind": "same",
+      "id": "cwnp_cwdp",
+      "name": "Certified Wireless Design Professional (CWDP)",
+      "issuer": "CWNP"
+    },
+    {
+      "kind": "same",
+      "id": "cwnp_cwdp",
+      "name": "CWDP",
+      "issuer": "CWNP"
+    },
+    {
+      "kind": "same",
+      "id": "cwnp_cwsp",
+      "name": "CWSP",
+      "issuer": "CWNP"
+    },
+    {
+      "kind": "same",
+      "id": "cwnp_cwsp",
+      "name": "Certified Wireless Security Professional",
+      "issuer": "CWNP"
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_data_analyst",
+      "name": "Databricks Certified Data Analyst Associate",
+      "issuer": "Databricks"
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_data_analyst",
+      "name": "Data Analyst Associate",
+      "issuer": "Databricks"
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_data_analyst",
+      "name": "Databricks Data Analyst Associate Certification",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_de_professional",
+      "name": "Databricks Certified Data Engineer Professional",
+      "issuer": "Databricks"
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_de_professional",
+      "name": "Data Engineer Professional",
+      "issuer": "Databricks"
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_ml_associate",
+      "name": "Databricks Certified Machine Learning Associate",
+      "issuer": "Databricks"
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_ml_associate",
+      "name": "Machine Learning Associate",
+      "issuer": "Databricks"
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_spark_developer",
+      "name": "Databricks Certified Associate Developer for Apache Spark",
+      "issuer": "Databricks"
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_spark_developer",
+      "name": "Associate Developer for Apache Spark",
+      "issuer": "Databricks"
+    },
+    {
+      "kind": "same",
+      "id": "databricks_databricks_spark_developer",
+      "name": "Databricks Apache Spark Developer Associate",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "ec_council_ceh",
+      "name": "Certified Ethical Hacker (CEH)",
+      "issuer": "EC-Council"
+    },
+    {
+      "kind": "same",
+      "id": "ec_council_ceh",
+      "name": "CEH v12",
+      "issuer": "EC-Council"
+    },
+    {
+      "kind": "same",
+      "id": "ec_council_ceh",
+      "name": "Certified Ethical Hacker",
+      "issuer": "EC Council"
+    },
+    {
+      "kind": "same",
+      "id": "ec_council_cnd",
+      "name": "Certified Network Defender (CND)",
+      "issuer": "EC-Council"
+    },
+    {
+      "kind": "same",
+      "id": "ec_council_cnd",
+      "name": "CND",
+      "issuer": "EC-Council"
+    },
+    {
+      "kind": "same",
+      "id": "ec_council_csa",
+      "name": "Certified SOC Analyst",
+      "issuer": "EC-Council"
+    },
+    {
+      "kind": "same",
+      "id": "ec_council_csa",
+      "name": "EC-Council CSA",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "ec_council_ecih",
+      "name": "EC-Council Certified Incident Handler (ECIH)",
+      "issuer": "EC-Council"
+    },
+    {
+      "kind": "same",
+      "id": "ec_council_ecih",
+      "name": "Certified Incident Handler",
+      "issuer": "EC-Council"
+    },
+    {
+      "kind": "same",
+      "id": "fortinet_fcf",
+      "name": "Fortinet Certified Fundamentals Cybersecurity",
+      "issuer": "Fortinet"
+    },
+    {
+      "kind": "same",
+      "id": "fortinet_fcf",
+      "name": "FCF",
+      "issuer": "Fortinet"
+    },
+    {
+      "kind": "same",
+      "id": "fortinet_fcp_public_cloud_security",
+      "name": "Fortinet Certified Professional Public Cloud Security",
+      "issuer": "Fortinet"
+    },
+    {
+      "kind": "same",
+      "id": "fortinet_fcp_public_cloud_security",
+      "name": "FCP – Public Cloud Security",
+      "issuer": "Fortinet"
+    },
+    {
+      "kind": "same",
+      "id": "fortinet_fcss_network_security",
+      "name": "Fortinet Certified Solution Specialist – Network Security",
+      "issuer": "Fortinet"
+    },
+    {
+      "kind": "same",
+      "id": "fortinet_fcss_network_security",
+      "name": "FCSS Network Security",
+      "issuer": "Fortinet"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_back_end_and_apis",
+      "name": "Back End Development and APIs Certification",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_back_end_and_apis",
+      "name": "freeCodeCamp Back End Development and APIs",
+      "issuer": "freeCodeCamp.org"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_back_end_and_apis",
+      "name": "Back-End Development & APIs",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_data_visualization",
+      "name": "Data Visualization Certification",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_data_visualization",
+      "name": "freeCodeCamp Data Visualization Certificate",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_javascript",
+      "name": "JavaScript Algorithms and Data Structures Certification",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_javascript",
+      "name": "freeCodeCamp JavaScript Algorithms & Data Structures",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_javascript",
+      "name": "JavaScript Algorithms and Data Structures (Beta)",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_quality_assurance",
+      "name": "Quality Assurance Certification",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_quality_assurance",
+      "name": "freeCodeCamp Quality Assurance",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_responsive_web_design",
+      "name": "Responsive Web Design Certification",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_responsive_web_design",
+      "name": "freeCodeCamp Responsive Web Design",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_responsive_web_design",
+      "name": "Responsive Web Design",
+      "issuer": "freeCodeCamp.org"
+    },
+    {
+      "kind": "same",
+      "id": "freecodecamp_fcc_responsive_web_design",
+      "name": "Legacy Responsive Web Design Certification",
+      "issuer": "freeCodeCamp"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gced",
+      "name": "GIAC Certified Enterprise Defender (GCED)",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gced",
+      "name": "GCED",
+      "issuer": "SANS GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gcfe",
+      "name": "GIAC Certified Forensic Examiner",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gcfe",
+      "name": "GCFE",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gcfe",
+      "name": "Certified Forensic Examiner",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gcih",
+      "name": "GIAC Certified Incident Handler (GCIH)",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gcih",
+      "name": "GCIH",
+      "issuer": "SANS"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gcih",
+      "name": "Certified Incident Handler",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gicsp",
+      "name": "Global Industrial Cyber Security Professional (GICSP)",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gicsp",
+      "name": "GICSP",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_grtp",
+      "name": "GIAC Red Team Professional",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_grtp",
+      "name": "GRTP",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gstrt",
+      "name": "GIAC Strategic Planning, Policy and Leadership (GSTRT)",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "giac_gstrt",
+      "name": "GSTRT",
+      "issuer": "GIAC"
+    },
+    {
+      "kind": "same",
+      "id": "github_microsoft_github_actions",
+      "name": "GitHub Actions Certification",
+      "issuer": "GitHub"
+    },
+    {
+      "kind": "same",
+      "id": "github_microsoft_github_actions",
+      "name": "GitHub Actions (GH-200)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "github_microsoft_github_advanced_security",
+      "name": "GitHub Advanced Security",
+      "issuer": "GitHub"
+    },
+    {
+      "kind": "same",
+      "id": "github_microsoft_github_advanced_security",
+      "name": "GH-500 GitHub Advanced Security",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "github_microsoft_github_foundations",
+      "name": "GitHub Foundations",
+      "issuer": "GitHub"
+    },
+    {
+      "kind": "same",
+      "id": "github_microsoft_github_foundations",
+      "name": "GitHub Foundations Certification (GH-900)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_google_associate_cloud_engineer",
+      "name": "Associate Cloud Engineer",
+      "issuer": "Google Cloud"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_google_associate_cloud_engineer",
+      "name": "Google Cloud Certified Associate Cloud Engineer",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_google_associate_cloud_engineer",
+      "name": "Google Associate Cloud Engineer",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_google_generative_ai_leader",
+      "name": "Generative AI Leader",
+      "issuer": "Google Cloud"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_google_generative_ai_leader",
+      "name": "Google Cloud Generative AI Leader Certification",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_pcd",
+      "name": "Professional Cloud Developer",
+      "issuer": "Google Cloud"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_pcd",
+      "name": "Google Cloud Certified Professional Cloud Developer",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_pcde",
+      "name": "Professional Cloud DevOps Engineer",
+      "issuer": "Google Cloud"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_pcde",
+      "name": "Google Professional Cloud DevOps Engineer",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_pcse",
+      "name": "Professional Cloud Security Engineer",
+      "issuer": "Google Cloud"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_pcse",
+      "name": "Google Cloud Professional Cloud Security Engineer (PCSE)",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_pmle",
+      "name": "Professional Machine Learning Engineer",
+      "issuer": "Google Cloud"
+    },
+    {
+      "kind": "same",
+      "id": "google_cloud_pmle",
+      "name": "Google Cloud Professional ML Engineer",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_advanced_data_analytics",
+      "name": "Google Advanced Data Analytics Professional Certificate",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_advanced_data_analytics",
+      "name": "Advanced Data Analytics Certificate",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_advanced_data_analytics",
+      "name": "Google Advanced Data Analytics Certificate",
+      "issuer": "Google (Coursera)"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_cybersecurity_certificate",
+      "name": "Google Cybersecurity Professional Certificate",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_cybersecurity_certificate",
+      "name": "Google Cybersecurity Certificate",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_cybersecurity_certificate",
+      "name": "Cybersecurity Professional Certificate",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_it_automation_python",
+      "name": "Google IT Automation with Python Professional Certificate",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_it_automation_python",
+      "name": "IT Automation with Python",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_it_automation_python",
+      "name": "Google IT Automation with Python",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_ux_design",
+      "name": "Google UX Design Professional Certificate",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_ux_design",
+      "name": "UX Design Certificate",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "google_coursera_google_ux_design",
+      "name": "Google UX Design Certificate",
+      "issuer": "Google"
+    },
+    {
+      "kind": "same",
+      "id": "hashicorp_ibm_terraform_professional",
+      "name": "HashiCorp Certified: Terraform Authoring and Operations Advanced",
+      "issuer": "HashiCorp"
+    },
+    {
+      "kind": "same",
+      "id": "hashicorp_ibm_terraform_professional",
+      "name": "Terraform Advanced",
+      "issuer": "HashiCorp"
+    },
+    {
+      "kind": "same",
+      "id": "hashicorp_ibm_terraform_professional",
+      "name": "Terraform Authoring and Operations Professional",
+      "issuer": "HashiCorp"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcia_5g",
+      "name": "HCIA-5G",
+      "issuer": "Huawei"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcia_5g",
+      "name": "Huawei Certified ICT Associate 5G",
+      "issuer": "Huawei"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcia_cloud_service",
+      "name": "HCIA-Cloud Service",
+      "issuer": "Huawei"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcia_cloud_service",
+      "name": "Huawei Certified ICT Associate – Cloud Service",
+      "issuer": "Huawei Technologies"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcia_security",
+      "name": "HCIA-Security",
+      "issuer": "Huawei"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcia_security",
+      "name": "Huawei Certified ICT Associate Security",
+      "issuer": "Huawei"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcie_datacom",
+      "name": "HCIE-Datacom",
+      "issuer": "Huawei"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcie_datacom",
+      "name": "Huawei Certified ICT Expert – Datacom",
+      "issuer": "Huawei"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcip_security",
+      "name": "HCIP-Security",
+      "issuer": "Huawei"
+    },
+    {
+      "kind": "same",
+      "id": "huawei_hcip_security",
+      "name": "Huawei Certified ICT Professional Security",
+      "issuer": "Huawei"
+    },
+    {
+      "kind": "same",
+      "id": "ibm_coursera_ibm_ai_engineering",
+      "name": "IBM AI Engineering Professional Certificate",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "ibm_coursera_ibm_ai_engineering",
+      "name": "AI Engineering Professional Certificate",
+      "issuer": "IBM"
+    },
+    {
+      "kind": "same",
+      "id": "ibm_coursera_ibm_ai_engineering",
+      "name": "IBM AI Engineering",
+      "issuer": "IBM"
+    },
+    {
+      "kind": "same",
+      "id": "ibm_coursera_ibm_data_science",
+      "name": "IBM Data Science Professional Certificate",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "ibm_coursera_ibm_data_science",
+      "name": "Data Science Professional Certificate",
+      "issuer": "IBM"
+    },
+    {
+      "kind": "same",
+      "id": "ibm_coursera_ibm_data_science",
+      "name": "IBM Data Science Certificate",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "ibm_coursera_ibm_full_stack",
+      "name": "IBM Full Stack Software Developer Professional Certificate",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "ibm_coursera_ibm_full_stack",
+      "name": "Full Stack Software Developer",
+      "issuer": "IBM"
+    },
+    {
+      "kind": "same",
+      "id": "ibm_coursera_ibm_full_stack",
+      "name": "IBM Full Stack Developer Certificate",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "isaca_aair",
+      "name": "ISACA Advanced in AI Risk (AAIR)",
+      "issuer": "ISACA"
+    },
+    {
+      "kind": "same",
+      "id": "isaca_aair",
+      "name": "AAIR",
+      "issuer": "ISACA"
+    },
+    {
+      "kind": "same",
+      "id": "isaca_ccoa",
+      "name": "Certified Cybersecurity Operations Analyst (CCOA)",
+      "issuer": "ISACA"
+    },
+    {
+      "kind": "same",
+      "id": "isaca_ccoa",
+      "name": "CCOA",
+      "issuer": "ISACA"
+    },
+    {
+      "kind": "same",
+      "id": "isaca_cgeit",
+      "name": "CGEIT",
+      "issuer": "ISACA"
+    },
+    {
+      "kind": "same",
+      "id": "isaca_cgeit",
+      "name": "Certified in the Governance of Enterprise IT",
+      "issuer": "ISACA"
+    },
+    {
+      "kind": "same",
+      "id": "isaca_cism",
+      "name": "Certified Information Security Manager (CISM)",
+      "issuer": "ISACA"
+    },
+    {
+      "kind": "same",
+      "id": "isaca_cism",
+      "name": "CISM",
+      "issuer": "ISACA"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_cc",
+      "name": "Certified in Cybersecurity (CC)",
+      "issuer": "ISC2"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_cc",
+      "name": "ISC2 CC",
+      "issuer": "(ISC)²"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_cc",
+      "name": "Certified in Cybersecurity",
+      "issuer": "(ISC)2"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_cgrc",
+      "name": "Certified in Governance, Risk and Compliance (CGRC)",
+      "issuer": "ISC2"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_cgrc",
+      "name": "CGRC",
+      "issuer": "(ISC)²"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_csslp",
+      "name": "Certified Secure Software Lifecycle Professional",
+      "issuer": "ISC2"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_csslp",
+      "name": "CSSLP",
+      "issuer": "ISC2"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_issep",
+      "name": "ISSEP",
+      "issuer": "ISC2"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_issep",
+      "name": "Information Systems Security Engineering Professional (ISSEP)",
+      "issuer": "ISC2"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_sscp",
+      "name": "Systems Security Certified Practitioner (SSCP)",
+      "issuer": "ISC2"
+    },
+    {
+      "kind": "same",
+      "id": "isc2_sscp",
+      "name": "SSCP",
+      "issuer": "(ISC)²"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ct_genai",
+      "name": "ISTQB Certified Tester Testing with Generative AI (CT-GenAI)",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ct_genai",
+      "name": "CT-GenAI",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ct_pt",
+      "name": "ISTQB Certified Tester Performance Testing",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ct_pt",
+      "name": "CT-PT",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ct_ut",
+      "name": "ISTQB Usability Testing (CT-UT)",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ct_ut",
+      "name": "Certified Tester Usability Testing",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctal_ta",
+      "name": "ISTQB Certified Tester Advanced Level Test Analyst",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctal_ta",
+      "name": "CTAL-TA",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctal_ta",
+      "name": "ISTQB Advanced Level Test Analyst v4.0",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctal_ta",
+      "name": "ISTQB Certified Tester Advanced Level Test Analyst (CTAL-TA) v3.1",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctal_tm",
+      "name": "ISTQB Advanced Level Test Manager",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctal_tm",
+      "name": "CTAL-TM",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctal_tm",
+      "name": "ISTQB Certified Tester Advanced Level Test Management",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctfl",
+      "name": "ISTQB Certified Tester Foundation Level (CTFL)",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctfl",
+      "name": "ISTQB Foundation Level",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctfl",
+      "name": "CTFL",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "istqb_ctfl",
+      "name": "ISTQB CTFL 4.0",
+      "issuer": "ISTQB"
+    },
+    {
+      "kind": "same",
+      "id": "javascript_institute_openedg_jse",
+      "name": "JSE – Certified Entry-Level JavaScript Programmer",
+      "issuer": "JavaScript Institute"
+    },
+    {
+      "kind": "same",
+      "id": "javascript_institute_openedg_jse",
+      "name": "Certified Entry-Level JavaScript Programmer",
+      "issuer": "OpenEDG"
+    },
+    {
+      "kind": "same",
+      "id": "juniper_networks_hpe_jncia_sec",
+      "name": "JNCIA-SEC",
+      "issuer": "Juniper"
+    },
+    {
+      "kind": "same",
+      "id": "juniper_networks_hpe_jncia_sec",
+      "name": "Juniper Networks Certified Associate – Security (JNCIA-SEC)",
+      "issuer": "Juniper Networks"
+    },
+    {
+      "kind": "same",
+      "id": "juniper_networks_hpe_jncip_sec",
+      "name": "JNCIP-SEC",
+      "issuer": "Juniper"
+    },
+    {
+      "kind": "same",
+      "id": "juniper_networks_hpe_jncip_sec",
+      "name": "Juniper Networks Certified Professional Security",
+      "issuer": "Juniper"
+    },
+    {
+      "kind": "same",
+      "id": "juniper_networks_hpe_jncis_sec",
+      "name": "JNCIS-SEC",
+      "issuer": "Juniper Networks"
+    },
+    {
+      "kind": "same",
+      "id": "juniper_networks_hpe_jncis_sec",
+      "name": "Juniper Networks Certified Specialist – Security",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "linux_foundation_cncf_ckad",
+      "name": "Certified Kubernetes Application Developer (CKAD)",
+      "issuer": "The Linux Foundation"
+    },
+    {
+      "kind": "same",
+      "id": "linux_foundation_cncf_ckad",
+      "name": "CKAD",
+      "issuer": "CNCF"
+    },
+    {
+      "kind": "same",
+      "id": "linux_foundation_cncf_kcna",
+      "name": "Kubernetes and Cloud Native Associate (KCNA)",
+      "issuer": "Linux Foundation"
+    },
+    {
+      "kind": "same",
+      "id": "linux_foundation_cncf_kcna",
+      "name": "KCNA",
+      "issuer": "CNCF"
+    },
+    {
+      "kind": "same",
+      "id": "linux_foundation_lfcs",
+      "name": "Linux Foundation Certified System Administrator (LFCS)",
+      "issuer": "The Linux Foundation"
+    },
+    {
+      "kind": "same",
+      "id": "linux_foundation_lfcs",
+      "name": "LFCS",
+      "issuer": "Linux Foundation"
+    },
+    {
+      "kind": "same",
+      "id": "linux_foundation_lfcs",
+      "name": "Certified System Administrator",
+      "issuer": "Linux Foundation"
+    },
+    {
+      "kind": "same",
+      "id": "linux_professional_institute_lpi_linux_essentials",
+      "name": "Linux Essentials",
+      "issuer": "LPI"
+    },
+    {
+      "kind": "same",
+      "id": "linux_professional_institute_lpi_linux_essentials",
+      "name": "LPI Linux Essentials Certificate",
+      "issuer": "Linux Professional Institute"
+    },
+    {
+      "kind": "same",
+      "id": "linux_professional_institute_lpi_linux_essentials",
+      "name": "Linux Essentials (010-160)",
+      "issuer": "LPI"
+    },
+    {
+      "kind": "same",
+      "id": "linux_professional_institute_lpi_lpic_2",
+      "name": "LPIC-2",
+      "issuer": "LPI"
+    },
+    {
+      "kind": "same",
+      "id": "linux_professional_institute_lpi_lpic_2",
+      "name": "LPIC-2 Linux Engineer",
+      "issuer": "Linux Professional Institute"
+    },
+    {
+      "kind": "same",
+      "id": "linux_professional_institute_lpi_lpic_3_303",
+      "name": "LPIC-3 Security",
+      "issuer": "LPI"
+    },
+    {
+      "kind": "same",
+      "id": "linux_professional_institute_lpi_lpic_3_303",
+      "name": "LPIC-3 303: Security",
+      "issuer": "Linux Professional Institute"
+    },
+    {
+      "kind": "same",
+      "id": "linux_professional_institute_lpi_lpic_3_303",
+      "name": "LPIC-3 Security (303-300)",
+      "issuer": "LPI"
+    },
+    {
+      "kind": "same",
+      "id": "meta_coursera_meta_android",
+      "name": "Meta Android Developer Professional Certificate",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "meta_coursera_meta_android",
+      "name": "Android Developer Professional Certificate",
+      "issuer": "Meta"
+    },
+    {
+      "kind": "same",
+      "id": "meta_coursera_meta_android",
+      "name": "Meta Android Developer Certificate",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "meta_coursera_meta_database_engineer",
+      "name": "Meta Database Engineer Professional Certificate",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "meta_coursera_meta_database_engineer",
+      "name": "Database Engineer Certificate",
+      "issuer": "Meta"
+    },
+    {
+      "kind": "same",
+      "id": "meta_coursera_meta_full_stack",
+      "name": "Meta Full Stack Developer Specialization",
+      "issuer": "Coursera"
+    },
+    {
+      "kind": "same",
+      "id": "meta_coursera_meta_full_stack",
+      "name": "Meta Full-Stack Developer: Front-End & Back-End from Scratch",
+      "issuer": "Meta"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_ab_650",
+      "name": "Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_ab_650",
+      "name": "AB-650",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_ab_650",
+      "name": "Microsoft 365 and AI Services Administrator Associate (AB-650)",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_ai_200",
+      "name": "Azure AI Cloud Developer Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_ai_200",
+      "name": "AI-200",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_ai_200",
+      "name": "Microsoft Certified Azure AI Cloud Developer Associate",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_ai_500",
+      "name": "Microsoft Certified: Multi-Agent AI Solutions Expert",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_ai_500",
+      "name": "AI-500",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_104",
+      "name": "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_104",
+      "name": "Azure Administrator Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_104",
+      "name": "AZ-104",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_104",
+      "name": "Microsoft Azure Administrator",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_140",
+      "name": "Azure Virtual Desktop Specialty (AZ-140)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_140",
+      "name": "Microsoft Certified: Azure Virtual Desktop Specialty",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_400",
+      "name": "Microsoft Certified: DevOps Engineer Expert",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_400",
+      "name": "Azure DevOps Engineer Expert (AZ-400)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_400",
+      "name": "AZ-400",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_900",
+      "name": "Microsoft Azure Fundamentals (AZ-900)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_900",
+      "name": "Azure Fundamentals",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_az_900",
+      "name": "AZ-900",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_azure_network_engineer",
+      "name": "Microsoft Certified: Azure Network Engineer Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_azure_network_engineer",
+      "name": "Azure Network Engineer Associate (AZ-700)",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_copilot_admin_fundamentals",
+      "name": "Microsoft 365 Certified: Copilot and Agent Administration Fundamentals",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_copilot_admin_fundamentals",
+      "name": "Copilot and Agent Administration Fundamentals (AB-900)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_dp_300",
+      "name": "Azure Database Administrator Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_dp_300",
+      "name": "DP-300",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_dp_300",
+      "name": "Microsoft Certified: Azure Database Administrator Associate (DP-300)",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_dp_700",
+      "name": "Microsoft Certified: Fabric Data Engineer Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_dp_700",
+      "name": "Fabric Data Engineer Associate (DP-700)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_md_102",
+      "name": "Microsoft 365 Certified: Endpoint Administrator Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_md_102",
+      "name": "MD-102 Endpoint Administrator",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_pl_300",
+      "name": "Microsoft Certified: Power BI Data Analyst Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_pl_300",
+      "name": "PL-300",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_pl_300",
+      "name": "Power BI Data Analyst Associate (PL-300)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_pl_300",
+      "name": "Microsoft Power BI Data Analyst",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_sc_200",
+      "name": "Microsoft Certified: Security Operations Analyst Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_sc_200",
+      "name": "SC-200",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_sc_401",
+      "name": "Information Security Administrator Associate (SC-401)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_sc_401",
+      "name": "SC-401",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_sql_ai_developer",
+      "name": "Microsoft Certified: SQL AI Developer Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "microsoft_sql_ai_developer",
+      "name": "SQL AI Developer Associate (DP-800)",
+      "issuer": "Microsoft"
+    },
+    {
+      "kind": "same",
+      "id": "mongodb_mongodb_associate_developer",
+      "name": "MongoDB Associate Developer",
+      "issuer": "MongoDB"
+    },
+    {
+      "kind": "same",
+      "id": "mongodb_mongodb_associate_developer",
+      "name": "MongoDB Certified Developer Associate",
+      "issuer": "MongoDB University"
+    },
+    {
+      "kind": "same",
+      "id": "mongodb_mongodb_associate_developer",
+      "name": "MongoDB Associate Developer (Python)",
+      "issuer": "MongoDB"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_nca_ads",
+      "name": "NVIDIA-Certified Associate: Accelerated Data Science",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_nca_ads",
+      "name": "NCA-ADS",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_nca_amad",
+      "name": "NVIDIA Certified Associate – AI Models and Application Development",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_nca_amad",
+      "name": "NCA-AMAD",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_nca_genm",
+      "name": "NVIDIA-Certified Associate: Generative AI Multimodal (NCA-GENM)",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_nca_genm",
+      "name": "Generative AI Multimodal Associate",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_ncp_ads",
+      "name": "NVIDIA-Certified Professional: Accelerated Data Science",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_ncp_ads",
+      "name": "NCP-ADS",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_ncp_aio",
+      "name": "NVIDIA-Certified Professional: AI Operations",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "nvidia_ncp_aio",
+      "name": "NCP-AIO",
+      "issuer": "NVIDIA"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_oscp",
+      "name": "OSCP+",
+      "issuer": "OffSec"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_oscp",
+      "name": "OffSec Certified Professional Plus (OSCP+)",
+      "issuer": "Offensive Security"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_osed",
+      "name": "OffSec Exploit Developer (OSED)",
+      "issuer": "OffSec"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_osed",
+      "name": "OSED",
+      "issuer": "Offensive Security"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_osep",
+      "name": "OffSec Experienced Penetration Tester (OSEP)",
+      "issuer": "OffSec"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_osep",
+      "name": "OSEP",
+      "issuer": "OffSec"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_osth",
+      "name": "OffSec Threat Hunter",
+      "issuer": "OffSec"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_osth",
+      "name": "OSTH",
+      "issuer": "OffSec"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_oswe",
+      "name": "OffSec Web Expert (OSWE)",
+      "issuer": "Offensive Security"
+    },
+    {
+      "kind": "same",
+      "id": "offsec_oswe",
+      "name": "OSWE",
+      "issuer": "OffSec"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_oci_ai_foundations",
+      "name": "Oracle Cloud Infrastructure AI Foundations Associate",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_oci_ai_foundations",
+      "name": "OCI AI Foundations Associate",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_oci_ai_foundations",
+      "name": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_oci_architect_professional",
+      "name": "Oracle Cloud Infrastructure Architect Professional",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_oci_architect_professional",
+      "name": "OCI Architect Professional",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_oci_developer_professional",
+      "name": "Oracle Cloud Infrastructure Developer Professional",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_oci_developer_professional",
+      "name": "OCI Developer Professional (1Z0-1084)",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_oci_operations_professional",
+      "name": "Oracle Cloud Infrastructure Certified Cloud Ops Professional",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_oci_operations_professional",
+      "name": "OCI Cloud Operations Professional",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_ocp_dba_19c",
+      "name": "Oracle Database Administration 2019 Certified Professional",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_ocp_dba_19c",
+      "name": "Oracle Certified Professional, Oracle Database 19c Administrator",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_ocp_dba_19c",
+      "name": "OCP DBA 19c",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_ocp_java_se_21",
+      "name": "Oracle Certified Professional: Java SE 21 Developer",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_ocp_java_se_21",
+      "name": "OCP Java SE 21 Developer",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "oracle_ocp_java_se_21",
+      "name": "Java SE 21 Developer Professional (1Z0-830)",
+      "issuer": "Oracle"
+    },
+    {
+      "kind": "same",
+      "id": "palo_alto_networks_network_security_professional",
+      "name": "Palo Alto Networks Certified Network Security Professional",
+      "issuer": "Palo Alto Networks"
+    },
+    {
+      "kind": "same",
+      "id": "palo_alto_networks_network_security_professional",
+      "name": "Network Security Professional",
+      "issuer": "Palo Alto Networks"
+    },
+    {
+      "kind": "same",
+      "id": "pecb_iso_27001_lead_auditor",
+      "name": "PECB Certified ISO/IEC 27001 Lead Auditor",
+      "issuer": "PECB"
+    },
+    {
+      "kind": "same",
+      "id": "pecb_iso_27001_lead_auditor",
+      "name": "ISO 27001 Lead Auditor",
+      "issuer": "PECB"
+    },
+    {
+      "kind": "same",
+      "id": "pecb_iso_27001_lead_auditor",
+      "name": "ISO/IEC 27001:2022 Lead Auditor",
+      "issuer": "PECB"
+    },
+    {
+      "kind": "same",
+      "id": "peoplecert_axelos_itil_4_foundation",
+      "name": "ITIL 4 Foundation",
+      "issuer": "AXELOS"
+    },
+    {
+      "kind": "same",
+      "id": "peoplecert_axelos_itil_4_foundation",
+      "name": "ITIL® 4 Foundation Certificate in IT Service Management",
+      "issuer": "PeopleCert"
+    },
+    {
+      "kind": "same",
+      "id": "peoplecert_axelos_itil_4_foundation",
+      "name": "ITIL Foundation v4",
+      "issuer": "Axelos"
+    },
+    {
+      "kind": "same",
+      "id": "python_institute_pcap",
+      "name": "PCAP – Certified Associate in Python Programming",
+      "issuer": "Python Institute"
+    },
+    {
+      "kind": "same",
+      "id": "python_institute_pcap",
+      "name": "PCAP",
+      "issuer": "OpenEDG Python Institute"
+    },
+    {
+      "kind": "same",
+      "id": "python_institute_pcap",
+      "name": "Certified Associate in Python Programming",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "python_institute_pced",
+      "name": "PCED – Certified Entry-Level Data Analyst with Python",
+      "issuer": "Python Institute"
+    },
+    {
+      "kind": "same",
+      "id": "python_institute_pced",
+      "name": "PCED",
+      "issuer": "Python Institute"
+    },
+    {
+      "kind": "same",
+      "id": "python_institute_pcet",
+      "name": "PCET – Certified Entry-Level Tester with Python",
+      "issuer": "Python Institute"
+    },
+    {
+      "kind": "same",
+      "id": "python_institute_pcet",
+      "name": "Certified Entry-Level Tester with Python",
+      "issuer": "OpenEDG"
+    },
+    {
+      "kind": "same",
+      "id": "red_hat_openshift_administration",
+      "name": "Red Hat Certified System Administrator in OpenShift",
+      "issuer": "Red Hat"
+    },
+    {
+      "kind": "same",
+      "id": "red_hat_openshift_administration",
+      "name": "RHCSA in OpenShift (EX280)",
+      "issuer": "Red Hat"
+    },
+    {
+      "kind": "same",
+      "id": "red_hat_openshift_administration",
+      "name": "Red Hat OpenShift Administration (EX280)",
+      "issuer": "Red Hat"
+    },
+    {
+      "kind": "same",
+      "id": "red_hat_rhcsa",
+      "name": "Red Hat Certified System Administrator (RHCSA)",
+      "issuer": "Red Hat"
+    },
+    {
+      "kind": "same",
+      "id": "red_hat_rhcsa",
+      "name": "RHCSA",
+      "issuer": "Red Hat"
+    },
+    {
+      "kind": "same",
+      "id": "red_hat_rhcsa",
+      "name": "Certified System Administrator",
+      "issuer": "Red Hat"
+    },
+    {
+      "kind": "same",
+      "id": "sap_sap_fiori_developer",
+      "name": "SAP Certified Associate – SAP Fiori Application Developer",
+      "issuer": "SAP"
+    },
+    {
+      "kind": "same",
+      "id": "sap_sap_fiori_developer",
+      "name": "SAP Fiori Application Developer",
+      "issuer": "SAP"
+    },
+    {
+      "kind": "same",
+      "id": "sap_sap_s_4hana_associate",
+      "name": "SAP Certified – Implementation Consultant – SAP S/4HANA Cloud Public Edition",
+      "issuer": "SAP"
+    },
+    {
+      "kind": "same",
+      "id": "sap_sap_s_4hana_associate",
+      "name": "SAP S/4HANA Cloud Public Edition Implementation Consultant",
+      "issuer": "SAP SE"
+    },
+    {
+      "kind": "same",
+      "id": "snowflake_snowpro_advanced_architect",
+      "name": "SnowPro Advanced: Architect",
+      "issuer": "Snowflake"
+    },
+    {
+      "kind": "same",
+      "id": "snowflake_snowpro_advanced_architect",
+      "name": "SnowPro Advanced Architect Certification",
+      "issuer": "Snowflake"
+    },
+    {
+      "kind": "same",
+      "id": "snowflake_snowpro_core",
+      "name": "SnowPro Core Certification",
+      "issuer": "Snowflake"
+    },
+    {
+      "kind": "same",
+      "id": "snowflake_snowpro_core",
+      "name": "SnowPro Core",
+      "issuer": "Snowflake"
+    },
+    {
+      "kind": "same",
+      "id": "snowflake_snowpro_core",
+      "name": "Snowflake SnowPro Core Certified",
+      "issuer": ""
+    },
+    {
+      "kind": "same",
+      "id": "the_fiber_optic_association_foa_cfot",
+      "name": "Certified Fiber Optic Technician (CFOT)",
+      "issuer": "The Fiber Optic Association"
+    },
+    {
+      "kind": "same",
+      "id": "the_fiber_optic_association_foa_cfot",
+      "name": "FOA CFOT",
+      "issuer": "FOA"
+    },
+    {
+      "kind": "same",
+      "id": "the_open_group_togaf_practitioner",
+      "name": "TOGAF Enterprise Architecture Practitioner",
+      "issuer": "The Open Group"
+    },
+    {
+      "kind": "same",
+      "id": "the_open_group_togaf_practitioner",
+      "name": "TOGAF EA Practitioner",
+      "issuer": "The Open Group"
+    },
+    {
+      "kind": "same",
+      "id": "the_open_group_togaf_practitioner",
+      "name": "TOGAF 10 Practitioner",
+      "issuer": "The Open Group"
+    },
+    {
+      "kind": "same",
+      "id": "unity_unity_programmer",
+      "name": "Unity Certified Professional: Programmer",
+      "issuer": "Unity"
+    },
+    {
+      "kind": "same",
+      "id": "unity_unity_programmer",
+      "name": "Unity Certified Programmer",
+      "issuer": "Unity Technologies"
+    },
+    {
+      "kind": "same",
+      "id": "vmware_by_broadcom_vcp_vcf_architect",
+      "name": "VMware Certified Professional – VMware Cloud Foundation Architect",
+      "issuer": "VMware"
+    },
+    {
+      "kind": "same",
+      "id": "vmware_by_broadcom_vcp_vcf_architect",
+      "name": "VCP-VCF Architect",
+      "issuer": "Broadcom"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "CCNA Security",
+      "issuer": "Cisco",
+      "notHide": "cisco_ccna"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "CCNA Security",
+      "issuer": "Cisco",
+      "notHide": "cisco_ccna_cybersecurity"
+    },
+    {
+      "kind": "near",
+      "id": "cisco_ccna_automation",
+      "name": "CCNA Automation",
+      "issuer": "Cisco",
+      "notHide": "cisco_ccna"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "CCNP",
+      "issuer": "Cisco",
+      "notHide": "cisco_ccnp_security"
+    },
+    {
+      "kind": "near",
+      "id": "cisco_ccnp_enterprise",
+      "name": "CCNP Enterprise (350-401 ENCOR)",
+      "issuer": "Cisco",
+      "notHide": "cisco_ccie_enterprise_infrastructure"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "350-701 SCOR",
+      "issuer": "Cisco",
+      "notHide": "cisco_ccie_security"
+    },
+    {
+      "kind": "near",
+      "id": "cisco_ccnp_automation",
+      "name": "Cisco Certified Network Professional Automation (350-901)",
+      "issuer": "Cisco",
+      "notHide": "cisco_ccie_automation"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "AWS Certified Developer",
+      "issuer": "AWS",
+      "notHide": "aws_aws_devops_engineer_professional"
+    },
+    {
+      "kind": "near",
+      "id": "aws_aws_solutions_architect_professional",
+      "name": "AWS Certified Solutions Architect – Professional",
+      "issuer": "AWS",
+      "notHide": "aws_aws_solutions_architect_associate"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "AWS Certified Solutions Architect",
+      "issuer": "AWS",
+      "notHide": "aws_aws_solutions_architect_associate"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "AWS Certified Machine Learning – Specialty",
+      "issuer": "AWS",
+      "notHide": "aws_aws_ml_engineer_associate"
+    },
+    {
+      "kind": "near",
+      "id": "databricks_databricks_de_associate",
+      "name": "Data Engineer Associate",
+      "issuer": "Databricks",
+      "notHide": "aws_aws_data_engineer_associate"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Data Engineer Associate",
+      "issuer": "",
+      "notHide": "aws_aws_data_engineer_associate"
+    },
+    {
+      "kind": "near",
+      "id": "databricks_databricks_ml_professional",
+      "name": "Databricks Certified Machine Learning Professional",
+      "issuer": "Databricks",
+      "notHide": "databricks_databricks_ml_associate"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Professional Machine Learning Engineer",
+      "issuer": "Databricks",
+      "notHide": "google_cloud_pmle"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Data Analyst Associate",
+      "issuer": "Microsoft",
+      "notHide": "databricks_databricks_data_analyst"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Associate Data Analyst",
+      "issuer": "Google",
+      "notHide": "databricks_databricks_data_analyst"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Certified Incident Handler",
+      "issuer": "",
+      "notHide": "giac_gcih"
+    },
+    {
+      "kind": "near",
+      "id": "fortinet_fca",
+      "name": "Fortinet Certified Associate in Cybersecurity",
+      "issuer": "Fortinet",
+      "notHide": "fortinet_fcf"
+    },
+    {
+      "kind": "near",
+      "id": "fortinet_fcp_network_security",
+      "name": "Fortinet Certified Professional Network Security",
+      "issuer": "Fortinet",
+      "notHide": "fortinet_fcss_network_security"
+    },
+    {
+      "kind": "near",
+      "id": "fortinet_fcp_network_security",
+      "name": "Network Security Professional",
+      "issuer": "Fortinet",
+      "notHide": "palo_alto_networks_network_security_professional"
+    },
+    {
+      "kind": "near",
+      "id": "hashicorp_ibm_terraform_associate",
+      "name": "HashiCorp Certified: Terraform Associate (003)",
+      "issuer": "HashiCorp",
+      "notHide": "hashicorp_ibm_terraform_professional"
+    },
+    {
+      "kind": "near",
+      "id": "huawei_hcia_datacom",
+      "name": "HCIA-Datacom",
+      "issuer": "Huawei",
+      "notHide": "huawei_hcie_datacom"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Huawei Certified ICT Associate",
+      "issuer": "Huawei",
+      "notHide": "huawei_hcia_5g"
+    },
+    {
+      "kind": "near",
+      "id": "ibm_coursera_ibm_data_analyst",
+      "name": "IBM Data Analyst Professional Certificate",
+      "issuer": "Coursera",
+      "notHide": "ibm_coursera_ibm_data_science"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Data Science Professional Certificate",
+      "issuer": "Google",
+      "notHide": "ibm_coursera_ibm_data_science"
+    },
+    {
+      "kind": "near",
+      "id": "isaca_aaia",
+      "name": "ISACA Advanced in AI Audit",
+      "issuer": "ISACA",
+      "notHide": "isaca_aair"
+    },
+    {
+      "kind": "near",
+      "id": "isaca_cisa",
+      "name": "Certified Information Systems Auditor (CISA)",
+      "issuer": "ISACA",
+      "notHide": "isaca_cism"
+    },
+    {
+      "kind": "near",
+      "id": "isc2_cissp",
+      "name": "Certified Information Systems Security Professional (CISSP)",
+      "issuer": "ISC2",
+      "notHide": "isc2_issep"
+    },
+    {
+      "kind": "near",
+      "id": "google_coursera_google_cybersecurity_certificate",
+      "name": "Cybersecurity Certificate",
+      "issuer": "Google",
+      "notHide": "isc2_cc"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Cybersecurity Certificate",
+      "issuer": "",
+      "notHide": "isc2_cc"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Introduction to Cybersecurity",
+      "issuer": "Cisco Networking Academy",
+      "notHide": "cisco_ccst_cybersecurity"
+    },
+    {
+      "kind": "near",
+      "id": "istqb_ct_ai",
+      "name": "ISTQB Certified Tester AI Testing (CT-AI)",
+      "issuer": "ISTQB",
+      "notHide": "istqb_ct_genai"
+    },
+    {
+      "kind": "near",
+      "id": "istqb_ctal_tta",
+      "name": "ISTQB Certified Tester Advanced Level Technical Test Analyst",
+      "issuer": "ISTQB",
+      "notHide": "istqb_ctal_ta"
+    },
+    {
+      "kind": "near",
+      "id": "istqb_ctal_tae",
+      "name": "ISTQB Advanced Level Test Automation Engineer",
+      "issuer": "ISTQB",
+      "notHide": "istqb_ctal_tm"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "ISTQB Certified Tester",
+      "issuer": "ISTQB",
+      "notHide": "istqb_ctfl"
+    },
+    {
+      "kind": "near",
+      "id": "javascript_institute_openedg_jsa",
+      "name": "JSA – Certified Associate JavaScript Programmer",
+      "issuer": "OpenEDG",
+      "notHide": "javascript_institute_openedg_jse"
+    },
+    {
+      "kind": "near",
+      "id": "linux_foundation_cncf_cka",
+      "name": "Certified Kubernetes Administrator (CKA)",
+      "issuer": "Linux Foundation",
+      "notHide": "linux_foundation_cncf_ckad"
+    },
+    {
+      "kind": "near",
+      "id": "linux_foundation_cncf_kcsa",
+      "name": "Kubernetes and Cloud Native Security Associate (KCSA)",
+      "issuer": "CNCF",
+      "notHide": "linux_foundation_cncf_kcna"
+    },
+    {
+      "kind": "near",
+      "id": "red_hat_rhcsa",
+      "name": "Red Hat Certified System Administrator",
+      "issuer": "Red Hat",
+      "notHide": "linux_foundation_lfcs"
+    },
+    {
+      "kind": "near",
+      "id": "linux_foundation_lfcs",
+      "name": "Linux Foundation Certified System Administrator",
+      "issuer": "Linux Foundation",
+      "notHide": "red_hat_rhcsa"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Certified System Administrator",
+      "issuer": "",
+      "notHide": "red_hat_rhcsa"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Linux Administrator",
+      "issuer": "Udemy",
+      "notHide": "comptia_linux"
+    },
+    {
+      "kind": "near",
+      "id": "linux_professional_institute_lpi_lpic_1",
+      "name": "LPIC-1",
+      "issuer": "LPI",
+      "notHide": "linux_professional_institute_lpi_lpic_2"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "LPIC",
+      "issuer": "LPI",
+      "notHide": "linux_professional_institute_lpi_lpic_2"
+    },
+    {
+      "kind": "near",
+      "id": "linux_professional_institute_lpi_lpic_3_305",
+      "name": "LPIC-3 Virtualization and Containerization",
+      "issuer": "LPI",
+      "notHide": "linux_professional_institute_lpi_lpic_3_303"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Linux",
+      "issuer": "Linux Foundation",
+      "notHide": "comptia_linux"
+    },
+    {
+      "kind": "near",
+      "id": "meta_coursera_meta_ios",
+      "name": "Meta iOS Developer Professional Certificate",
+      "issuer": "Coursera",
+      "notHide": "meta_coursera_meta_android"
+    },
+    {
+      "kind": "near",
+      "id": "meta_coursera_meta_front_end",
+      "name": "Meta Front-End Developer Professional Certificate",
+      "issuer": "Coursera",
+      "notHide": "meta_coursera_meta_full_stack"
+    },
+    {
+      "kind": "near",
+      "id": "meta_coursera_meta_back_end",
+      "name": "Meta Back-End Developer",
+      "issuer": "Meta",
+      "notHide": "meta_coursera_meta_full_stack"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Full Stack Web Development",
+      "issuer": "Udemy",
+      "notHide": "ibm_coursera_ibm_full_stack"
+    },
+    {
+      "kind": "near",
+      "id": "microsoft_dp_900",
+      "name": "Azure Data Fundamentals (DP-900)",
+      "issuer": "Microsoft",
+      "notHide": "microsoft_az_900"
+    },
+    {
+      "kind": "near",
+      "id": "microsoft_ai_901",
+      "name": "Azure AI Fundamentals (AI-900)",
+      "issuer": "Microsoft",
+      "notHide": "microsoft_az_900"
+    },
+    {
+      "kind": "near",
+      "id": "microsoft_ai_901",
+      "name": "Microsoft Certified: Azure AI Fundamentals",
+      "issuer": "Microsoft",
+      "notHide": "microsoft_az_900"
+    },
+    {
+      "kind": "near",
+      "id": "microsoft_az_305",
+      "name": "Azure Solutions Architect Expert (AZ-305)",
+      "issuer": "Microsoft",
+      "notHide": "microsoft_az_104"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Microsoft Certified Azure Administrator Expert",
+      "issuer": "Microsoft",
+      "notHide": "microsoft_az_104"
+    },
+    {
+      "kind": "near",
+      "id": "microsoft_dp_600",
+      "name": "Fabric Analytics Engineer Associate (DP-600)",
+      "issuer": "Microsoft",
+      "notHide": "microsoft_dp_700"
+    },
+    {
+      "kind": "near",
+      "id": "github_microsoft_github_copilot",
+      "name": "GitHub Copilot",
+      "issuer": "GitHub",
+      "notHide": "microsoft_copilot_admin_fundamentals"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Microsoft Certified",
+      "issuer": "Microsoft",
+      "notHide": "microsoft_az_900"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Power BI Data Analyst",
+      "issuer": "Udemy",
+      "notHide": "microsoft_pl_300"
+    },
+    {
+      "kind": "near",
+      "id": "mongodb_mongodb_associate_dba",
+      "name": "MongoDB Associate Database Administrator",
+      "issuer": "MongoDB",
+      "notHide": "mongodb_mongodb_associate_developer"
+    },
+    {
+      "kind": "near",
+      "id": "nvidia_ncp_ads",
+      "name": "NVIDIA Certified Professional Accelerated Data Science",
+      "issuer": "NVIDIA",
+      "notHide": "nvidia_nca_ads"
+    },
+    {
+      "kind": "near",
+      "id": "nvidia_nca_ads",
+      "name": "NVIDIA Certified Associate Accelerated Data Science",
+      "issuer": "NVIDIA",
+      "notHide": "nvidia_ncp_ads"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Accelerated Data Science",
+      "issuer": "NVIDIA",
+      "notHide": "nvidia_nca_ads"
+    },
+    {
+      "kind": "near",
+      "id": "nvidia_nca_genl",
+      "name": "NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)",
+      "issuer": "NVIDIA",
+      "notHide": "nvidia_nca_genm"
+    },
+    {
+      "kind": "near",
+      "id": "nvidia_nca_aiio",
+      "name": "NVIDIA-Certified Associate: AI Infrastructure and Operations (NCA-AIIO)",
+      "issuer": "NVIDIA",
+      "notHide": "nvidia_ncp_aio"
+    },
+    {
+      "kind": "near",
+      "id": "offsec_oswa",
+      "name": "OffSec Web Assessor (OSWA)",
+      "issuer": "OffSec",
+      "notHide": "offsec_oswe"
+    },
+    {
+      "kind": "near",
+      "id": "giac_gpen",
+      "name": "GIAC Penetration Tester (GPEN)",
+      "issuer": "GIAC",
+      "notHide": "offsec_osep"
+    },
+    {
+      "kind": "near",
+      "id": "oracle_oci_foundations",
+      "name": "Oracle Cloud Infrastructure Foundations Associate",
+      "issuer": "Oracle",
+      "notHide": "oracle_oci_ai_foundations"
+    },
+    {
+      "kind": "near",
+      "id": "oracle_oci_architect_associate",
+      "name": "Oracle Cloud Infrastructure Architect Associate",
+      "issuer": "Oracle",
+      "notHide": "oracle_oci_architect_professional"
+    },
+    {
+      "kind": "near",
+      "id": "oracle_ocp_java_se_17",
+      "name": "Oracle Certified Professional: Java SE 17 Developer",
+      "issuer": "Oracle",
+      "notHide": "oracle_ocp_java_se_21"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Oracle Certified Professional Java SE 11 Developer",
+      "issuer": "Oracle",
+      "notHide": "oracle_ocp_java_se_21"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Oracle Certified Professional Java SE Developer",
+      "issuer": "Oracle",
+      "notHide": "oracle_ocp_java_se_21"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Oracle Certified Associate Java SE 8 Programmer",
+      "issuer": "Oracle",
+      "notHide": "oracle_ocp_java_se_21"
+    },
+    {
+      "kind": "near",
+      "id": "pecb_iso_27001_lead_implementer",
+      "name": "ISO 27001 Lead Implementer",
+      "issuer": "PECB",
+      "notHide": "pecb_iso_27001_lead_auditor"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "ISO 9001 Lead Auditor",
+      "issuer": "",
+      "notHide": "pecb_iso_27001_lead_auditor"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "ISO 27001 Lead Auditor",
+      "issuer": "BSI",
+      "notHide": "pecb_iso_27001_lead_auditor"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "ISO/IEC 27001 Lead Auditor",
+      "issuer": "TÜV SÜD",
+      "notHide": "pecb_iso_27001_lead_auditor"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "ITIL v3 Foundation",
+      "issuer": "AXELOS",
+      "notHide": "peoplecert_axelos_itil_4_foundation"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "ITIL 4 Managing Professional",
+      "issuer": "PeopleCert",
+      "notHide": "peoplecert_axelos_itil_4_foundation"
+    },
+    {
+      "kind": "near",
+      "id": "python_institute_pcpp1",
+      "name": "PCPP1 – Certified Professional in Python Programming 1",
+      "issuer": "Python Institute",
+      "notHide": "python_institute_pcap"
+    },
+    {
+      "kind": "near",
+      "id": "python_institute_pcep",
+      "name": "PCEP – Certified Entry-Level Python Programmer",
+      "issuer": "Python Institute",
+      "notHide": "python_institute_pcet"
+    },
+    {
+      "kind": "near",
+      "id": "python_institute_pcad",
+      "name": "PCAD – Certified Associate Data Analyst with Python",
+      "issuer": "Python Institute",
+      "notHide": "python_institute_pced"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Python for Data Science",
+      "issuer": "IBM",
+      "notHide": "python_institute_pced"
+    },
+    {
+      "kind": "near",
+      "id": "red_hat_rhce",
+      "name": "Red Hat Certified Engineer (RHCE)",
+      "issuer": "Red Hat",
+      "notHide": "red_hat_rhcsa"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Red Hat Certified Specialist in OpenShift Administration",
+      "issuer": "Red Hat",
+      "notHide": "red_hat_openshift_administration"
+    },
+    {
+      "kind": "near",
+      "id": "sap_sap_abap_cloud_developer",
+      "name": "SAP Certified Associate – Back-End Developer – ABAP Cloud",
+      "issuer": "SAP",
+      "notHide": "sap_sap_fiori_developer"
+    },
+    {
+      "kind": "near",
+      "id": "snowflake_snowpro_advanced_data_engineer",
+      "name": "SnowPro Advanced: Data Engineer",
+      "issuer": "Snowflake",
+      "notHide": "snowflake_snowpro_advanced_architect"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "SnowPro Advanced",
+      "issuer": "Snowflake",
+      "notHide": "snowflake_snowpro_advanced_architect"
+    },
+    {
+      "kind": "near",
+      "id": "the_open_group_togaf_foundation",
+      "name": "TOGAF Enterprise Architecture Foundation",
+      "issuer": "The Open Group",
+      "notHide": "the_open_group_togaf_practitioner"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "TOGAF 9 Certified",
+      "issuer": "The Open Group",
+      "notHide": "the_open_group_togaf_practitioner"
+    },
+    {
+      "kind": "near",
+      "id": "unity_unity_associate",
+      "name": "Unity Certified Associate: Game Developer",
+      "issuer": "Unity",
+      "notHide": "unity_unity_programmer"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Unity Certified User: Programmer",
+      "issuer": "Unity",
+      "notHide": "unity_unity_programmer"
+    },
+    {
+      "kind": "near",
+      "id": "vmware_by_broadcom_vcp_vcf_administrator",
+      "name": "VMware Certified Professional – VMware Cloud Foundation Administrator",
+      "issuer": "VMware",
+      "notHide": "vmware_by_broadcom_vcp_vcf_architect"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "CSA",
+      "issuer": "ServiceNow",
+      "notHide": "ec_council_csa"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Network Security",
+      "issuer": "Udemy",
+      "notHide": "palo_alto_networks_network_security_professional"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Responsive Web Design",
+      "issuer": "Udemy",
+      "notHide": "freecodecamp_fcc_responsive_web_design"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Responsive Web Design Course",
+      "issuer": "Coursera",
+      "notHide": "freecodecamp_fcc_responsive_web_design"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "JavaScript Algorithms and Data Structures Masterclass",
+      "issuer": "Udemy",
+      "notHide": "freecodecamp_fcc_javascript"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Google Cloud Fundamentals: Core Infrastructure",
+      "issuer": "Coursera",
+      "notHide": "google_cloud_google_associate_cloud_engineer"
+    },
+    {
+      "kind": "near",
+      "id": "google_cloud_google_professional_cloud_architect",
+      "name": "Professional Cloud Architect",
+      "issuer": "Google Cloud",
+      "notHide": "google_cloud_pcd"
+    },
+    {
+      "kind": "near",
+      "id": "google_cloud_pcne",
+      "name": "Professional Cloud Network Engineer",
+      "issuer": "Google Cloud",
+      "notHide": "google_cloud_pcse"
+    },
+    {
+      "kind": "near",
+      "id": "google_cloud_pde",
+      "name": "Professional Data Engineer",
+      "issuer": "Google Cloud",
+      "notHide": "databricks_databricks_de_professional"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Certified Kubernetes Administrator (CKA) with Practice Tests",
+      "issuer": "Udemy",
+      "notHide": "linux_foundation_cncf_ckad"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "CEH Practical",
+      "issuer": "EC-Council",
+      "notHide": "ec_council_ceh"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "Certified Network Defense Architect",
+      "issuer": "EC-Council",
+      "notHide": "ec_council_cnd"
+    },
+    {
+      "kind": "near",
+      "id": "",
+      "name": "SOC Analyst Level 1",
+      "issuer": "LetsDefend",
+      "notHide": "ec_council_csa"
+    }
+  ]
+}
